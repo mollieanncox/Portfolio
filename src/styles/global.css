@@ -5,7 +5,11 @@
 /* Fonts loaded via <link> in src/layouts/Base.astro */
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    /* Keeps keyboard-focused elements clear of the fixed header. */
+    scroll-padding-top: 5rem;
+  }
   body {
     @apply bg-cream text-ink font-sans antialiased;
     font-feature-settings: 'ss01', 'ss02';
@@ -13,6 +17,15 @@
   ::selection { @apply bg-orange text-cream; }
   h1, h2, h3, h4 { @apply font-display; }
   a { @apply transition-colors duration-200; }
+
+  /* Keyboard focus: one Signal Orange ring, set off the element so it
+     reads on cream, on ink and around filled pills alike (3:1 or better
+     on every page surface). Outline, not box-shadow, so it survives
+     forced-colors mode. */
+  :focus-visible {
+    outline: 2px solid theme('colors.orange.DEFAULT');
+    outline-offset: 3px;
+  }
 }
 
 @layer components {
@@ -152,7 +165,7 @@
   }
   .belief-card:hover {
     border-color: rgba(225, 61, 15, 0.9);
-    @apply -translate-y-0.5;
+    @apply motion-safe:-translate-y-0.5;
   }
 
   /* ============================================================
@@ -236,7 +249,7 @@
     background: #FFFFFF;
   }
   .tool-card:hover {
-    @apply -translate-y-1;
+    @apply motion-safe:-translate-y-1;
     box-shadow: 0 12px 24px -8px rgba(2, 16, 29, 0.15);
   }
   .tool-card-edge {
@@ -451,3 +464,17 @@ h1, h2, h3, h4,
 .rise-3 { animation: rise 0.7s ease 0.22s backwards; }
 .rise-4 { animation: rise 0.7s ease 0.3s backwards; }
 .rise-5 { animation: rise 0.7s ease 0.38s backwards; }
+
+/* ============================================================
+   REDUCED MOTION
+   When the visitor asks for less motion, nothing changes position:
+   no entrance rise, no smooth scrolling, no sliding underline.
+   Colour, border and shadow changes stay, so hover and focus still
+   answer. Hover lifts are gated at their source with motion-safe,
+   and the scroll parallax checks the same preference in Base.astro.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise-1, .rise-2, .rise-3, .rise-4, .rise-5 { animation: none; }
+  .nav-link::after { transition: none; }
+}

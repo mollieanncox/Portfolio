@@ -374,10 +374,10 @@ import Base from '../../layouts/Base.astro';
             <img
               src="/pdlc/workshop-step-1.png"
               alt="Workshop intro board showing the five-phase PDLC framework, instructions for the participatory workshop, and Step 1 individual input: role purpose, work that fills your week, and pain points organized by role using color-coded stickies"
-              class="w-full h-full object-contain block transition-transform group-hover:scale-[1.02] pointer-events-none"
+              class="w-full h-full object-contain block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
               loading="lazy"
             />
-            <span class="absolute top-3 right-3 bg-ink/80 text-cream font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+            <span class="absolute top-3 right-3 bg-ink/80 text-cream font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-1 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
           </button>
           <figcaption class="mt-4">
             <p class="font-mono text-xs uppercase tracking-[0.15em] text-orange mb-1">Step 01 · Setup</p>
@@ -399,10 +399,10 @@ import Base from '../../layouts/Base.astro';
             <img
               src="/pdlc/workshop-step-2.png"
               alt="Workshop board showing stickies clustered into the five PDLC phases of Discover, Define, Experiment, Deliver, and Monitor. Visible concentration of work and friction in the Define and Deliver phases"
-              class="w-full h-full object-contain block transition-transform group-hover:scale-[1.02] pointer-events-none"
+              class="w-full h-full object-contain block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
               loading="lazy"
             />
-            <span class="absolute top-3 right-3 bg-ink/80 text-cream font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+            <span class="absolute top-3 right-3 bg-ink/80 text-cream font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-1 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
           </button>
           <figcaption class="mt-4">
             <p class="font-mono text-xs uppercase tracking-[0.15em] text-orange mb-1">Step 02 · Current state</p>
@@ -424,10 +424,10 @@ import Base from '../../layouts/Base.astro';
             <img
               src="/pdlc/workshop-step-3.png"
               alt="Workshop board showing each PDLC phase populated with teal outcome stickies and orange artifact stickies, defining what must be true to move forward and what deliverables support that work"
-              class="w-full h-full object-contain block transition-transform group-hover:scale-[1.02] pointer-events-none"
+              class="w-full h-full object-contain block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
               loading="lazy"
             />
-            <span class="absolute top-3 right-3 bg-ink/80 text-cream font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+            <span class="absolute top-3 right-3 bg-ink/80 text-cream font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-1 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
           </button>
           <figcaption class="mt-4">
             <p class="font-mono text-xs uppercase tracking-[0.15em] text-orange mb-1">Step 03 · Future state</p>
@@ -483,13 +483,18 @@ import Base from '../../layouts/Base.astro';
           const modalClose = document.getElementById('modal-close');
           const triggers = document.querySelectorAll('[data-modal-trigger]');
 
-          function openModal(src, caption) {
+          // The control that opened the modal, so focus can go back to it on close
+          let opener = null;
+
+          function openModal(src, caption, trigger) {
+            opener = trigger || null;
             modalImage.src = src;
             modalImage.alt = caption;
             modalCaption.textContent = caption;
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             document.body.style.overflow = 'hidden';
+            modalClose.focus();
           }
 
           function closeModal() {
@@ -497,11 +502,13 @@ import Base from '../../layouts/Base.astro';
             modal.classList.remove('flex');
             document.body.style.overflow = '';
             modalImage.src = '';
+            if (opener) opener.focus();
+            opener = null;
           }
 
           triggers.forEach(function(trigger) {
             trigger.addEventListener('click', function() {
-              openModal(trigger.dataset.modalSrc, trigger.dataset.modalCaption);
+              openModal(trigger.dataset.modalSrc, trigger.dataset.modalCaption, trigger);
             });
           });
 
@@ -514,8 +521,14 @@ import Base from '../../layouts/Base.astro';
 
           // Escape key to close
           document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+            if (modal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') {
               closeModal();
+            } else if (e.key === 'Tab') {
+              // Close is the only control in the dialog: keep focus on it
+              // rather than letting Tab reach the page underneath.
+              e.preventDefault();
+              modalClose.focus();
             }
           });
         })();

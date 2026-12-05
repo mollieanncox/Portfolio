@@ -210,6 +210,8 @@ The paper itself is ruled. Light sections carry vertical column lines every 96px
 
 Page entrances rise. Hero elements fade up 34px over 0.7 seconds in a short stagger, and a few elements drift slightly against the scroll.
 
+Motion is optional. For a visitor who asks for reduced motion, nothing changes position: heroes appear in place, the drift stops with each piece at rest, scrolling jumps, and cards and arrows hold still on hover. Color, border and shadow changes stay, so hover and focus still answer.
+
 ## Elevation & Depth
 
 The page is flat, like paper. Sections are separated by ground color and hairline rules, never by shadow. Depth is reserved for work artifacts: the showcase cards and the screenshot frames sit on the page as objects and cast a soft, layered shadow tinted with Ink.
@@ -239,6 +241,7 @@ Icons are drawn like linocuts: chunky, slightly imperfect, mixing a Signal Orang
 - **Voice:** Crayon Purple ground, Cream text. Used once, on the voice band. Hover turns it Signal Orange.
 - **Ghost:** No ground, a 1px border at 30% of the text color. Ink on cream, Cream on ink. Hover turns both border and text Signal Orange.
 - **Text link:** Label style in Ink with a hairline underline. Hover turns it Signal Orange.
+- **Focus:** Every control takes a 2px Signal Orange ring, set 3px off its edge, when reached by keyboard. The Voice button's ring is Crayon Purple.
 
 All color changes take 200ms.
 
@@ -283,6 +286,8 @@ Used for the operating model work. A full-width row opened by a hairline that tu
 - **Do** make every action a full pill in monospace capitals.
 - **Do** separate sections with ground color and Ink hairlines at 10%.
 - **Do** keep Crayon Purple for the author's voice: italic emphasis, voice eyebrows, the voice band.
+- **Do** ring keyboard focus in Signal Orange, 2px wide and 3px off the element. The voice button takes a Crayon Purple ring.
+- **Do** gate every movement behind the visitor's motion preference.
 
 ### Don't:
 - **Don't** let the site resemble a generic SaaS template: no gradient hero, no row of three feature cards, no stock icon set.

@@ -308,8 +308,8 @@ const beliefs = [
     <div class="relative z-10">
       <div
         id="showcase-track"
-        class="flex gap-6 md:gap-8 overflow-x-auto scroll-smooth pb-4"
-        style="scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; padding-left: max(1.5rem, calc((100vw - 80rem) / 2 + 2.5rem)); padding-right: 2rem;"
+        class="flex gap-6 md:gap-8 overflow-x-auto motion-safe:scroll-smooth pt-2 -mt-2 pb-4"
+        style="scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; padding-left: max(1.5rem, calc((100vw - 80rem) / 2 + 2.5rem)); scroll-padding-left: max(1.5rem, calc((100vw - 80rem) / 2 + 2.5rem)); padding-right: 2rem;"
       >
         {
           showcaseStudies.map((cs, i) => {
@@ -357,7 +357,7 @@ const beliefs = [
               <a
                 href={`/work/${cs.slug}`}
                 data-card-index={i}
-                class="group showcase-card flex-shrink-0 relative overflow-hidden transition-all hover:-translate-y-1"
+                class="group showcase-card flex-shrink-0 relative overflow-hidden transition-all motion-safe:hover:-translate-y-1"
                 style={`scroll-snap-align: start; border-radius: 20px; background-color: ${t.bg}; color: ${t.text}; width: clamp(320px, 78vw, 460px); height: clamp(480px, 72vh, 580px);`}
               >
                 <!-- Atmospheric wash layer -->
@@ -490,7 +490,7 @@ const beliefs = [
                         {cs.metricLabel}
                       </p>
                     </div>
-                    <span class="font-mono text-[10px] uppercase tracking-[0.18em] transition-all group-hover:translate-x-1" style={`color: ${t.text};`}>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.18em] transition-all motion-safe:group-hover:translate-x-1" style={`color: ${t.text};`}>
                       Read →
                     </span>
                   </div>
@@ -543,7 +543,7 @@ const beliefs = [
                 <p class="stat-label md:text-right">{cs.metricLabel}</p>
               </div>
               <div class="md:col-span-1 md:text-right pt-2">
-                <span class="inline-block text-ink-muted group-hover:text-orange group-hover:translate-x-1 transition-all">→</span>
+                <span class="inline-block text-ink-muted group-hover:text-orange motion-safe:group-hover:translate-x-1 transition-all">→</span>
               </div>
             </div>
           </a>
@@ -570,7 +570,7 @@ const beliefs = [
         </p>
         <a
           href="/ai"
-          class="inline-flex items-center gap-2 px-6 py-3 text-cream font-mono text-xs uppercase tracking-[0.15em] hover:bg-orange transition-colors"
+          class="inline-flex items-center gap-2 px-6 py-3 text-cream font-mono text-xs uppercase tracking-[0.15em] hover:bg-orange transition-colors focus-visible:outline-purple"
           style="border-radius: 999px; background: #9B40C4;"
         >
           Read the operating model →
@@ -803,12 +803,14 @@ const beliefs = [
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    /* Subtle artwork parallax on hover */
-    .showcase-card svg {
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .showcase-card:hover svg {
-      transform: translate(-6px, -4px);
+    /* Subtle artwork parallax on hover, only when motion is welcome */
+    @media (prefers-reduced-motion: no-preference) {
+      .showcase-card svg {
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .showcase-card:hover svg {
+        transform: translate(-6px, -4px);
+      }
     }
   </style>
   <script is:inline>
@@ -817,6 +819,13 @@ const beliefs = [
       const prevBtn = document.getElementById('showcase-prev');
       const nextBtn = document.getElementById('showcase-next');
       if (!track) return;
+
+      // Programmatic scrolling jumps instead of gliding for visitors who
+      // ask for reduced motion. Read at call time so a change applies at once.
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function scrollTrack(distance) {
+        track.scrollBy({ left: distance, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      }
 
       // Arrow button scrolling: scroll by one card width
       function getCardWidth() {
@@ -847,12 +856,12 @@ const beliefs = [
 
       if (prevBtn) {
         prevBtn.addEventListener('click', function() {
-          track.scrollBy({ left: -getCardWidth(), behavior: 'smooth' });
+          scrollTrack(-getCardWidth());
         });
       }
       if (nextBtn) {
         nextBtn.addEventListener('click', function() {
-          track.scrollBy({ left: getCardWidth(), behavior: 'smooth' });
+          scrollTrack(getCardWidth());
         });
       }
 
@@ -906,15 +915,23 @@ const beliefs = [
         });
       });
 
+      // A card reached with the keyboard is brought fully into the track.
+      // Mandatory snapping otherwise pulls a half-visible card back off the edge.
+      track.addEventListener('focusin', function(e) {
+        const card = e.target.closest('.showcase-card');
+        if (!card || !card.matches(':focus-visible')) return;
+        card.scrollIntoView({ inline: 'start', block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      });
+
       // Keyboard arrow navigation when section is focused
       document.addEventListener('keydown', function(e) {
         const rect = track.getBoundingClientRect();
         const inView = rect.top < window.innerHeight && rect.bottom > 0;
         if (!inView) return;
         if (e.key === 'ArrowLeft') {
-          track.scrollBy({ left: -getCardWidth(), behavior: 'smooth' });
+          scrollTrack(-getCardWidth());
         } else if (e.key === 'ArrowRight') {
-          track.scrollBy({ left: getCardWidth(), behavior: 'smooth' });
+          scrollTrack(getCardWidth());
         }
       });
 
