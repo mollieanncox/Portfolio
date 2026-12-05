@@ -1,0 +1,296 @@
+---
+name: Mollie Cox Portfolio
+description: A cream ledger of work and outcomes, annotated in orange and purple.
+colors:
+  signal-orange: "#E13D0F"
+  signal-orange-deep: "#A8290A"
+  crayon-purple: "#9B40C4"
+  crayon-wash: "#F0E5F8"
+  cream: "#F4EFE5"
+  cream-warm: "#EBE3D2"
+  ink: "#02101D"
+  ink-soft: "#1F2A37"
+  ink-muted: "#6B6B5E"
+  navy: "#062E5C"
+  taupe: "#7A6A4F"
+  slate: "#5C6770"
+typography:
+  display:
+    fontFamily: "new-spirit, Georgia, serif"
+    fontSize: "clamp(3rem, 8vw, 7rem)"
+    fontWeight: 500
+    lineHeight: 0.95
+    letterSpacing: "-0.02em"
+  headline:
+    fontFamily: "new-spirit, Georgia, serif"
+    fontSize: "clamp(2.25rem, 5vw, 4.5rem)"
+    fontWeight: 500
+    lineHeight: 1
+    letterSpacing: "-0.015em"
+  title:
+    fontFamily: "new-spirit, Georgia, serif"
+    fontSize: "clamp(1.75rem, 3vw, 2.75rem)"
+    fontWeight: 500
+    lineHeight: 1.1
+    letterSpacing: "-0.01em"
+  body:
+    fontFamily: "Satoshi-Variable, Satoshi, -apple-system, BlinkMacSystemFont, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.625
+    fontFeature: "'ss01', 'ss02'"
+  label:
+    fontFamily: "JetBrains Mono, ui-monospace, monospace"
+    fontSize: "0.75rem"
+    fontWeight: 400
+    lineHeight: 1.33
+    letterSpacing: "0.18em"
+rounded:
+  sm: "2px"
+  md: "12px"
+  lg: "16px"
+  frame: "18px"
+  showcase: "20px"
+  pill: "999px"
+spacing:
+  gutter: "24px"
+  gutter-wide: "40px"
+  gap-sm: "12px"
+  gap-md: "32px"
+  gap-lg: "64px"
+  section: "96px"
+  section-wide: "128px"
+components:
+  button-primary:
+    backgroundColor: "{colors.signal-orange}"
+    textColor: "{colors.cream}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "12px 24px"
+  button-primary-hover:
+    backgroundColor: "{colors.signal-orange-deep}"
+  button-contact:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.cream}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "8px 20px"
+  button-contact-hover:
+    backgroundColor: "{colors.signal-orange}"
+  button-voice:
+    backgroundColor: "{colors.crayon-purple}"
+    textColor: "{colors.cream}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "12px 24px"
+  button-voice-hover:
+    backgroundColor: "{colors.signal-orange}"
+  button-ghost:
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "12px 24px"
+  button-ghost-hover:
+    textColor: "{colors.signal-orange}"
+  button-ghost-on-ink:
+    textColor: "{colors.cream}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "12px 24px"
+  eyebrow:
+    textColor: "{colors.signal-orange}"
+    typography: "{typography.label}"
+  eyebrow-voice:
+    textColor: "{colors.crayon-purple}"
+    typography: "{typography.label}"
+  belief-card:
+    backgroundColor: "{colors.cream}"
+    rounded: "{rounded.sm}"
+  lesson-card:
+    backgroundColor: "{colors.cream}"
+    rounded: "{rounded.lg}"
+    padding: "40px"
+  shot-frame:
+    backgroundColor: "{colors.cream}"
+    rounded: "{rounded.frame}"
+  showcase-card:
+    textColor: "{colors.cream}"
+    rounded: "{rounded.showcase}"
+    width: "clamp(320px, 78vw, 460px)"
+    height: "clamp(480px, 72vh, 580px)"
+  voice-band:
+    backgroundColor: "{colors.crayon-wash}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.frame}"
+    padding: "clamp(28px, 5vw, 72px)"
+---
+
+# Design System: Mollie Cox Portfolio
+
+## Overview
+
+**Creative North Star: "The Annotated Ledger"**
+
+The site is a ledger kept by the person who did the work. The page is cream paper ruled with faint vertical column lines. Entries are set down as record: a serif headline that states the claim, a figure that proves it, and a small monospace label that says what the figure counts. Nothing on the page is decoration standing in for evidence.
+
+Two colors annotate the record, and each has one job. Signal Orange marks what the reader should not miss: the label above an entry, the full stop that closes a headline, the primary action. Crayon Purple is the author's own hand in the margin: an italic word of emphasis, a personal-tone section. When the ledger turns to a case study it turns the page over, to an ink-dark ground with a fine square grid and a single colored wash, and the work is laid on top as an object.
+
+The feel is precise and editorial. Components read as typeset parts of a document, with monospace capitals, hairline rules and exact alignment. The system rejects two looks by name: the generic SaaS template, and the corporate resume site.
+
+**Key Characteristics:**
+- Cream paper ruled with vertical column lines, closed above and below by double-rule bands.
+- A serif that states, a sans that explains, and a monospace that labels.
+- Figures set large in the display serif, each with a monospace caption.
+- Signal Orange for the record, Crayon Purple for the author's voice.
+- Flat pages. Only work artifacts cast a shadow.
+- Ink-dark case study grounds with a square grid, a colored wash and paper grain.
+
+## Colors
+
+A warm paper-and-ink base carrying two annotation colors that never trade places.
+
+### Primary
+- **Signal Orange** (#E13D0F): The mark of the record. It sets every eyebrow label, the full stop after display headlines, primary buttons, dot bullets, the nav underline, belief card borders and text selection. Tailwind name: `orange`.
+- **Signal Orange Deep** (#A8290A): The pressed state of Signal Orange. It appears only as the hover ground of primary buttons. Tailwind name: `orange-deep`.
+
+### Secondary
+- **Crayon Purple** (#9B40C4): The author's voice. It colors italic emphasis inside headlines, the voice eyebrow above personal-tone sections, and the one button that leads to the AI operating model.
+- **Crayon Wash** (#F0E5F8): The pale lavender ground of the voice band, the single section on the homepage that speaks in the first person about method.
+
+### Tertiary
+- **Navy** (#062E5C), **Taupe** (#7A6A4F) and **Slate** (#5C6770): Diagram colors. They fill and stroke the hand-drawn diagrams and icons inside case studies. They do not color text, buttons or page grounds.
+
+### Neutral
+- **Cream** (#F4EFE5): The paper. Default page ground, and the text color on every dark surface.
+- **Cream Warm** (#EBE3D2): A slightly deeper paper for comparison panels and quiet insets.
+- **Ink** (#02101D): Near-black navy. Headlines, the Contact button, the footer and every case study hero ground.
+- **Ink Soft** (#1F2A37): Body copy and resting nav links.
+- **Ink Muted** (#6B6B5E): Monospace captions under figures and other metadata.
+
+Hairlines are Ink at low opacity, not a separate gray: 5% under the header, 10% between rows and around cards, 15% inside the stat grid.
+
+Each showcase card and case study hero carries its own dark ground and wash: purple for the design system, amber for Course Code, gold for the repositioning, cyan for the Linear migration. These are per-case themes set inline, not system tokens.
+
+### Named Rules
+**The Two Pens Rule.** Orange records, purple speaks. Signal Orange marks labels, full stops and actions. Crayon Purple marks the author's voice. The two never swap jobs and never share an element.
+
+**The Full Stop Rule.** Display headlines end in a Signal Orange full stop, set at 85% of the headline size. Figures never take one.
+
+## Typography
+
+**Display Font:** New Spirit (with Georgia, serif), from Adobe Fonts
+**Body Font:** Satoshi (with the system sans stack), from Fontshare
+**Label/Mono Font:** JetBrains Mono (with ui-monospace), from Google Fonts
+
+**Character:** A characterful editorial serif carries every claim and every figure. A clean geometric sans explains. A monospace in spaced capitals labels, like column headings in a ledger.
+
+### Hierarchy
+- **Display** (500, clamp(3rem, 8vw, 7rem), 0.95): The homepage statement only. Held to about 18 characters per line.
+- **Headline** (500, clamp(2.25rem, 5vw, 4.5rem), 1.0): Case study titles and section headlines, held to 20 to 28 characters per line. Stat figures use the same face at up to clamp(4rem, 9vw, 8.5rem) with a 0.85 line height.
+- **Title** (500, clamp(1.75rem, 3vw, 2.75rem), 1.1): Headings inside long-form case studies, and card titles at 1.5rem.
+- **Body** (400, 1.125rem, 1.625): Running copy in Ink Soft, held to 68 characters per line. Lead paragraphs step up to 1.25rem or 1.5rem.
+- **Label** (400, 0.75rem, 0.18em, uppercase): Eyebrows, stat captions, button text, metadata. Button text tightens to 0.15em. Footer labels drop to 10px.
+
+**Known defect, confirmed by the owner.** Body copy currently renders in italic. The Fontshare link requests weights 301, 401, 501 and 701, which are the italic faces. The standard is upright Satoshi. Italic belongs only to New Spirit emphasis.
+
+### Named Rules
+**The Three Voices Rule.** The serif states, the sans explains, the mono labels. A claim or a figure is always New Spirit. An explanation is always Satoshi. Anything that names, counts or dates is always JetBrains Mono in capitals.
+
+**The Medium Weight Rule.** New Spirit is set at 500 everywhere. It reads too heavy at bold, so no heading is ever bold.
+
+## Layout
+
+Content sits in one centered container, 80rem wide, with 24px gutters that widen to 40px from 768px up. Sections are separated by generous vertical space: 96px on phones and 128px on larger screens, with the occasional 80px or 112px section for tighter passages.
+
+Inside the container the grid is twelve columns from 768px up, and a single column below it. Common splits are 7 and 5 for a headline beside an artifact, and 1, 7 and 4 for the numbered list rows. Almost all responsive behavior hangs on that one breakpoint.
+
+Text measure is set in characters, not pixels. Running copy holds to 68 characters. Headlines hold to 20 to 28. This keeps the serif from running long and leaves open paper beside it.
+
+The paper itself is ruled. Light sections carry vertical column lines every 96px, with a fainter line every 24px, and are closed 32px from the top and bottom by a 12px double-rule band. Dark sections carry a 48px square grid in white at 3% opacity.
+
+Page entrances rise. Hero elements fade up 34px over 0.7 seconds in a short stagger, and a few elements drift slightly against the scroll.
+
+## Elevation & Depth
+
+The page is flat, like paper. Sections are separated by ground color and hairline rules, never by shadow. Depth is reserved for work artifacts: the showcase cards and the screenshot frames sit on the page as objects and cast a soft, layered shadow tinted with Ink.
+
+### Shadow Vocabulary
+- **Showcase rest** (`box-shadow: 0 1px 2px rgba(2,16,29,0.04), 0 8px 24px rgba(2,16,29,0.08), 0 20px 60px rgba(2,16,29,0.05)`): Showcase cards at rest.
+- **Showcase lift** (`box-shadow: 0 1px 2px rgba(2,16,29,0.06), 0 16px 40px rgba(2,16,29,0.14), 0 32px 80px rgba(2,16,29,0.10)`): Showcase cards on hover, paired with a 4px rise.
+- **Screenshot frame** (`box-shadow: 0 1px 0 rgba(2,16,29,0.04), 0 12px 32px -8px rgba(2,16,29,0.18), 0 24px 56px -16px rgba(2,16,29,0.12)`): Product screenshots inside case studies.
+
+### Named Rules
+**The Paper and Objects Rule.** Paper is flat. Only objects placed on the paper cast a shadow. A card that holds text is paper and takes a hairline border. A card that holds work is an object and takes a shadow.
+
+## Shapes
+
+Three corner families, each tied to a kind of thing. Actions are full pills (999px). Artifacts and panels are softly rounded: 12px for small inset cards, 16px for lesson cards, 18px for screenshot frames and bands, 20px for showcase cards. Ledger elements stay nearly square: belief cards take a 2px corner, and the stat grid and list rows have none.
+
+Borders are hairlines in Ink at 10%. Two things break that on purpose: the stat grid opens with a solid 2px Ink rule, and belief cards carry a 2px Signal Orange border at half strength.
+
+Icons are drawn like linocuts: chunky, slightly imperfect, mixing a Signal Orange fill with a 3px Ink stroke. They stand alone at 52px with no box behind them.
+
+## Components
+
+### Buttons
+- **Shape:** Full pill (999px). Text is the Label style at 0.15em tracking, usually ending in an arrow.
+- **Primary:** Signal Orange ground, Cream text, 12px by 24px padding. Hover deepens to Signal Orange Deep.
+- **Contact:** Ink ground, Cream text, 8px by 20px padding. It sits in the header on every page. Hover turns it Signal Orange.
+- **Voice:** Crayon Purple ground, Cream text. Used once, on the voice band. Hover turns it Signal Orange.
+- **Ghost:** No ground, a 1px border at 30% of the text color. Ink on cream, Cream on ink. Hover turns both border and text Signal Orange.
+- **Text link:** Label style in Ink with a hairline underline. Hover turns it Signal Orange.
+
+All color changes take 200ms.
+
+### Eyebrows
+- **Style:** Label style in Signal Orange, set above almost every headline. It names the company and dates of an entry, or the section.
+- **Voice variant:** The same style in Crayon Purple, above personal-tone sections.
+
+### Stats
+- **Style:** A figure in New Spirit with a monospace caption beneath in Ink Muted. Captions reserve two lines so neighboring figures stay aligned.
+- **Stat grid:** On the homepage, four figures sit in a two by two grid that opens with a 2px Ink rule and is divided by hairlines.
+- **On ink:** Figures turn Cream and captions drop to Cream at 60%.
+
+### Cards / Containers
+- **Belief card:** Cream ground, 2px corner, 2px Signal Orange border at 50%. Hover strengthens the border to 90% and lifts the card 2px. Holds a linocut icon, a numbered title and a short body.
+- **Lesson card:** Cream ground, 16px corner, hairline border, 32px padding that widens to 40px. The workhorse container inside case studies.
+- **Screenshot frame:** 18px corner, hairline border, the screenshot shadow, and a centered monospace caption beneath.
+- **Voice band:** Crayon Wash ground, 18px corner, padding of clamp(28px, 5vw, 72px), with a Crayon Purple hairline dividing copy from figures.
+
+### Navigation
+- **Header:** Fixed, Cream at 80% with a backdrop blur and a 5% Ink hairline beneath. The name sits left in New Spirit with its orange full stop.
+- **Links:** Satoshi in Ink Soft. Hover darkens to Ink and draws a 1px Signal Orange underline from left to right over 300ms. The current page keeps the underline.
+- **Mobile:** Below 768px the links collapse behind a three-line toggle that opens a full-screen Cream overlay.
+- **Footer:** Ink ground with the 48px square grid, three columns, monospace column labels in Cream at 45%.
+
+### Showcase Card
+The signature component. A tall card with a 20px corner, clamp(320px, 78vw, 460px) wide and clamp(480px, 72vh, 580px) tall, set in a horizontal track that snaps and can be dragged, swiped or stepped with round Ink arrow buttons. Each card has its own dark ground, a radial color wash, a paper-grain overlay, an outlined numeral in the corner and a piece of artwork. At the foot sit the eyebrow, a serif title, a two-line hook, and one large figure with its caption. Hover lifts the card 4px, deepens its shadow and shifts the artwork slightly.
+
+### Case Study Hero
+Ink ground, 48px square grid, one radial wash keyed to the case, grain on top. A back link, an eyebrow, a Cream headline with its orange full stop, a summary, and a diagram anchored right. Below a hairline, a row of labeled facts such as role, duration, team and outcome.
+
+### List Row
+Used for the operating model work. A full-width row opened by a hairline that turns Signal Orange on hover. A monospace number, an eyebrow and serif title with a one-line summary, and a figure with its caption at the right.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** end display headlines with a Signal Orange full stop at 85% size.
+- **Do** put a monospace label above an entry and a monospace caption under every figure.
+- **Do** set every claim and every figure in New Spirit at weight 500.
+- **Do** keep running copy to 68 characters per line and headlines to 20 to 28.
+- **Do** keep pages flat, and give shadows only to showcase cards and screenshot frames.
+- **Do** make every action a full pill in monospace capitals.
+- **Do** separate sections with ground color and Ink hairlines at 10%.
+- **Do** keep Crayon Purple for the author's voice: italic emphasis, voice eyebrows, the voice band.
+
+### Don't:
+- **Don't** let the site resemble a generic SaaS template: no gradient hero, no row of three feature cards, no stock icon set.
+- **Don't** let the site resemble a corporate resume site: no formal CV laid out as a web page with no point of view.
+- **Don't** use Signal Orange and Crayon Purple on the same element, or swap their jobs.
+- **Don't** put a full stop after a figure.
+- **Don't** set New Spirit in bold.
+- **Don't** set body copy in italic. Italic belongs to New Spirit emphasis.
+- **Don't** add a shadow to a card that holds only text.
+- **Don't** use Navy, Taupe or Slate outside diagrams and icons.
+- **Don't** box the linocut icons or shrink them below 52px.
