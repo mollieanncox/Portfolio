@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T01:02:40Z",
+  "generatedAt": "2026-12-05T01:35:30Z",
   "title": "Design System: Mollie Cox Portfolio",
   "extensions": {
     "colorMeta": {
@@ -244,6 +244,11 @@
         "name": "ease-showcase",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
         "purpose": "Showcase card lift over 0.5s and artwork shift over 0.6s."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Nothing changes position: no entrance rise, no scroll drift, no smooth scrolling, no hover lift. Color, border and shadow changes stay."
       }
     ],
     "breakpoints": [
@@ -383,7 +388,9 @@
       "Do keep pages flat, and give shadows only to showcase cards and screenshot frames.",
       "Do make every action a full pill in monospace capitals.",
       "Do separate sections with ground color and Ink hairlines at 10%.",
-      "Do keep Crayon Purple for the author's voice: italic emphasis, voice eyebrows, the voice band."
+      "Do keep Crayon Purple for the author's voice: italic emphasis, voice eyebrows, the voice band.",
+      "Do ring keyboard focus in Signal Orange, 2px wide and 3px off the element. The voice button takes a Crayon Purple ring.",
+      "Do gate every movement behind the visitor's motion preference."
     ],
     "donts": [
       "Don't let the site resemble a generic SaaS template: no gradient hero, no row of three feature cards, no stock icon set.",

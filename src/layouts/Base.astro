@@ -110,10 +110,12 @@ const isAbout = path === '/about';
           id="mobile-menu-toggle"
           class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5"
           aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
         >
-          <span class="hamburger-line block w-6 h-0.5 bg-ink transition-all duration-300"></span>
-          <span class="hamburger-line block w-6 h-0.5 bg-ink transition-all duration-300"></span>
-          <span class="hamburger-line block w-6 h-0.5 bg-ink transition-all duration-300"></span>
+          <span class="hamburger-line block w-6 h-0.5 bg-ink transition-all duration-300 motion-reduce:transition-none"></span>
+          <span class="hamburger-line block w-6 h-0.5 bg-ink transition-all duration-300 motion-reduce:transition-none"></span>
+          <span class="hamburger-line block w-6 h-0.5 bg-ink transition-all duration-300 motion-reduce:transition-none"></span>
         </button>
       </nav>
     </header>
@@ -165,13 +167,19 @@ const isAbout = path === '/about';
       const menu = document.getElementById('mobile-menu');
       const lines = document.querySelectorAll('.hamburger-line');
       const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+      // Everything behind the open menu is taken out of the tab order,
+      // so keyboard focus can never land on something the overlay hides.
+      const behindMenu = document.querySelectorAll('body > header, body > main, body > footer');
       let isOpen = false;
-      function setMenu(open) {
+      function setMenu(open, restoreFocus = false) {
         if (!menu) return;
         isOpen = open;
+        toggle?.setAttribute('aria-expanded', String(open));
+        behindMenu.forEach(el => el.toggleAttribute('inert', open));
         if (open) {
           menu.style.display = 'block';
           document.body.style.overflow = 'hidden';
+          closeBtn?.focus();
           // Hamburger morphs to X
           lines[0]?.classList.add('translate-y-2', 'rotate-45');
           lines[1]?.classList.add('opacity-0');
@@ -183,11 +191,15 @@ const isAbout = path === '/about';
           lines[0]?.classList.remove('translate-y-2', 'rotate-45');
           lines[1]?.classList.remove('opacity-0');
           lines[2]?.classList.remove('-translate-y-2', '-rotate-45');
+          if (restoreFocus) toggle?.focus();
         }
       }
       toggle?.addEventListener('click', () => setMenu(!isOpen));
-      closeBtn?.addEventListener('click', () => setMenu(false));
+      closeBtn?.addEventListener('click', () => setMenu(false, true));
       mobileLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen) setMenu(false, true);
+      });
       // Close on resize to desktop (avoids stuck-open state on rotation)
       window.addEventListener('resize', () => {
         if (window.innerWidth >= 768 && isOpen) setMenu(false);
@@ -229,17 +241,28 @@ const isAbout = path === '/about';
       var els = Array.prototype.slice.call(document.querySelectorAll('[data-plx]'));
       if (!els.length) return;
       var raf = null;
+      // Visitors who ask for reduced motion get the composition at rest:
+      // each piece keeps its tilt and nothing drifts against the scroll.
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
       function plx() {
+        raf = null;
+        if (reduce.matches) {
+          els.forEach(function (el) {
+            el.style.transform = el.dataset.rot ? 'rotate(' + el.dataset.rot + 'deg)' : '';
+          });
+          return;
+        }
         var vhc = window.innerHeight / 2;
         els.forEach(function (el) {
           var r = el.getBoundingClientRect();
           var off = ((r.top + r.height / 2) - vhc) * parseFloat(el.dataset.plx);
           el.style.transform = 'rotate(' + (el.dataset.rot || 0) + 'deg) translateY(' + off.toFixed(1) + 'px)';
         });
-        raf = null;
       }
-      window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(plx); }, { passive: true });
-      window.addEventListener('resize', function () { if (!raf) raf = requestAnimationFrame(plx); });
+      function queue() { if (!reduce.matches && !raf) raf = requestAnimationFrame(plx); }
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      if (reduce.addEventListener) reduce.addEventListener('change', plx);
       plx();
     })();
   </script>
