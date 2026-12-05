@@ -191,7 +191,7 @@ Each showcase card and case study hero carries its own dark ground and wash: pur
 - **Body** (400, 1.125rem, 1.625): Running copy in Ink Soft, held to 68 characters per line. Lead paragraphs step up to 1.25rem or 1.5rem.
 - **Label** (400, 0.75rem, 0.18em, uppercase): Eyebrows, stat captions, button text, metadata. Button text tightens to 0.15em. Footer labels drop to 10px.
 
-**Known defect, confirmed by the owner.** Body copy currently renders in italic. The Fontshare link requests weights 301, 401, 501 and 701, which are the italic faces. The standard is upright Satoshi. Italic belongs only to New Spirit emphasis.
+Body copy is upright. Satoshi italic appears only for a single emphasized word, a title, or a short caption. Emphasis inside a headline is New Spirit italic.
 
 ### Named Rules
 **The Three Voices Rule.** The serif states, the sans explains, the mono labels. A claim or a figure is always New Spirit. An explanation is always Satoshi. Anything that names, counts or dates is always JetBrains Mono in capitals.
@@ -290,7 +290,7 @@ Used for the operating model work. A full-width row opened by a hairline that tu
 - **Don't** use Signal Orange and Crayon Purple on the same element, or swap their jobs.
 - **Don't** put a full stop after a figure.
 - **Don't** set New Spirit in bold.
-- **Don't** set body copy in italic. Italic belongs to New Spirit emphasis.
+- **Don't** set passages of body copy in italic. Satoshi italic is for a single word, a title or a short caption.
 - **Don't** add a shadow to a card that holds only text.
 - **Don't** use Navy, Taupe or Slate outside diagrams and icons.
 - **Don't** box the linocut icons or shrink them below 52px.

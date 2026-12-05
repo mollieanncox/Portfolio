@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T00:46:52Z",
+  "generatedAt": "2026-12-05T01:02:40Z",
   "title": "Design System: Mollie Cox Portfolio",
   "extensions": {
     "colorMeta": {
@@ -391,7 +391,7 @@
       "Don't use Signal Orange and Crayon Purple on the same element, or swap their jobs.",
       "Don't put a full stop after a figure.",
       "Don't set New Spirit in bold.",
-      "Don't set body copy in italic. Italic belongs to New Spirit emphasis.",
+      "Don't set passages of body copy in italic. Satoshi italic is for a single word, a title or a short caption.",
       "Don't add a shadow to a card that holds only text.",
       "Don't use Navy, Taupe or Slate outside diagrams and icons.",
       "Don't box the linocut icons or shrink them below 52px."
