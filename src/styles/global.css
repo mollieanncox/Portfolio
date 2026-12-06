@@ -140,6 +140,146 @@
   }
 
   /* ============================================================
+     MOBILE MENU
+     The overlay scrolls when the links are taller than the screen
+     (landscape phones, large text), and centres them when they fit.
+     ============================================================ */
+  .mobile-menu-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem 2rem 3rem;
+    min-height: calc(100vh - 5.25rem);
+    min-height: calc(100dvh - 5.25rem);
+  }
+  .mobile-menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.5rem, 3vh, 1.5rem);
+  }
+  .mobile-menu-link {
+    @apply font-display text-ink;
+    font-size: 2.25rem;
+    line-height: 1.2;
+    padding-block: 0.25rem;
+    align-self: flex-start;
+  }
+  .mobile-menu-link[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: #E13D0F;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Footer links: stacked rows, a full 44px tall on touch screens. */
+  .footer-link {
+    @apply block text-cream hover:text-orange transition-colors;
+    padding-block: 0.375rem;
+  }
+  /* Small standalone text links get a larger hit area on touch screens
+     without moving the text or its underline. */
+  .tap-pad { position: relative; }
+  @media (pointer: coarse) {
+    .footer-link { padding-block: 0.625rem; }
+    .tap-pad::before {
+      content: '';
+      position: absolute;
+      inset: -14px -10px;
+    }
+  }
+
+  /* ============================================================
+     FLOW STEPS
+     The phone form of a process diagram: the same steps, top to bottom,
+     joined by a hairline rail. The drawn diagram takes over when there
+     is room for its labels to be read.
+     ============================================================ */
+  .flow-steps { list-style: none; margin: 0; padding: 0; }
+  .flow-steps > li {
+    position: relative;
+    padding: 0.15rem 0 1.4rem 2.9rem;
+  }
+  .flow-steps > li:last-child { padding-bottom: 0; }
+  .flow-steps > li::before {
+    content: '';
+    position: absolute;
+    left: 0.97rem;
+    top: 2.2rem;
+    bottom: 0.2rem;
+    width: 1px;
+    background: rgba(2, 16, 29, 0.22);
+  }
+  .flow-steps > li:last-child::before { display: none; }
+  .flow-step-num {
+    @apply font-mono text-xs text-ink bg-white;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 1.5px solid var(--step, #02101D);
+    letter-spacing: 0.04em;
+  }
+  .flow-step-kicker { @apply font-mono text-xs uppercase tracking-[0.15em] text-ink-muted; }
+  .flow-step-name { @apply font-display text-xl text-ink leading-tight; }
+  .flow-step-note { @apply text-sm text-ink-soft leading-snug mt-0.5; }
+  .flow-steps > li.is-uncertain .flow-step-num { border-style: dashed; }
+  .flow-steps > li.is-uncertain .flow-step-name { @apply text-ink-muted; }
+  .flow-thread {
+    @apply font-mono text-xs uppercase tracking-[0.12em];
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px dashed currentColor;
+  }
+
+  /* ============================================================
+     BAR COMPARE
+     Two labelled bars on one scale, with a target tick on each track.
+     Built in HTML so the labels stay readable at every width.
+     ============================================================ */
+  .bar-compare { position: relative; padding-bottom: 2.25rem; }
+  .bar-compare-row + .bar-compare-row { margin-top: 1.75rem; }
+  .bar-compare-head {
+    @apply flex items-baseline justify-between gap-4 mb-2;
+  }
+  .bar-compare-label { @apply font-mono text-xs uppercase tracking-[0.15em]; }
+  .bar-compare-value { @apply font-display text-xl md:text-2xl text-ink leading-none; }
+  .bar-compare-track { @apply h-9 md:h-11; position: relative; }
+  .bar-compare-bar { height: 100%; border-radius: 4px; }
+  .bar-compare-tick {
+    position: absolute;
+    top: -0.4rem;
+    bottom: -0.4rem;
+    border-left: 1px dashed rgba(2, 16, 29, 0.55);
+  }
+  .bar-compare-target {
+    @apply font-mono text-xs uppercase tracking-[0.15em] text-ink-muted;
+    position: absolute;
+    bottom: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  /* Voice band figures: a row under the copy until there is room beside it. */
+  .voice-stats {
+    @apply grid gap-7 sm:grid-cols-3;
+    border-top: 1px solid rgba(155, 64, 196, 0.3);
+    padding-top: 2rem;
+  }
+  @media (min-width: 1024px) {
+    .voice-stats {
+      @apply flex flex-col;
+      border-top: 0;
+      padding-top: 0;
+      border-left: 1px solid rgba(155, 64, 196, 0.3);
+      padding-left: clamp(24px, 3vw, 44px);
+    }
+  }
+
+  /* ============================================================
      HERO FACTS
      Role, scope and side venture as ledger rows: mono label, plain value.
      ============================================================ */

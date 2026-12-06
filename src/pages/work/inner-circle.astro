@@ -439,12 +439,9 @@ import CaseClose from '../../components/CaseClose.astro';
           anonymized.
         </p>
         <!-- The closed loop SVG -->
-        <div class="max-w-3xl mx-auto">
-          <svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" role="img" aria-label="A closed feedback loop showing one customer journey. A quote enters at the top and travels clockwise through six numbered stations around a circular loop: Conversation, Theme, Synthesis, Ownership, Decision, Return. The customer sits at the center of the loop as the destination of all activity.">
-            <!-- The customer's voice, positioned above the loop -->
-            <foreignObject x="180" y="30" width="540" height="60">
-              <p xmlns="http://www.w3.org/1999/xhtml" style="font-family: 'new-spirit', Georgia, serif; font-style: italic; font-size: 20px; color: #02101D; margin: 0; line-height: 1.4; text-align: center; opacity: 0.88;">"We can't get data out of the platform fast enough&nbsp;to&nbsp;act&nbsp;on&nbsp;it."</p>
-            </foreignObject>
+        <p class="font-display italic text-xl md:text-2xl text-ink text-center leading-snug max-w-[30ch] mx-auto" style="text-wrap: balance;">"We can't get data out of the platform fast enough to act on it."</p>
+        <div class="mx-auto mt-2" style="max-width: 420px;">
+          <svg viewBox="250 96 400 444" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" role="img" aria-label="A closed feedback loop showing one customer journey. A quote enters at the top and travels clockwise through six numbered stations around a circular loop: Conversation, Theme, Synthesis, Ownership, Decision, Return. The customer sits at the center of the loop as the destination of all activity.">
             <!-- Subtle entry line from quote down to station 01 -->
             <line x1="450" y1="100" x2="450" y2="140" stroke="#E13D0F" stroke-width="1.5" opacity="0.4"/>
             <!-- The loop arc -->
@@ -452,38 +449,38 @@ import CaseClose from '../../components/CaseClose.astro';
             <!-- Center: customer (focal point) -->
             <g>
               <circle cx="450" cy="330" r="60" fill="#02101D"/>
-              <text x="450" y="328" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#F5806A" letter-spacing="2.5">CUSTOMER</text>
-              <text x="450" y="348" text-anchor="middle" font-family="'new-spirit', Georgia, serif" font-style="italic" font-size="11" fill="#F4EFE5" opacity="0.65">at the center</text>
+              <text x="450" y="328" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#F5806A" letter-spacing="2">CUSTOMER</text>
+              <text x="450" y="348" text-anchor="middle" font-family="'new-spirit', Georgia, serif" font-style="italic" font-size="13" fill="#F4EFE5" opacity="0.8">at the center</text>
             </g>
             <!-- Station 01: Conversation (top, emphasized) -->
             <g>
               <circle cx="450" cy="160" r="30" fill="#FFFFFF" stroke="#E13D0F" stroke-width="2.5"/>
-              <text x="450" y="166" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" fill="#A8290A" letter-spacing="1.5" font-weight="500">01</text>
+              <text x="450" y="166" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="15" fill="#A8290A" letter-spacing="1.5" font-weight="500">01</text>
             </g>
             <!-- Station 02: Theme (2 o'clock) -->
             <g>
               <circle cx="597" cy="245" r="26" fill="#FFFFFF" stroke="#9B40C4" stroke-width="2"/>
-              <text x="597" y="251" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#9B40C4" letter-spacing="1.5" font-weight="500">02</text>
+              <text x="597" y="251" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" fill="#8F39B8" letter-spacing="1.5" font-weight="500">02</text>
             </g>
             <!-- Station 03: Synthesis (4 o'clock) -->
             <g>
               <circle cx="597" cy="415" r="26" fill="#FFFFFF" stroke="#062E5C" stroke-width="2"/>
-              <text x="597" y="421" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#062E5C" letter-spacing="1.5" font-weight="500">03</text>
+              <text x="597" y="421" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" fill="#062E5C" letter-spacing="1.5" font-weight="500">03</text>
             </g>
             <!-- Station 04: Ownership (bottom) -->
             <g>
               <circle cx="450" cy="500" r="26" fill="#FFFFFF" stroke="#7A6A4F" stroke-width="2"/>
-              <text x="450" y="506" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#7A6A4F" letter-spacing="1.5" font-weight="500">04</text>
+              <text x="450" y="506" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" fill="#6B5C43" letter-spacing="1.5" font-weight="500">04</text>
             </g>
             <!-- Station 05: Decision (8 o'clock, emphasized) -->
             <g>
               <circle cx="303" cy="415" r="30" fill="#FFFFFF" stroke="#E13D0F" stroke-width="2.5"/>
-              <text x="303" y="421" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" fill="#A8290A" letter-spacing="1.5" font-weight="500">05</text>
+              <text x="303" y="421" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="15" fill="#A8290A" letter-spacing="1.5" font-weight="500">05</text>
             </g>
             <!-- Station 06: Return (10 o'clock) -->
             <g>
               <circle cx="303" cy="245" r="26" fill="#FFFFFF" stroke="#9B40C4" stroke-width="2"/>
-              <text x="303" y="251" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#9B40C4" letter-spacing="1.5" font-weight="500">06</text>
+              <text x="303" y="251" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" fill="#8F39B8" letter-spacing="1.5" font-weight="500">06</text>
             </g>
           </svg>
         </div>
@@ -493,7 +490,7 @@ import CaseClose from '../../components/CaseClose.astro';
             { num: '01', name: 'Conversation', desc: 'Customer feedback captured in structured settings.', example: 'London cohort', color: '#A8290A' },
             { num: '02', name: 'Theme capture', desc: 'Quotes, patterns, and asks documented.', example: 'Export velocity', color: '#8F39B8' },
             { num: '03', name: 'Synthesis', desc: 'Themes clustered and prioritized across customers.', example: '6 customers', color: '#062E5C' },
-            { num: '04', name: 'Ownership', desc: 'Routed to the right PM, PX lead, or CX owner.', example: 'Data platform PM', color: '#7A6A4F' },
+            { num: '04', name: 'Ownership', desc: 'Routed to the right PM, PX lead, or CX owner.', example: 'Data platform PM', color: '#6B5C43' },
             { num: '05', name: 'Decision', desc: 'Roadmap, education, or adoption implication named.', example: 'P1 next quarter', color: '#A8290A' },
             { num: '06', name: 'Return', desc: 'Customer sees what happened with their input.', example: 'Customer hears back', color: '#8F39B8' },
           ].map((step) => (
