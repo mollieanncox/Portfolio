@@ -105,6 +105,24 @@
   }
 
   /* ============================================================
+     PILL BUTTONS
+     Ink for the contact action, a hairline ghost for the quiet one.
+     44px tall so they are comfortable under a thumb.
+     ============================================================ */
+
+  .btn-pill {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-mono text-xs uppercase tracking-[0.15em] transition-colors;
+    border-radius: 999px;
+    min-height: 44px;
+  }
+  .btn-pill-ink {
+    @apply bg-ink text-cream hover:bg-orange-deep;
+  }
+  .btn-pill-ghost {
+    @apply border border-ink/30 text-ink hover:border-orange-deep hover:text-orange-deep;
+  }
+
+  /* ============================================================
      STATS
      Hero numbers in BRAND ORANGE. No periods on numbers.
      ============================================================ */

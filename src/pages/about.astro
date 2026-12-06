@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ContactBand from '../components/ContactBand.astro';
 const leadershipTestimonials = [
   {
     quote: "Mollie has a rare combination of charisma, exceptional intelligence, and leadership in one human being, and the field of design is lucky to have someone in it with such a skillset. Her leadership inspires confidence and fosters a sense of purpose.",
@@ -451,33 +452,5 @@ const workHistory = [
   <!-- ============================== -->
   <!-- Contact -->
   <!-- ============================== -->
-  <section class="grid-backdrop overflow-hidden border-b border-ink/10">
-    <div class="grid-backdrop-band-top"></div>
-    <div class="grid-backdrop-band-bottom"></div>
-    <div class="max-w-7xl mx-auto px-6 md:px-10 py-28 md:py-36 relative z-10">
-      <p class="eyebrow-voice mb-8">Get in touch</p>
-      <h2 class="font-display text-ink leading-[0.95] tracking-tight mb-12" style="font-size: clamp(2rem, 6vw, 5.5rem);">
-        Always happy to talk shop with thoughtful builders and leaders.<br/>
-        <span class="text-orange">Reach out.</span>
-      </h2>
-      <div class="flex flex-wrap gap-4">
-        <a
-          href="mailto:molliecox@gmail.com"
-          class="inline-flex items-center gap-2 px-6 py-3 bg-orange text-cream font-mono text-xs uppercase tracking-[0.15em] hover:bg-orange-deep transition-colors"
-          style="border-radius: 999px;"
-        >
-          molliecox@gmail.com →
-        </a>
-        <a
-          href="https://linkedin.com/in/molliecox"
-          target="_blank"
-          rel="noopener"
-          class="inline-flex items-center gap-2 px-6 py-3 border border-ink/30 text-ink font-mono text-xs uppercase tracking-[0.15em] hover:border-orange hover:text-orange transition-colors"
-          style="border-radius: 999px;"
-        >
-          LinkedIn →
-        </a>
-      </div>
-    </div>
-  </section>
+  <ContactBand />
 </Base>

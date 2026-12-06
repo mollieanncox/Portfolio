@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ContactBand from '../components/ContactBand.astro';
 ---
 <Base
   title="How I Lead with AI · Mollie Cox"
@@ -519,7 +520,7 @@ import Base from '../layouts/Base.astro';
           each station didn't trust the next. AI dissolved most of those handoffs.
           The defenses became unnecessary.
         </p>
-        <p class="text-xl text-ink-soft leading-relaxed mb-12">
+        <p class="text-xl text-ink-soft leading-relaxed">
           What didn't collapse is taste and judgment. The hundred small calls about
           which screen ships, what the product refuses to be, which ninety-nine
           outputs die so the right one survives. Those calls cost me hundreds of
@@ -528,16 +529,8 @@ import Base from '../layouts/Base.astro';
           The senior move is deleting the anxious artifacts and protecting the
           irreducible ones.
         </p>
-        <div class="flex flex-wrap gap-4">
-          <a
-            href="/work/course-code"
-            class="inline-flex items-center gap-2 px-6 py-3 bg-orange text-cream font-mono text-xs uppercase tracking-[0.15em] hover:bg-orange-deep transition-colors"
-            style="border-radius: 999px;"
-          >
-            Read the Course Code case study →
-          </a>
-        </div>
       </div>
     </div>
   </section>
+  <ContactBand subject="About: the AI operating model" />
 </Base>
