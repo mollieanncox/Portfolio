@@ -105,6 +105,27 @@
   }
 
   /* ============================================================
+     HERO FACTS
+     Role, scope and side venture as ledger rows: mono label, plain value.
+     ============================================================ */
+
+  .hero-facts > div {
+    @apply grid gap-x-6 py-3;
+    grid-template-columns: 4.5rem 1fr;
+    border-top: 1px solid rgba(2, 16, 29, 0.15);
+  }
+  .hero-facts > div:last-child {
+    border-bottom: 1px solid rgba(2, 16, 29, 0.15);
+  }
+  .hero-facts dt {
+    @apply font-mono text-xs uppercase tracking-[0.15em] text-ink-muted;
+    padding-top: 0.3em;
+  }
+  .hero-facts dd {
+    @apply text-lg text-ink leading-snug;
+  }
+
+  /* ============================================================
      PILL BUTTONS
      Ink for the contact action, a hairline ghost for the quiet one.
      44px tall so they are comfortable under a thumb.
