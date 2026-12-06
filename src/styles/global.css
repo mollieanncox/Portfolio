@@ -139,6 +139,19 @@
     @apply w-full;
   }
 
+  /* Skip link: the first Tab stop on every page, shown only when focused. */
+  .skip-link {
+    @apply font-mono text-xs uppercase tracking-[0.15em] bg-ink text-cream;
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 200;
+    padding: 0.9rem 1.25rem;
+    border-radius: 999px;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus { transform: none; }
+
   /* ============================================================
      MOBILE MENU
      The overlay scrolls when the links are taller than the screen

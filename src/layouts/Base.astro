@@ -84,6 +84,7 @@ const isAbout = path === '/about';
     </style>
   </head>
   <body>
+    <a href="#main" class="skip-link">Skip to content</a>
     <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-cream/80 border-b border-ink/5">
       <nav class="max-w-7xl mx-auto px-6 md:px-10 py-5 flex items-center justify-between">
         <a href="/" class="font-display text-xl text-ink hover:text-orange transition-colors">
@@ -181,7 +182,7 @@ const isAbout = path === '/about';
       const mobileLinks = document.querySelectorAll('.mobile-nav-link');
       // Everything behind the open menu is taken out of the tab order,
       // so keyboard focus can never land on something the overlay hides.
-      const behindMenu = document.querySelectorAll('body > header, body > main, body > footer');
+      const behindMenu = document.querySelectorAll('body > .skip-link, body > header, body > main, body > footer');
       let isOpen = false;
       function setMenu(open, restoreFocus = false) {
         if (!menu) return;
@@ -219,7 +220,7 @@ const isAbout = path === '/about';
         if (window.innerWidth >= 768 && isOpen) setMenu(false);
       });
     </script>
-    <main class="pt-24">
+    <main id="main" tabindex="-1" class="pt-24 focus:outline-none">
       <slot />
     </main>
     <footer class="bg-ink text-cream" style="background-image: linear-gradient(to right, rgba(244,239,229,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(244,239,229,0.04) 1px, transparent 1px); background-size: 48px 48px;">

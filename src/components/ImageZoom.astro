@@ -1,0 +1,155 @@
+---
+// Full-size image viewer shared by the case studies.
+// Any <button data-modal-trigger data-modal-src="…" data-modal-caption="…"> opens it.
+// A native <dialog> opened with showModal() makes the rest of the page inert,
+// keeps Tab inside, closes on Escape and returns focus to the button that opened it.
+---
+<dialog id="image-zoom" class="image-zoom" aria-labelledby="image-zoom-caption">
+  <div class="image-zoom-bar">
+    <button type="button" id="image-zoom-size" class="image-zoom-btn" aria-pressed="false" hidden>Actual size</button>
+    <button type="button" id="image-zoom-close" class="image-zoom-btn">Close <span aria-hidden="true">✕</span></button>
+  </div>
+  <div id="image-zoom-stage" class="image-zoom-stage" tabindex="0" role="group" aria-label="Image. Scroll to move around it."></div>
+  <p id="image-zoom-caption" class="image-zoom-caption"></p>
+</dialog>
+
+<style is:global>
+  .image-zoom {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #02101D;
+    color: #F4EFE5;
+    flex-direction: column;
+  }
+  .image-zoom[open] { display: flex; }
+  .image-zoom::backdrop { background: #02101D; }
+  .image-zoom-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    flex-shrink: 0;
+  }
+  .image-zoom-btn {
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border: 1px solid rgba(244, 239, 229, 0.4);
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #F4EFE5;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 150ms, color 150ms;
+  }
+  .image-zoom-btn:hover { background: #F4EFE5; color: #02101D; }
+  .image-zoom-btn:focus-visible,
+  .image-zoom-stage:focus-visible { outline: 2px solid #F5806A; outline-offset: 2px; }
+  .image-zoom-stage {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    padding: 0 1rem;
+  }
+  /* margin:auto centres the image when it fits and still lets every
+     edge be scrolled to when it does not. */
+  .image-zoom-stage img {
+    display: block;
+    margin: auto;
+    flex-shrink: 0;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  .image-zoom-stage.can-zoom img { cursor: zoom-in; }
+  .image-zoom-stage.is-actual img { max-width: none; cursor: zoom-out; }
+  .image-zoom-caption {
+    flex-shrink: 0;
+    margin: 0 auto;
+    padding: 0.9rem 1.25rem 1.1rem;
+    max-width: 75ch;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
+    text-wrap: pretty;
+    color: rgba(244, 239, 229, 0.85);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .image-zoom-btn { transition: none; }
+  }
+</style>
+
+<script>
+  const dialog = document.getElementById('image-zoom') as HTMLDialogElement | null;
+  const stage = document.getElementById('image-zoom-stage');
+  const caption = document.getElementById('image-zoom-caption');
+  const closeBtn = document.getElementById('image-zoom-close');
+  const sizeBtn = document.getElementById('image-zoom-size');
+
+  if (dialog && stage && caption && closeBtn && sizeBtn) {
+    let img: HTMLImageElement | null = null;
+
+    const setActual = (actual: boolean) => {
+      stage.classList.toggle('is-actual', actual);
+      sizeBtn.setAttribute('aria-pressed', String(actual));
+      sizeBtn.textContent = actual ? 'Fit to width' : 'Actual size';
+      if (!actual) stage.scrollTo(0, 0);
+    };
+
+    // Offer "Actual size" only when the image is wider than the space it is shown in.
+    const updateZoom = () => {
+      if (!img || !img.naturalWidth) return;
+      const room = stage.clientWidth - 32;
+      const canZoom = img.naturalWidth > room + 1;
+      stage.classList.toggle('can-zoom', canZoom);
+      sizeBtn.hidden = !canZoom;
+      if (!canZoom) setActual(false);
+    };
+
+    const open = (src: string, text: string) => {
+      stage.replaceChildren();
+      setActual(false);
+      sizeBtn.hidden = true;
+      img = new Image();
+      img.alt = text;
+      img.addEventListener('load', updateZoom);
+      img.addEventListener('click', () => {
+        if (stage.classList.contains('can-zoom')) setActual(!stage.classList.contains('is-actual'));
+      });
+      img.src = src;
+      stage.append(img);
+      caption.textContent = text;
+      document.documentElement.style.overflow = 'hidden';
+      dialog.showModal();
+      closeBtn.focus();
+    };
+
+    document.querySelectorAll<HTMLElement>('[data-modal-trigger]').forEach((trigger) => {
+      trigger.addEventListener('click', () => open(trigger.dataset.modalSrc || '', trigger.dataset.modalCaption || ''));
+    });
+
+    closeBtn.addEventListener('click', () => dialog.close());
+    sizeBtn.addEventListener('click', () => setActual(!stage.classList.contains('is-actual')));
+    // A click on the empty area around the image closes the viewer.
+    stage.addEventListener('click', (e) => { if (e.target === stage) dialog.close(); });
+    window.addEventListener('resize', updateZoom);
+    // Runs for the Close button, Escape and the backdrop alike.
+    dialog.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      stage.replaceChildren();
+      img = null;
+    });
+  }
+</script>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CaseBrief from '../../components/CaseBrief.astro';
+import ImageZoom from '../../components/ImageZoom.astro';
 import CaseClose from '../../components/CaseClose.astro';
 ---
 <Base
@@ -159,12 +160,12 @@ import CaseClose from '../../components/CaseClose.astro';
                 aria-label="View before screen at full size"
               >
                 <img
-                  src="/auxin/before-summary-pair.png"
+                  src="/auxin/before-summary-pair.png" width="1028" height="581"
                   alt="Before state. The original Branch Summary dashboard in the legacy design language, showing a dense table of metrics, an unstyled line chart, and a sidebar of navigation links in marketing blue"
                   class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
                   loading="lazy"
                 />
-                <span class="absolute top-4 right-4 bg-ink/85 text-cream font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+                <span class="absolute top-4 right-4 bg-ink/85 text-cream font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
               </button>
               <figcaption class="mt-5">
                 <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted font-semibold mb-1.5">Before · Summary dashboard</p>
@@ -182,12 +183,12 @@ import CaseClose from '../../components/CaseClose.astro';
                 aria-label="View after screen at full size"
               >
                 <img
-                  src="/auxin/after-home-pair.png"
+                  src="/auxin/after-home-pair.png" width="1114" height="625"
                   alt="After state. The new Branch Home dashboard built on the design system, showing a personalized greeting, the Ivy AI assistant search box, and three AI-recommended insight cards with clear typography hierarchy and a dark theme"
                   class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
                   loading="lazy"
                 />
-                <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+                <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
               </button>
               <figcaption class="mt-5">
                 <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-1.5">After · Home</p>
@@ -210,12 +211,12 @@ import CaseClose from '../../components/CaseClose.astro';
                 aria-label="View before screen at full size"
               >
                 <img
-                  src="/auxin/before-partners-pair.png"
+                  src="/auxin/before-partners-pair.png" width="995" height="559"
                   alt="Before state. The legacy Branch Partner Management screen showing a long sidebar list of ad partners, a tabbed settings interface, and a QR code area with no clear signal of which partners are actively delivering value"
                   class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
                   loading="lazy"
                 />
-                <span class="absolute top-4 right-4 bg-ink/85 text-cream font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+                <span class="absolute top-4 right-4 bg-ink/85 text-cream font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
               </button>
               <figcaption class="mt-5">
                 <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted font-semibold mb-1.5">Before · Partner Management</p>
@@ -233,12 +234,12 @@ import CaseClose from '../../components/CaseClose.astro';
                 aria-label="View after screen at full size"
               >
                 <img
-                  src="/auxin/after-deep-linking-pair.png"
+                  src="/auxin/after-deep-linking-pair.png" width="1299" height="729"
                   alt="After state. The new Partner Network Deep Linking screen showing active partner networks as cards with conversion rate and lift metrics, an Ivy recommendation banner at the top suggesting an action, and inactive networks in a secondary section"
                   class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
                   loading="lazy"
                 />
-                <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+                <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
               </button>
               <figcaption class="mt-5">
                 <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-1.5">After · Partner Network Deep Linking</p>
@@ -478,12 +479,12 @@ import CaseClose from '../../components/CaseClose.astro';
             aria-label="View light theme design system at full size"
           >
             <img
-              src="/auxin/system-light.png"
+              src="/auxin/system-light.png" width="844" height="1400"
               alt="Branch design system overview in light theme showing the full component library: inputs, buttons, checkboxes, radio buttons, tabs, dialogs, alerts, dropdowns, pagination, empty states, progress bars, toasts, and a complete color token palette with primary, accent, border, destructive, positive, caution, magenta, purple, and orange variants"
               class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
               loading="lazy"
             />
-            <span class="absolute top-4 right-4 bg-ink/85 text-cream font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+            <span class="absolute top-4 right-4 bg-ink/85 text-cream font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
           </button>
           <figcaption class="mt-5 flex items-baseline gap-3">
             <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold">Light theme</p>
@@ -502,12 +503,12 @@ import CaseClose from '../../components/CaseClose.astro';
             aria-label="View dark theme design system at full size"
           >
             <img
-              src="/auxin/system-dark.png"
+              src="/auxin/system-dark.png" width="842" height="1400"
               alt="Branch design system overview in dark theme showing the same component library and color tokens applied to a dark surface, demonstrating theme-aware foreground and background pairs across the whole system"
               class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
               loading="lazy"
             />
-            <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+            <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
           </button>
           <figcaption class="mt-5 flex items-baseline gap-3">
             <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold">Dark theme</p>
@@ -516,7 +517,7 @@ import CaseClose from '../../components/CaseClose.astro';
         </figure>
       </div>
       <p class="mt-10 font-mono text-xs uppercase tracking-[0.15em] text-cream/70 text-center max-w-reading mx-auto">
-        Click either canvas to view at full size.
+        Select either canvas to view it at full size.
       </p>
     </div>
   </section>
@@ -783,12 +784,12 @@ import CaseClose from '../../components/CaseClose.astro';
           aria-label="View organic channel performance dashboard at full size"
         >
           <img
-            src="/auxin/after-organic-channel-gallery.png"
+            src="/auxin/after-organic-channel-gallery.png" width="1298" height="811"
             alt="Organic channel performance dashboard in dark theme showing three metric cards for click-to-install at 2.1 percent, click-to-open at 30 percent, and app adoption rate at 30 percent, with vertical benchmark and best performance indicators, and a six-month performance trend line chart"
             class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
             loading="lazy"
           />
-          <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+          <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
         </button>
         <figcaption class="mt-5">
           <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-1.5">Analytics surface</p>
@@ -808,12 +809,12 @@ import CaseClose from '../../components/CaseClose.astro';
           aria-label="View channel performance experiment at full size"
         >
           <img
-            src="/auxin/after-channel-experiment-gallery.png"
+            src="/auxin/after-channel-experiment-gallery.png" width="1300" height="822"
             alt="Channel performance dashboard showing a configured experiment with filter dropdowns for ad partner, campaign, goal event, and targeting, plus campaign incrementality results including Branch Confidence Score, statistical significance, conversion rate lift of 50.4 percent, and a test versus control line chart"
             class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
             loading="lazy"
           />
-          <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+          <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
         </button>
         <figcaption class="mt-5">
           <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-1.5">Experiment surface</p>
@@ -833,12 +834,12 @@ import CaseClose from '../../components/CaseClose.astro';
           aria-label="View channel performance heat map at full size"
         >
           <img
-            src="/auxin/after-channel-map-gallery.png"
+            src="/auxin/after-channel-map-gallery.png" width="1146" height="717"
             alt="Channel performance dashboard with four KPI cards showing total QR scans at 102.4 thousand, bill pays at 68.9 thousand, conversion rate at 67.3 percent, and active employees at 2,847, plus a US store performance heat map visualizing QR code scan activity across retail locations"
             class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
             loading="lazy"
           />
-          <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+          <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
         </button>
         <figcaption class="mt-5">
           <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-1.5">Geographic surface</p>
@@ -858,12 +859,12 @@ import CaseClose from '../../components/CaseClose.astro';
           aria-label="View partner directory in light theme at full size"
         >
           <img
-            src="/auxin/after-partners-light-gallery.png"
+            src="/auxin/after-partners-light-gallery.png" width="1360" height="850"
             alt="Partner directory screen in light theme showing ad partner cards in a three-column grid with status badges for enabled and needs-setup states, volume and quality grades, and click-through rate metrics, demonstrating the same design system applied to a different product surface"
             class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
             loading="lazy"
           />
-          <span class="absolute top-4 right-4 bg-ink/85 text-cream font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+          <span class="absolute top-4 right-4 bg-ink/85 text-cream font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
           <!-- Reusability badge: permanent, not hover -->
           <span class="absolute top-4 left-4 bg-orange-deep text-cream font-mono text-xs uppercase tracking-[0.15em] font-semibold px-2.5 py-1.5 rounded pointer-events-none">Reusability proof</span>
         </button>
@@ -876,100 +877,11 @@ import CaseClose from '../../components/CaseClose.astro';
     </div>
 
     <p class="mt-12 font-mono text-xs uppercase tracking-[0.15em] text-ink-muted max-w-reading">
-      Click any surface to view at full size.
+      Select any surface to view it at full size.
     </p>
   </section>
 
-  <!-- Modal for click-to-zoom images -->
-  <div
-    id="image-modal"
-    class="fixed inset-0 z-50 hidden bg-ink/95 overflow-auto"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-caption"
-  >
-    <button
-      type="button"
-      id="modal-close"
-      class="fixed top-4 right-4 md:top-6 md:right-6 text-cream/80 hover:text-orange transition-colors p-2 z-[60]"
-      aria-label="Close modal"
-    >
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <line x1="8" y1="8" x2="24" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <line x1="24" y1="8" x2="8" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </button>
-    <div class="min-h-screen flex flex-col items-center justify-center px-4 py-16 md:py-20 gap-6">
-      <img
-        id="modal-image"
-        src=""
-        alt=""
-        class="max-w-[min(95vw,1400px)] max-h-[80vh] w-auto h-auto object-contain block"
-        style="border-radius: 8px;"
-      />
-      <p
-        id="modal-caption"
-        class="font-mono text-xs md:text-sm uppercase tracking-[0.15em] text-cream/80 text-center max-w-3xl"
-      ></p>
-    </div>
-  </div>
-
-  <script is:inline>
-    (function() {
-      const modal = document.getElementById('image-modal');
-      const modalImage = document.getElementById('modal-image');
-      const modalCaption = document.getElementById('modal-caption');
-      const modalClose = document.getElementById('modal-close');
-      const triggers = document.querySelectorAll('[data-modal-trigger]');
-
-      // The control that opened the modal, so focus can go back to it on close
-      let opener = null;
-
-      function openModal(src, caption, trigger) {
-        opener = trigger || null;
-        modalImage.src = src;
-        modalImage.alt = caption;
-        modalCaption.textContent = caption;
-        modal.classList.remove('hidden');
-        modal.classList.add('block');
-        document.body.style.overflow = 'hidden';
-        modalClose.focus();
-      }
-
-      function closeModal() {
-        modal.classList.add('hidden');
-        modal.classList.remove('block');
-        document.body.style.overflow = '';
-        modalImage.src = '';
-        if (opener) opener.focus();
-        opener = null;
-      }
-
-      triggers.forEach(function(trigger) {
-        trigger.addEventListener('click', function() {
-          openModal(trigger.dataset.modalSrc, trigger.dataset.modalCaption, trigger);
-        });
-      });
-
-      modalClose.addEventListener('click', closeModal);
-
-      modal.addEventListener('click', function(e) {
-        if (e.target === modal) closeModal();
-      });
-
-      document.addEventListener('keydown', function(e) {
-        if (modal.classList.contains('hidden')) return;
-        if (e.key === 'Escape') {
-          closeModal();
-        } else if (e.key === 'Tab') {
-          // Close is the only control in the dialog: keep focus on it
-          // rather than letting Tab reach the page underneath.
-          e.preventDefault();
-          modalClose.focus();
-        }
-      });
-    })();
-  </script>
+  <ImageZoom />
 
   <!-- =============================== -->
   <!-- Lessons (3-up) -->
