@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T01:35:30Z",
+  "generatedAt": "2026-12-06T03:30:52Z",
   "title": "Design System: Mollie Cox Portfolio",
   "extensions": {
     "colorMeta": {
@@ -32,6 +32,66 @@
           "#FE876D",
           "#FCC1B3",
           "#FEE9E4"
+        ]
+      },
+      "signal-orange-press": {
+        "role": "primary",
+        "displayName": "Signal Orange Press",
+        "canonical": "#8C2108",
+        "tonalRamp": [
+          "#1B0301",
+          "#4A0C02",
+          "#7A210E",
+          "#A83F29",
+          "#D2634C",
+          "#F58D76",
+          "#FDC1B2",
+          "#FEE9E4"
+        ]
+      },
+      "signal-orange-soft": {
+        "role": "primary",
+        "displayName": "Signal Orange Soft",
+        "canonical": "#F5806A",
+        "tonalRamp": [
+          "#1B0301",
+          "#4B0B03",
+          "#7B2011",
+          "#A93E2B",
+          "#D3624E",
+          "#F68D78",
+          "#FDC0B3",
+          "#FFE9E4"
+        ]
+      },
+      "crayon-purple-read": {
+        "role": "secondary",
+        "displayName": "Crayon Purple Read",
+        "canonical": "#8F39B8",
+        "tonalRamp": [
+          "#14021D",
+          "#3B0551",
+          "#631884",
+          "#8B37B3",
+          "#B15DDC",
+          "#D489FD",
+          "#E6C0FC",
+          "#F6E9FF"
+        ]
+      },
+      "crayon-purple-light": {
+        "role": "secondary",
+        "displayName": "Crayon Purple Light",
+        "canonical": "#C896E0",
+        "tonalRamp": [
+          "#110616",
+          "#34193F",
+          "#59326A",
+          "#7E5093",
+          "#A373BA",
+          "#C69ADC",
+          "#E5C1F7",
+          "#F7E9FE"
         ]
       },
       "crayon-purple": {
@@ -172,16 +232,16 @@
       "ink-muted": {
         "role": "neutral",
         "displayName": "Ink Muted",
-        "canonical": "#6B6B5E",
+        "canonical": "#62625A",
         "tonalRamp": [
-          "#0B0B08",
-          "#272720",
-          "#46463B",
-          "#67675A",
-          "#8A8A7D",
-          "#AFAFA2",
-          "#D2D2C7",
-          "#EFEFE8"
+          "#0B0B09",
+          "#272722",
+          "#45453F",
+          "#67675F",
+          "#8A8A81",
+          "#AEAEA7",
+          "#D1D1CB",
+          "#EFEFEA"
         ]
       }
     },
@@ -344,29 +404,39 @@
   ],
   "narrative": {
     "northStar": "The Annotated Ledger",
-    "overview": "The site is a ledger kept by the person who did the work. The page is cream paper ruled with faint vertical column lines. Entries are set down as record: a serif headline that states the claim, a figure that proves it, and a small monospace label that says what the figure counts. Nothing on the page is decoration standing in for evidence.\n\nTwo colors annotate the record, and each has one job. Signal Orange marks what the reader should not miss: the label above an entry, the full stop that closes a headline, the primary action. Crayon Purple is the author's own hand in the margin: an italic word of emphasis, a personal-tone section. When the ledger turns to a case study it turns the page over, to an ink-dark ground with a fine square grid and a single colored wash, and the work is laid on top as an object.\n\nThe feel is precise and editorial. Components read as typeset parts of a document, with monospace capitals, hairline rules and exact alignment. The system rejects two looks by name: the generic SaaS template, and the corporate resume site.",
+    "overview": "The site is a ledger kept by the person who did the work. The page is cream paper ruled with faint vertical column lines. Entries are set down as record: a serif headline that states the claim, a figure that proves it, and a small monospace label that says what the figure counts. Nothing on the page is decoration standing in for evidence.\n\nTwo colors annotate the record. Signal Orange is the first pen: the label above an entry, the full stop that closes a headline, the phrase a headline turns on, the primary action. Crayon Purple is the second pen: the author's own hand on the homepage and in personal-tone sections, and the alternate mark wherever a sequence needs a second color. When the ledger turns to a case study it turns the page over, to an ink-dark ground with a fine square grid and a single colored wash, and the work is laid on top as an object.\n\nThe feel is precise and editorial. Components read as typeset parts of a document, with monospace capitals, hairline rules and exact alignment. The system rejects two looks by name: the generic SaaS template, and the corporate resume site.",
     "keyCharacteristics": [
       "Cream paper ruled with vertical column lines, closed above and below by double-rule bands.",
       "A serif that states, a sans that explains, and a monospace that labels.",
       "Figures set large in the display serif, each with a monospace caption.",
-      "Signal Orange for the record, Crayon Purple for the author's voice.",
+      "Signal Orange as the first pen, Crayon Purple as the second.",
       "Flat pages. Only work artifacts cast a shadow.",
       "Ink-dark case study grounds with a square grid, a colored wash and paper grain."
     ],
     "rules": [
       {
         "name": "The Two Pens Rule",
-        "body": "Orange records, purple speaks. Signal Orange marks labels, full stops and actions. Crayon Purple marks the author's voice. The two never swap jobs and never share an element.",
+        "body": "Orange leads, purple answers. Signal Orange marks labels, full stops, actions and the phrase a headline turns on. Crayon Purple marks the author's voice on the homepage and the alternate in a sequence everywhere else. One pen per word or label: a headline may carry a purple word and an orange full stop, and a purple eyebrow may sit over a headline with an orange phrase, but a single word or label is never set in both.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reading Pen Rule",
+        "body": "Brand orange and purple are display colors. Below 24px each steps to its reading value: deeper on paper, lighter on Ink. The step is set by two custom properties, `--orange-text` and `--purple-text`, which flip inside any dark ground, so a label never has to know where it sits. No text is set with reduced opacity to make it quieter; quiet text is Ink Muted on paper and Cream at 70% on Ink.",
         "section": "colors"
       },
       {
         "name": "The Full Stop Rule",
-        "body": "Display headlines end in a Signal Orange full stop, set at 85% of the headline size. Figures never take one.",
+        "body": "Every page title ends in a Signal Orange full stop, set at 85% of the headline size. A section headline takes the orange stop when it states an outcome or sits on Ink; a section headline that only names what follows ends in a plain Ink period. A bare figure never takes one. A figure set as a headline in its own right, such as the retained revenue on the repositioning case, may.",
+        "section": "colors"
+      },
+      {
+        "name": "The Turning Phrase Rule",
+        "body": "A closing statement may set the phrase it turns on in Signal Orange, up to a whole second line. This is the one place orange colors running display type. It is used once per page, in the closing statement.",
         "section": "colors"
       },
       {
         "name": "The Three Voices Rule",
-        "body": "The serif states, the sans explains, the mono labels. A claim or a figure is always New Spirit. An explanation is always Satoshi. Anything that names, counts or dates is always JetBrains Mono in capitals.",
+        "body": "The serif states, the sans explains, the mono labels. A claim or a figure is always New Spirit. An explanation is always Satoshi. A label that names, counts or dates is JetBrains Mono in capitals. The value beside a label, such as a role or a duration in a hero's fact row, is Satoshi.",
         "section": "typography"
       },
       {
@@ -381,26 +451,33 @@
       }
     ],
     "dos": [
-      "Do end display headlines with a Signal Orange full stop at 85% size.",
+      "Do end every page title with a Signal Orange full stop at 85% size, and section headlines that state an outcome.",
       "Do put a monospace label above an entry and a monospace caption under every figure.",
       "Do set every claim and every figure in New Spirit at weight 500.",
-      "Do keep running copy to 68 characters per line and headlines to 20 to 28.",
+      "Do keep running copy to about 70 characters per line and headlines to 20 to 28. Headings wrap balanced; body copy wraps without a stranded last word.",
+      "Do set orange and purple text under 24px in the reading pens, and keep every label at 12px or larger.",
       "Do keep pages flat, and give shadows only to showcase cards and screenshot frames.",
       "Do make every action a full pill in monospace capitals.",
       "Do separate sections with ground color and Ink hairlines at 10%.",
-      "Do keep Crayon Purple for the author's voice: italic emphasis, voice eyebrows, the voice band.",
+      "Do use Crayon Purple as the second pen: the author's voice on the homepage, the alternate label or mark in a sequence elsewhere.",
+      "Do open every case study with the three-column brief and close it with the next case and the contact pills.",
       "Do ring keyboard focus in Signal Orange, 2px wide and 3px off the element. The voice button takes a Crayon Purple ring.",
       "Do gate every movement behind the visitor's motion preference."
     ],
     "donts": [
-      "Don't let the site resemble a generic SaaS template: no gradient hero, no row of three feature cards, no stock icon set.",
+      "Don't let the site resemble a generic SaaS template: no hero whose subject is a gradient, no feature cards with stock icons, no stock icon set. A wash behind a headline and a diagram is not a gradient hero, and a three-column block is fine when the three things are parallel and each carries a linocut icon.",
       "Don't let the site resemble a corporate resume site: no formal CV laid out as a web page with no point of view.",
-      "Don't use Signal Orange and Crayon Purple on the same element, or swap their jobs.",
-      "Don't put a full stop after a figure.",
+      "Don't set a single word or label in both Signal Orange and Crayon Purple.",
+      "Don't set more than one phrase per page in orange display type.",
+      "Don't put a full stop after a bare figure.",
+      "Don't set small text in Signal Orange (#E13D0F) or put Cream text on it. It fails 4.5:1 both ways.",
+      "Don't lower the opacity of text to quiet it.",
       "Don't set New Spirit in bold.",
       "Don't set passages of body copy in italic. Satoshi italic is for a single word, a title or a short caption.",
       "Don't add a shadow to a card that holds only text.",
-      "Don't use Navy, Taupe or Slate outside diagrams and icons.",
+      "Don't set a full sentence in uppercase monospace. Mono capitals name, count or date; a caption that reads as a sentence is body copy.",
+      "Don't mark a category with a colored edge on a card. Name it in a label.",
+      "Don't use Navy, Taupe or Slate outside diagrams, icons and the numbers that key them.",
       "Don't box the linocut icons or shrink them below 52px."
     ]
   }

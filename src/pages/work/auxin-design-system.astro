@@ -1,5 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CaseBrief from '../../components/CaseBrief.astro';
+import ImageZoom from '../../components/ImageZoom.astro';
+import CaseClose from '../../components/CaseClose.astro';
 ---
 <Base
   title="Design System at Scale · Mollie Cox"
@@ -15,7 +18,7 @@ import Base from '../../layouts/Base.astro';
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28 relative z-10">
       <a
         href="/#work"
-        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-cream/60 hover:text-orange transition-colors mb-16"
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-cream/60 hover:text-orange transition-colors mb-16 tap-pad"
       >
         ← All work
       </a>
@@ -121,6 +124,196 @@ import Base from '../../layouts/Base.astro';
       </div>
     </div>
   </section>
+
+  <CaseBrief
+    problem="The existing design system was struggling to keep up: components had drifted, custom one-offs had multiplied, design tokens were inconsistent, and dark mode was unsupported."
+    work="Rebuilt the building blocks, then set a formal governance model: a moratorium on custom components, a structured intake process, and a defined ownership model between design and engineering."
+    result="94% system adoption across the modernized product surface against a 90% target, 2× throughput per product pod, and zero custom components built outside the system since governance went live."
+  />
+
+  <!-- =============================== -->
+  <!-- BEFORE AND AFTER (the product transformation) -->
+  <!-- =============================== -->
+  <section class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <p class="eyebrow mb-3">Before and after</p>
+      <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-6">
+        From scattered to systematic<span class="text-orange">.</span>
+      </h2>
+      <p class="text-lg text-ink-soft leading-relaxed max-w-reading mb-16">
+        The design system didn't ship as a deck. It shipped as a product. Two
+        side-by-side comparisons of the same screen, before the system and after.
+        Same data, same purpose, different experience.
+      </p>
+      <div class="space-y-16 md:space-y-20">
+        <!-- Pair 01: Summary → Home -->
+        <div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            <figure>
+              <button
+                type="button"
+                data-modal-trigger
+                data-modal-src="/auxin/before-summary.png"
+                data-modal-caption="Before. The original Summary dashboard. Marketing-blue, dense table-and-chart layout, no surface hierarchy."
+                class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
+                style="border-radius: 16px;"
+                aria-label="View before screen at full size"
+              >
+                <img
+                  src="/auxin/before-summary-pair.png" width="1028" height="581"
+                  alt="Before state. The original Branch Summary dashboard in the legacy design language, showing a dense table of metrics, an unstyled line chart, and a sidebar of navigation links in marketing blue"
+                  class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
+                  loading="lazy"
+                />
+                <span class="absolute top-4 right-4 bg-ink/85 text-cream font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+              </button>
+              <figcaption class="mt-5">
+                <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted font-semibold mb-1.5">Before · Summary dashboard</p>
+                <p class="text-sm text-ink-soft leading-snug">Legacy design language. Dense layout, no hierarchy, no AI surface.</p>
+              </figcaption>
+            </figure>
+            <figure>
+              <button
+                type="button"
+                data-modal-trigger
+                data-modal-src="/auxin/after-home.png"
+                data-modal-caption="After. The new Home dashboard. AI-forward, card-based, dark surface, personalized greeting, Ivy assistant integrated as a first-class surface."
+                class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
+                style="border-radius: 16px;"
+                aria-label="View after screen at full size"
+              >
+                <img
+                  src="/auxin/after-home-pair.png" width="1114" height="625"
+                  alt="After state. The new Branch Home dashboard built on the design system, showing a personalized greeting, the Ivy AI assistant search box, and three AI-recommended insight cards with clear typography hierarchy and a dark theme"
+                  class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
+                  loading="lazy"
+                />
+                <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+              </button>
+              <figcaption class="mt-5">
+                <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-1.5">After · Home</p>
+                <p class="text-sm text-ink-soft leading-snug">Card-based, personalized, Ivy assistant integrated. Dark theme, system tokens, clear hierarchy.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+        <!-- Pair 02: Partners → Deep Linking -->
+        <div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            <figure>
+              <button
+                type="button"
+                data-modal-trigger
+                data-modal-src="/auxin/before-partners.png"
+                data-modal-caption="Before. The original Partner Management screen. Sidebar list of every partner, dense settings tabs, no signal hierarchy."
+                class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
+                style="border-radius: 16px;"
+                aria-label="View before screen at full size"
+              >
+                <img
+                  src="/auxin/before-partners-pair.png" width="995" height="559"
+                  alt="Before state. The legacy Branch Partner Management screen showing a long sidebar list of ad partners, a tabbed settings interface, and a QR code area with no clear signal of which partners are actively delivering value"
+                  class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
+                  loading="lazy"
+                />
+                <span class="absolute top-4 right-4 bg-ink/85 text-cream font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+              </button>
+              <figcaption class="mt-5">
+                <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted font-semibold mb-1.5">Before · Partner Management</p>
+                <p class="text-sm text-ink-soft leading-snug">Long sidebar of partners. Dense tabbed settings. No signal hierarchy.</p>
+              </figcaption>
+            </figure>
+            <figure>
+              <button
+                type="button"
+                data-modal-trigger
+                data-modal-src="/auxin/after-deep-linking.png"
+                data-modal-caption="After. Partner Network Deep Linking. Active networks surfaced with conversion lift, Ivy recommendation banner, inactive networks moved to a secondary list."
+                class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
+                style="border-radius: 16px;"
+                aria-label="View after screen at full size"
+              >
+                <img
+                  src="/auxin/after-deep-linking-pair.png" width="1299" height="729"
+                  alt="After state. The new Partner Network Deep Linking screen showing active partner networks as cards with conversion rate and lift metrics, an Ivy recommendation banner at the top suggesting an action, and inactive networks in a secondary section"
+                  class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
+                  loading="lazy"
+                />
+                <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+              </button>
+              <figcaption class="mt-5">
+                <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-1.5">After · Partner Network Deep Linking</p>
+                <p class="text-sm text-ink-soft leading-snug">Active partners surfaced with conversion lift. Ivy recommendation banner. Clear primary and secondary states.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <p class="mt-12 text-sm text-ink-muted max-w-reading">
+        The legacy product shipped without a system. The new product shipped because of one.
+      </p>
+    </div>
+  </section>
+
+  <!-- =============================== -->
+  <!-- THE RESULTS (the case study's outcome) -->
+  <!-- =============================== -->
+  <section class="bg-ink text-cream py-24 md:py-32 border-y border-cream/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <p class="eyebrow-light mb-3">What the system did</p>
+      <h2 class="font-display text-display-md text-cream leading-tight max-w-[32ch] mb-16">
+        Adoption, velocity, discipline<span class="text-orange">.</span>
+      </h2>
+
+      <!-- Three big numbers, each tied to a pillar -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
+
+        <!-- Result 01: Adoption -->
+        <div class="border-t-2 border-orange pt-8">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-4">01 · Adoption</p>
+          <p class="font-display text-cream leading-none tracking-tight mb-6" style="font-size: clamp(4rem, 9vw, 7.5rem);">
+            94<span class="text-orange">%</span>
+          </p>
+          <p class="text-base text-cream/80 leading-relaxed">
+            System adoption across the modernized product surface. Against a 90% target.
+            Earned through documentation, training, and quality rather than enforced through mandate.
+          </p>
+        </div>
+
+        <!-- Result 02: Velocity -->
+        <div class="border-t-2 border-orange pt-8">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-4">02 · Velocity</p>
+          <p class="font-display text-cream leading-none tracking-tight mb-6" style="font-size: clamp(4rem, 9vw, 7.5rem);">
+            2<span class="text-orange">×</span>
+          </p>
+          <p class="text-base text-cream/80 leading-relaxed">
+            Throughput per product pod after the system reached steady state. Less time
+            rebuilding the basics. More time shipping the work the customer can see.
+          </p>
+        </div>
+
+        <!-- Result 03: Discipline -->
+        <div class="border-t-2 border-orange pt-8">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-4">03 · Discipline</p>
+          <p class="font-display text-cream leading-none tracking-tight mb-6" style="font-size: clamp(4rem, 9vw, 7.5rem);">
+            0
+          </p>
+          <p class="text-base text-cream/80 leading-relaxed">
+            Custom components built outside the system since governance went live.
+            Every new pattern came through intake. The rule held.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Closing line: tie it back to the three pillars from the approach section -->
+      <p class="mt-20 md:mt-24 font-display text-2xl md:text-3xl text-cream leading-snug max-w-[42ch]">
+        Foundation made the system trustworthy. Governance made it durable. Adoption made it
+        the path of least resistance<span class="text-orange">.</span>
+      </p>
+    </div>
+  </section>
+
   <!-- =============================== -->
   <!-- The problem -->
   <!-- =============================== -->
@@ -150,6 +343,7 @@ import Base from '../../layouts/Base.astro';
       </div>
     </div>
   </section>
+
   <!-- =============================== -->
   <!-- THREE-PILLAR APPROACH -->
   <!-- =============================== -->
@@ -281,19 +475,19 @@ import Base from '../../layouts/Base.astro';
             data-modal-src="/auxin/system-light.png"
             data-modal-caption="The design system. Light theme. Components and color tokens shown together on a single canvas."
             class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-2xl"
-            style="border-radius: 14px;"
+            style="border-radius: 16px;"
             aria-label="View light theme design system at full size"
           >
             <img
-              src="/auxin/system-light.png"
+              src="/auxin/system-light.png" width="844" height="1400"
               alt="Branch design system overview in light theme showing the full component library: inputs, buttons, checkboxes, radio buttons, tabs, dialogs, alerts, dropdowns, pagination, empty states, progress bars, toasts, and a complete color token palette with primary, accent, border, destructive, positive, caution, magenta, purple, and orange variants"
               class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
               loading="lazy"
             />
-            <span class="absolute top-4 right-4 bg-ink/85 text-cream font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+            <span class="absolute top-4 right-4 bg-ink/85 text-cream font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
           </button>
           <figcaption class="mt-5 flex items-baseline gap-3">
-            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-orange font-semibold">Light theme</p>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold">Light theme</p>
             <p class="text-sm text-cream/60">Default surface</p>
           </figcaption>
         </figure>
@@ -305,25 +499,25 @@ import Base from '../../layouts/Base.astro';
             data-modal-src="/auxin/system-dark.png"
             data-modal-caption="The design system. Dark theme. Same components, same tokens, theme-aware foreground and background pairs."
             class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-2xl"
-            style="border-radius: 14px;"
+            style="border-radius: 16px;"
             aria-label="View dark theme design system at full size"
           >
             <img
-              src="/auxin/system-dark.png"
+              src="/auxin/system-dark.png" width="842" height="1400"
               alt="Branch design system overview in dark theme showing the same component library and color tokens applied to a dark surface, demonstrating theme-aware foreground and background pairs across the whole system"
               class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
               loading="lazy"
             />
-            <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+            <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
           </button>
           <figcaption class="mt-5 flex items-baseline gap-3">
-            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-orange font-semibold">Dark theme</p>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold">Dark theme</p>
             <p class="text-sm text-cream/60">Theme-aware tokens</p>
           </figcaption>
         </figure>
       </div>
-      <p class="mt-10 font-mono text-xs uppercase tracking-[0.15em] text-cream/40 text-center max-w-reading mx-auto">
-        Click either canvas to view at full size.
+      <p class="mt-10 font-mono text-xs uppercase tracking-[0.15em] text-cream/70 text-center max-w-reading mx-auto">
+        Select either canvas to view it at full size.
       </p>
     </div>
   </section>
@@ -394,6 +588,7 @@ import Base from '../../layouts/Base.astro';
       </div>
     </div>
   </section>
+
   <!-- =============================== -->
   <!-- THE GOVERNANCE FLOW (intake → triage → tracked → done) -->
   <!-- =============================== -->
@@ -411,11 +606,34 @@ import Base from '../../layouts/Base.astro';
     </p>
     <!-- Governance flow diagram (simplified) -->
     <div class="mb-16 p-8 md:p-12 bg-cream border border-ink/10" style="border-radius: 16px;">
-      <svg viewBox="0 0 1000 380" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" role="img" aria-label="Governance flow diagram. A single intake form feeds into a triage gate. The triage gate routes into three defined paths: Path A for new components, Path B for component changes, and Path C for bug fixes. All three paths converge into a Done state. Sub-issues are auto-generated per path and tracked in one source of truth.">
+      <ol class="flow-steps lg:hidden">
+        <li style="--step: #02101D;">
+          <span class="flow-step-num">01</span>
+          <p class="flow-step-kicker">Intake</p>
+          <p class="flow-step-name">One form</p>
+        </li>
+        <li style="--step: #A8290A;">
+          <span class="flow-step-num">02</span>
+          <p class="flow-step-kicker">Triage</p>
+          <p class="flow-step-name">The gate</p>
+          <p class="flow-step-note">3 paths out</p>
+          <ul class="mt-4 space-y-2">
+            <li class="bg-white px-4 py-3" style="border: 1.5px solid #E13D0F; border-radius: 12px;"><p class="flow-step-kicker text-orange-read">Path A</p><p class="font-display text-lg text-ink leading-tight">New component</p></li>
+            <li class="bg-white px-4 py-3" style="border: 1.5px solid #9B40C4; border-radius: 12px;"><p class="flow-step-kicker text-purple-read">Path B</p><p class="font-display text-lg text-ink leading-tight">Component change</p></li>
+            <li class="bg-white px-4 py-3" style="border: 1.5px solid #062E5C; border-radius: 12px;"><p class="flow-step-kicker" style="color: #062E5C;">Path C</p><p class="font-display text-lg text-ink leading-tight">Bug fix</p></li>
+          </ul>
+        </li>
+        <li style="--step: #E13D0F;">
+          <span class="flow-step-num" aria-hidden="true">✓</span>
+          <p class="flow-step-kicker">Done</p>
+          <p class="flow-step-name">All sub-issues complete</p>
+        </li>
+      </ol>
+      <svg viewBox="24 44 904 292" xmlns="http://www.w3.org/2000/svg" class="hidden lg:block w-full h-auto" role="img" aria-label="Governance flow diagram. A single intake form feeds into a triage gate. The triage gate routes into three defined paths: Path A for new components, Path B for component changes, and Path C for bug fixes. All three paths converge into a Done state. Sub-issues are auto-generated per path and tracked in one source of truth.">
         <!-- Stage 01: Intake -->
         <g>
           <rect x="40" y="160" width="160" height="60" rx="8" fill="#FFFFFF" stroke="#02101D" stroke-width="1.5"/>
-          <text x="56" y="184" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="2" fill="#E13D0F">01 · INTAKE</text>
+          <text x="56" y="184" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="2" fill="#A8290A">01 · INTAKE</text>
           <text x="56" y="206" font-family="'new-spirit', Georgia, serif" font-size="18" fill="#02101D" font-weight="500">One form</text>
         </g>
         <!-- Arrow intake to triage -->
@@ -425,10 +643,10 @@ import Base from '../../layouts/Base.astro';
         </g>
         <!-- Stage 02: Triage (the gate, dominant element) -->
         <g>
-          <rect x="240" y="140" width="180" height="100" rx="8" fill="#E13D0F"/>
-          <text x="256" y="166" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="2" fill="#F4EFE5">02 · TRIAGE</text>
+          <rect x="240" y="140" width="180" height="100" rx="8" fill="#A8290A"/>
+          <text x="256" y="166" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="2" fill="#F4EFE5">02 · TRIAGE</text>
           <text x="256" y="194" font-family="'new-spirit', Georgia, serif" font-size="22" fill="#F4EFE5" font-weight="500">The gate</text>
-          <text x="256" y="220" font-family="'new-spirit', Georgia, serif" font-size="11" fill="#F4EFE5" opacity="0.85" font-style="italic">3 paths out</text>
+          <text x="256" y="220" font-family="'new-spirit', Georgia, serif" font-size="13" fill="#F4EFE5" font-style="italic">3 paths out</text>
         </g>
         <!-- 3 diverging arrows from triage to paths -->
         <g stroke="#02101D" stroke-width="1.5" fill="none">
@@ -442,19 +660,19 @@ import Base from '../../layouts/Base.astro';
         <!-- Path A: New component -->
         <g>
           <rect x="500" y="60" width="180" height="60" rx="8" fill="#FFFFFF" stroke="#E13D0F" stroke-width="1.5"/>
-          <text x="516" y="84" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="2" fill="#E13D0F">PATH A</text>
+          <text x="516" y="84" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="2" fill="#A8290A">PATH A</text>
           <text x="516" y="106" font-family="'new-spirit', Georgia, serif" font-size="15" fill="#02101D">New component</text>
         </g>
         <!-- Path B: Component change -->
         <g>
           <rect x="500" y="160" width="180" height="60" rx="8" fill="#FFFFFF" stroke="#9B40C4" stroke-width="1.5"/>
-          <text x="516" y="184" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="2" fill="#9B40C4">PATH B</text>
+          <text x="516" y="184" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="2" fill="#9B40C4">PATH B</text>
           <text x="516" y="206" font-family="'new-spirit', Georgia, serif" font-size="15" fill="#02101D">Component change</text>
         </g>
         <!-- Path C: Bug fix -->
         <g>
           <rect x="500" y="260" width="180" height="60" rx="8" fill="#FFFFFF" stroke="#062E5C" stroke-width="1.5"/>
-          <text x="516" y="284" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="2" fill="#062E5C">PATH C</text>
+          <text x="516" y="284" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="2" fill="#062E5C">PATH C</text>
           <text x="516" y="306" font-family="'new-spirit', Georgia, serif" font-size="15" fill="#02101D">Bug fix</text>
         </g>
         <!-- 3 converging arrows to done -->
@@ -468,8 +686,8 @@ import Base from '../../layouts/Base.astro';
         <g>
           <circle cx="870" cy="190" r="40" fill="#E13D0F"/>
           <path d="M 853 190 L 865 202 L 890 175" fill="none" stroke="#F4EFE5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="870" y="254" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="2" fill="#02101D">DONE</text>
-          <text x="870" y="272" text-anchor="middle" font-family="'new-spirit', Georgia, serif" font-size="10" fill="#5C6770" font-style="italic">All sub-issues complete</text>
+          <text x="870" y="254" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="2" fill="#02101D">DONE</text>
+          <text x="870" y="272" text-anchor="middle" font-family="'new-spirit', Georgia, serif" font-size="12" fill="#5C6770" font-style="italic">All sub-issues complete</text>
         </g>
       </svg>
       <!-- Caption with the operational detail (moves out of diagram) -->
@@ -488,130 +706,6 @@ import Base from '../../layouts/Base.astro';
         New patterns go through the intake. Without that rule, every team optimizes
         for their own feature timeline and the system silently drifts back into a
         component zoo. With it, the system gets cared for.
-      </p>
-    </div>
-  </section>
-
-  <!-- =============================== -->
-  <!-- BEFORE AND AFTER (the product transformation) -->
-  <!-- =============================== -->
-  <section class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
-    <div class="max-w-7xl mx-auto px-6 md:px-10">
-      <p class="eyebrow mb-3">Before and after</p>
-      <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-6">
-        From scattered to systematic<span class="text-orange">.</span>
-      </h2>
-      <p class="text-lg text-ink-soft leading-relaxed max-w-reading mb-16">
-        The design system didn't ship as a deck. It shipped as a product. Two
-        side-by-side comparisons of the same screen, before the system and after.
-        Same data, same purpose, different experience.
-      </p>
-      <div class="space-y-16 md:space-y-20">
-        <!-- Pair 01: Summary → Home -->
-        <div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-            <figure>
-              <button
-                type="button"
-                data-modal-trigger
-                data-modal-src="/auxin/before-summary.png"
-                data-modal-caption="Before. The original Summary dashboard. Marketing-blue, dense table-and-chart layout, no surface hierarchy."
-                class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
-                style="border-radius: 14px;"
-                aria-label="View before screen at full size"
-              >
-                <img
-                  src="/auxin/before-summary-pair.png"
-                  alt="Before state. The original Branch Summary dashboard in the legacy design language, showing a dense table of metrics, an unstyled line chart, and a sidebar of navigation links in marketing blue"
-                  class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
-                  loading="lazy"
-                />
-                <span class="absolute top-4 right-4 bg-ink/85 text-cream font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
-              </button>
-              <figcaption class="mt-5">
-                <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted font-semibold mb-1.5">Before · Summary dashboard</p>
-                <p class="text-sm text-ink-soft leading-snug">Legacy design language. Dense layout, no hierarchy, no AI surface.</p>
-              </figcaption>
-            </figure>
-            <figure>
-              <button
-                type="button"
-                data-modal-trigger
-                data-modal-src="/auxin/after-home.png"
-                data-modal-caption="After. The new Home dashboard. AI-forward, card-based, dark surface, personalized greeting, Ivy assistant integrated as a first-class surface."
-                class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
-                style="border-radius: 14px;"
-                aria-label="View after screen at full size"
-              >
-                <img
-                  src="/auxin/after-home-pair.png"
-                  alt="After state. The new Branch Home dashboard built on the design system, showing a personalized greeting, the Ivy AI assistant search box, and three AI-recommended insight cards with clear typography hierarchy and a dark theme"
-                  class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
-                  loading="lazy"
-                />
-                <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
-              </button>
-              <figcaption class="mt-5">
-                <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-orange font-semibold mb-1.5">After · Home</p>
-                <p class="text-sm text-ink-soft leading-snug">Card-based, personalized, Ivy assistant integrated. Dark theme, system tokens, clear hierarchy.</p>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-        <!-- Pair 02: Partners → Deep Linking -->
-        <div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-            <figure>
-              <button
-                type="button"
-                data-modal-trigger
-                data-modal-src="/auxin/before-partners.png"
-                data-modal-caption="Before. The original Partner Management screen. Sidebar list of every partner, dense settings tabs, no signal hierarchy."
-                class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
-                style="border-radius: 14px;"
-                aria-label="View before screen at full size"
-              >
-                <img
-                  src="/auxin/before-partners-pair.png"
-                  alt="Before state. The legacy Branch Partner Management screen showing a long sidebar list of ad partners, a tabbed settings interface, and a QR code area with no clear signal of which partners are actively delivering value"
-                  class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
-                  loading="lazy"
-                />
-                <span class="absolute top-4 right-4 bg-ink/85 text-cream font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
-              </button>
-              <figcaption class="mt-5">
-                <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted font-semibold mb-1.5">Before · Partner Management</p>
-                <p class="text-sm text-ink-soft leading-snug">Long sidebar of partners. Dense tabbed settings. No signal hierarchy.</p>
-              </figcaption>
-            </figure>
-            <figure>
-              <button
-                type="button"
-                data-modal-trigger
-                data-modal-src="/auxin/after-deep-linking.png"
-                data-modal-caption="After. Partner Network Deep Linking. Active networks surfaced with conversion lift, Ivy recommendation banner, inactive networks moved to a secondary list."
-                class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
-                style="border-radius: 14px;"
-                aria-label="View after screen at full size"
-              >
-                <img
-                  src="/auxin/after-deep-linking-pair.png"
-                  alt="After state. The new Partner Network Deep Linking screen showing active partner networks as cards with conversion rate and lift metrics, an Ivy recommendation banner at the top suggesting an action, and inactive networks in a secondary section"
-                  class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
-                  loading="lazy"
-                />
-                <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
-              </button>
-              <figcaption class="mt-5">
-                <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-orange font-semibold mb-1.5">After · Partner Network Deep Linking</p>
-                <p class="text-sm text-ink-soft leading-snug">Active partners surfaced with conversion lift. Ivy recommendation banner. Clear primary and secondary states.</p>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-      <p class="mt-12 font-mono text-xs uppercase tracking-[0.15em] text-ink-muted max-w-reading">
-        The legacy product shipped without a system. The new product shipped because of one.
       </p>
     </div>
   </section>
@@ -686,19 +780,19 @@ import Base from '../../layouts/Base.astro';
           data-modal-src="/auxin/after-organic-channel.png"
           data-modal-caption="Organic channel performance dashboard. Email campaign analytics with click-to-install, click-to-open, and app adoption metrics, plus a six-month performance trend chart with benchmark indicators."
           class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
-          style="border-radius: 14px;"
+          style="border-radius: 16px;"
           aria-label="View organic channel performance dashboard at full size"
         >
           <img
-            src="/auxin/after-organic-channel-gallery.png"
+            src="/auxin/after-organic-channel-gallery.png" width="1298" height="811"
             alt="Organic channel performance dashboard in dark theme showing three metric cards for click-to-install at 2.1 percent, click-to-open at 30 percent, and app adoption rate at 30 percent, with vertical benchmark and best performance indicators, and a six-month performance trend line chart"
             class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
             loading="lazy"
           />
-          <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+          <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
         </button>
         <figcaption class="mt-5">
-          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-orange font-semibold mb-1.5">Analytics surface</p>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-1.5">Analytics surface</p>
           <p class="text-sm text-ink-soft leading-snug">Email campaign metrics with vertical benchmarks. Six-month performance trend with CTI and CTO benchmark lines.</p>
         </figcaption>
       </figure>
@@ -711,19 +805,19 @@ import Base from '../../layouts/Base.astro';
           data-modal-src="/auxin/after-channel-experiment.png"
           data-modal-caption="Channel performance with campaign incrementality experiment. Multi-filter setup, Branch Confidence Score, statistical significance, 50.4 percent conversion rate lift, and a test-versus-control line chart."
           class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
-          style="border-radius: 14px;"
+          style="border-radius: 16px;"
           aria-label="View channel performance experiment at full size"
         >
           <img
-            src="/auxin/after-channel-experiment-gallery.png"
+            src="/auxin/after-channel-experiment-gallery.png" width="1300" height="822"
             alt="Channel performance dashboard showing a configured experiment with filter dropdowns for ad partner, campaign, goal event, and targeting, plus campaign incrementality results including Branch Confidence Score, statistical significance, conversion rate lift of 50.4 percent, and a test versus control line chart"
             class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
             loading="lazy"
           />
-          <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+          <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
         </button>
         <figcaption class="mt-5">
-          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-orange font-semibold mb-1.5">Experiment surface</p>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-1.5">Experiment surface</p>
           <p class="text-sm text-ink-soft leading-snug">Campaign incrementality testing. Branch Confidence Score, p-value, 50.4% conversion lift, test vs control chart.</p>
         </figcaption>
       </figure>
@@ -736,19 +830,19 @@ import Base from '../../layouts/Base.astro';
           data-modal-src="/auxin/after-channel-map.png"
           data-modal-caption="Channel performance with geographic heat map. Total QR scans, bill pays, conversion rate, and active employees, plus a US store performance heat map."
           class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
-          style="border-radius: 14px;"
+          style="border-radius: 16px;"
           aria-label="View channel performance heat map at full size"
         >
           <img
-            src="/auxin/after-channel-map-gallery.png"
+            src="/auxin/after-channel-map-gallery.png" width="1146" height="717"
             alt="Channel performance dashboard with four KPI cards showing total QR scans at 102.4 thousand, bill pays at 68.9 thousand, conversion rate at 67.3 percent, and active employees at 2,847, plus a US store performance heat map visualizing QR code scan activity across retail locations"
             class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
             loading="lazy"
           />
-          <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+          <span class="absolute top-4 right-4 bg-cream/85 text-ink font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
         </button>
         <figcaption class="mt-5">
-          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-orange font-semibold mb-1.5">Geographic surface</p>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-1.5">Geographic surface</p>
           <p class="text-sm text-ink-soft leading-snug">Store performance heat map. KPI cards with year-over-year deltas, sparklines, and US geographic density visualization.</p>
         </figcaption>
       </figure>
@@ -761,21 +855,21 @@ import Base from '../../layouts/Base.astro';
           data-modal-src="/auxin/after-partners-light.png"
           data-modal-caption="Same system. Different product. Light theme. The same component library and tokens applied to a distinct customer surface with full theme awareness."
           class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
-          style="border-radius: 14px;"
+          style="border-radius: 16px;"
           aria-label="View partner directory in light theme at full size"
         >
           <img
-            src="/auxin/after-partners-light-gallery.png"
+            src="/auxin/after-partners-light-gallery.png" width="1360" height="850"
             alt="Partner directory screen in light theme showing ad partner cards in a three-column grid with status badges for enabled and needs-setup states, volume and quality grades, and click-through rate metrics, demonstrating the same design system applied to a different product surface"
             class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
             loading="lazy"
           />
-          <span class="absolute top-4 right-4 bg-ink/85 text-cream font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
+          <span class="absolute top-4 right-4 bg-ink/85 text-cream font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-1.5 rounded opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-sm pointer-events-none">View full ↗</span>
           <!-- Reusability badge: permanent, not hover -->
-          <span class="absolute top-4 left-4 bg-orange text-cream font-mono text-[10px] uppercase tracking-[0.15em] font-semibold px-2.5 py-1.5 rounded pointer-events-none">Reusability proof</span>
+          <span class="absolute top-4 left-4 bg-orange-deep text-cream font-mono text-xs uppercase tracking-[0.15em] font-semibold px-2.5 py-1.5 rounded pointer-events-none">Reusability proof</span>
         </button>
         <figcaption class="mt-5">
-          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-orange font-semibold mb-1.5">Same system, different product</p>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-1.5">Same system, different product</p>
           <p class="text-sm text-ink-soft leading-snug">Same component library. Different customer surface. Light theme instead of dark. The system travels.</p>
         </figcaption>
       </figure>
@@ -783,159 +877,11 @@ import Base from '../../layouts/Base.astro';
     </div>
 
     <p class="mt-12 font-mono text-xs uppercase tracking-[0.15em] text-ink-muted max-w-reading">
-      Click any surface to view at full size.
+      Select any surface to view it at full size.
     </p>
   </section>
 
-  <!-- Modal for click-to-zoom images -->
-  <div
-    id="image-modal"
-    class="fixed inset-0 z-50 hidden bg-ink/95 overflow-auto"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-caption"
-  >
-    <button
-      type="button"
-      id="modal-close"
-      class="fixed top-4 right-4 md:top-6 md:right-6 text-cream/80 hover:text-orange transition-colors p-2 z-[60]"
-      aria-label="Close modal"
-    >
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <line x1="8" y1="8" x2="24" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <line x1="24" y1="8" x2="8" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </button>
-    <div class="min-h-screen flex flex-col items-center justify-center px-4 py-16 md:py-20 gap-6">
-      <img
-        id="modal-image"
-        src=""
-        alt=""
-        class="max-w-[min(95vw,1400px)] max-h-[80vh] w-auto h-auto object-contain block"
-        style="border-radius: 8px;"
-      />
-      <p
-        id="modal-caption"
-        class="font-mono text-xs md:text-sm uppercase tracking-[0.15em] text-cream/80 text-center max-w-3xl"
-      ></p>
-    </div>
-  </div>
-
-  <script is:inline>
-    (function() {
-      const modal = document.getElementById('image-modal');
-      const modalImage = document.getElementById('modal-image');
-      const modalCaption = document.getElementById('modal-caption');
-      const modalClose = document.getElementById('modal-close');
-      const triggers = document.querySelectorAll('[data-modal-trigger]');
-
-      // The control that opened the modal, so focus can go back to it on close
-      let opener = null;
-
-      function openModal(src, caption, trigger) {
-        opener = trigger || null;
-        modalImage.src = src;
-        modalImage.alt = caption;
-        modalCaption.textContent = caption;
-        modal.classList.remove('hidden');
-        modal.classList.add('block');
-        document.body.style.overflow = 'hidden';
-        modalClose.focus();
-      }
-
-      function closeModal() {
-        modal.classList.add('hidden');
-        modal.classList.remove('block');
-        document.body.style.overflow = '';
-        modalImage.src = '';
-        if (opener) opener.focus();
-        opener = null;
-      }
-
-      triggers.forEach(function(trigger) {
-        trigger.addEventListener('click', function() {
-          openModal(trigger.dataset.modalSrc, trigger.dataset.modalCaption, trigger);
-        });
-      });
-
-      modalClose.addEventListener('click', closeModal);
-
-      modal.addEventListener('click', function(e) {
-        if (e.target === modal) closeModal();
-      });
-
-      document.addEventListener('keydown', function(e) {
-        if (modal.classList.contains('hidden')) return;
-        if (e.key === 'Escape') {
-          closeModal();
-        } else if (e.key === 'Tab') {
-          // Close is the only control in the dialog: keep focus on it
-          // rather than letting Tab reach the page underneath.
-          e.preventDefault();
-          modalClose.focus();
-        }
-      });
-    })();
-  </script>
-
-  <!-- =============================== -->
-  <!-- THE RESULTS (the case study's outcome) -->
-  <!-- =============================== -->
-  <section class="bg-ink text-cream py-24 md:py-32 border-y border-cream/10">
-    <div class="max-w-7xl mx-auto px-6 md:px-10">
-      <p class="eyebrow-light mb-3">What the system did</p>
-      <h2 class="font-display text-display-md text-cream leading-tight max-w-[32ch] mb-16">
-        Adoption, velocity, discipline<span class="text-orange">.</span>
-      </h2>
-
-      <!-- Three big numbers, each tied to a pillar -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
-
-        <!-- Result 01: Adoption -->
-        <div class="border-t-2 border-orange pt-8">
-          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-orange font-semibold mb-4">01 · Adoption</p>
-          <p class="font-display text-cream leading-none tracking-tight mb-6" style="font-size: clamp(4rem, 9vw, 7.5rem);">
-            94<span class="text-orange">%</span>
-          </p>
-          <p class="text-base text-cream/80 leading-relaxed">
-            System adoption across the modernized product surface. Against a 90% target.
-            Earned through documentation, training, and quality rather than enforced through mandate.
-          </p>
-        </div>
-
-        <!-- Result 02: Velocity -->
-        <div class="border-t-2 border-orange pt-8">
-          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-orange font-semibold mb-4">02 · Velocity</p>
-          <p class="font-display text-cream leading-none tracking-tight mb-6" style="font-size: clamp(4rem, 9vw, 7.5rem);">
-            2<span class="text-orange">×</span>
-          </p>
-          <p class="text-base text-cream/80 leading-relaxed">
-            Throughput per product pod after the system reached steady state. Less time
-            rebuilding the basics. More time shipping the work the customer can see.
-          </p>
-        </div>
-
-        <!-- Result 03: Discipline -->
-        <div class="border-t-2 border-orange pt-8">
-          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-orange font-semibold mb-4">03 · Discipline</p>
-          <p class="font-display text-cream leading-none tracking-tight mb-6" style="font-size: clamp(4rem, 9vw, 7.5rem);">
-            0
-          </p>
-          <p class="text-base text-cream/80 leading-relaxed">
-            Custom components built outside the system since governance went live.
-            Every new pattern came through intake. The rule held.
-          </p>
-        </div>
-
-      </div>
-
-      <!-- Closing line: tie it back to the three pillars from the approach section -->
-      <p class="mt-20 md:mt-24 font-display text-2xl md:text-3xl text-cream leading-snug max-w-[42ch]">
-        Foundation made the system trustworthy. Governance made it durable. Adoption made it
-        the path of least resistance<span class="text-orange">.</span>
-      </p>
-    </div>
-  </section>
+  <ImageZoom />
 
   <!-- =============================== -->
   <!-- Lessons (3-up) -->
@@ -1000,6 +946,7 @@ import Base from '../../layouts/Base.astro';
       </div>
     </div>
   </section>
+
   <!-- =============================== -->
   <!-- Meta-point -->
   <!-- =============================== -->
@@ -1009,8 +956,8 @@ import Base from '../../layouts/Base.astro';
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-28 md:py-36 relative z-10">
       <p class="eyebrow-voice mb-8">The meta-point</p>
       <h2 class="font-display text-ink leading-[0.95] tracking-tight mb-12" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">
-        A design system isn't a component library.<br/>
-        <span class="text-orange">It's an operating contract between design and engineering.</span>
+        A design system is
+        <span class="text-orange">an operating contract between design and engineering.</span>
       </h2>
       <div class="max-w-3xl">
         <p class="text-xl text-ink-soft leading-relaxed">
@@ -1024,4 +971,6 @@ import Base from '../../layouts/Base.astro';
       </div>
     </div>
   </section>
+
+  <CaseClose slug="auxin-design-system" />
 </Base>
