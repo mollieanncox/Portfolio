@@ -16,7 +16,7 @@ import CaseClose from '../../components/CaseClose.astro';
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28 relative z-10">
       <a
         href="/#work"
-        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-cream/60 hover:text-orange transition-colors mb-16"
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-cream/60 hover:text-orange transition-colors mb-16 tap-pad"
       >
         ← All work
       </a>
@@ -635,7 +635,7 @@ import CaseClose from '../../components/CaseClose.astro';
 
       </div>
 
-      <p class="mt-6 font-mono text-xs uppercase tracking-[0.15em] text-ink-muted max-w-reading">
+      <p class="mt-6 text-sm text-ink-muted max-w-reading">
         Select any board to view it at full size. Three boards. Same room. Built by the people who had to do the work afterward.
       </p>
 
@@ -660,6 +660,11 @@ import CaseClose from '../../components/CaseClose.astro';
     <!-- PDLC flow diagram: phases as horizontal track with standing threads above/below -->
     <div class="hidden lg:block mb-16 p-8 xl:p-12 bg-cream border border-ink/10" style="border-radius: 16px;">
       <svg viewBox="64 64 1072 356" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" style="max-width: 100%;" role="img" aria-label="The four-phase model as a flow. Discover, Plan, Build and Measure run left to right, each with its exit: a signed problem brief, paired briefs and metrics, design QA and hi-fi with the SDLC inside Build, and an invest, iterate or deprecate decision. Design and customer proximity run above and below as standing threads, and learnings loop back from Measure to Discover.">
+        <!-- ================= LOOP-BACK ARROW (Measure → Discover, indicating learnings feed forward) ================= -->
+        <g stroke="#02101D" stroke-width="1.5" fill="none" stroke-dasharray="5 4" opacity="0.5">
+          <path d="M 995 280 Q 995 380, 600 380 Q 200 380, 200 280" />
+          <polyline points="206,274 200,280 194,274" stroke-dasharray="0" opacity="1"/>
+        </g>
         <!-- ================= STANDING THREADS (top + bottom of phases) ================= -->
         <!-- Design thread (top) -->
         <g>
@@ -671,8 +676,8 @@ import CaseClose from '../../components/CaseClose.astro';
         <!-- Customer proximity thread (bottom) -->
         <g>
           <rect x="80" y="308" width="1040" height="32" rx="16" fill="#9B40C4" opacity="0.08" stroke="#9B40C4" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="100" y="329" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#9B40C4" letter-spacing="1.5">CUSTOMER PROXIMITY · STANDING THREAD</text>
-          <text x="1100" y="329" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#9B40C4" letter-spacing="0.5" text-anchor="end">Calendar commitment, defined minimums</text>
+          <text x="100" y="329" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8F39B8" stroke="#EDE1E2" stroke-width="7" stroke-linejoin="round" paint-order="stroke" letter-spacing="1.5">CUSTOMER PROXIMITY · STANDING THREAD</text>
+          <text x="1100" y="329" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8F39B8" stroke="#EDE1E2" stroke-width="7" stroke-linejoin="round" paint-order="stroke" letter-spacing="0.5" text-anchor="end">Calendar commitment, defined minimums</text>
         </g>
 
         <!-- ================= PHASE BLOCKS ================= -->
@@ -732,11 +737,6 @@ import CaseClose from '../../components/CaseClose.astro';
           <text x="899" y="258" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#5C6770" font-style="italic">Invest · Iterate · Deprecate</text>
         </g>
 
-        <!-- ================= LOOP-BACK ARROW (Measure → Discover, indicating learnings feed forward) ================= -->
-        <g stroke="#02101D" stroke-width="1.5" fill="none" stroke-dasharray="5 4" opacity="0.5">
-          <path d="M 995 280 Q 995 380, 600 380 Q 200 380, 200 280" />
-          <polyline points="206,274 200,280 194,274" stroke-dasharray="0" opacity="1"/>
-        </g>
         <text x="600" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#5C6770" letter-spacing="1.5" text-anchor="middle" opacity="0.7">LEARNINGS LOOP BACK TO DISCOVER</text>
       </svg>
 

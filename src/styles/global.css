@@ -16,6 +16,15 @@
   }
   ::selection { @apply bg-orange-deep text-cream; }
 
+  /* Headings break into even lines; running copy avoids a last-line orphan. */
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, dd, blockquote, figcaption { text-wrap: pretty; }
+
+  /* Running copy that sets no measure of its own takes the reading measure. */
+  main p.leading-relaxed:not([class*='max-w-']):not(.text-center):not(.text-center *) {
+    max-width: theme('maxWidth.reading');
+  }
+
   /* Reading pens. Signal Orange and Crayon Purple are too light for small
      text, so labels and inline words take a deeper step on paper and a
      lighter one on ink. Full stops, fills and display sizes keep the
@@ -87,11 +96,12 @@
 
   /* Brand period: H1 only. Floats off the word, slightly smaller. */
   .brand-period {
-    @apply text-orange inline-block;
+    @apply text-orange;
+    /* Inline, not inline-block: the stop can never wrap away from its word. */
+    position: relative;
+    top: -0.02em;
     margin-left: 0.04em;
     font-size: 0.85em;
-    vertical-align: baseline;
-    transform: translateY(-0.02em);
   }
 
   /* Purple voice text */
@@ -261,7 +271,7 @@
   .bar-compare-label { @apply font-mono text-xs uppercase tracking-[0.15em]; }
   .bar-compare-value { @apply font-display text-xl md:text-2xl text-ink leading-none; }
   .bar-compare-track { @apply h-9 md:h-11; position: relative; }
-  .bar-compare-bar { height: 100%; border-radius: 4px; }
+  .bar-compare-bar { height: 100%; border-radius: 2px; }
   .bar-compare-tick {
     position: absolute;
     top: -0.4rem;
@@ -504,34 +514,11 @@
      ============================================================ */
 
   .tool-card {
-    @apply relative p-5 transition-all duration-200 overflow-hidden;
+    @apply p-5;
     border-radius: 12px;
-    border: 1px solid rgba(2, 16, 29, 0.08);
-    background: #FFFFFF;
+    border: 1px solid rgba(2, 16, 29, 0.14);
   }
-  .tool-card:hover {
-    @apply motion-safe:-translate-y-1;
-    box-shadow: 0 12px 24px -8px rgba(2, 16, 29, 0.15);
-  }
-  .tool-card-edge {
-    @apply absolute left-0 top-0 bottom-0;
-    width: 6px;
-  }
-  .tool-card-frontend { background: rgba(225, 61, 15, 0.04); }
-  .tool-card-frontend .tool-card-edge { background: #E13D0F; }
-  .tool-card-backend { background: rgba(155, 64, 196, 0.05); }
-  .tool-card-backend .tool-card-edge { background: #9B40C4; }
-  .tool-card-ai { background: rgba(6, 46, 92, 0.05); }
-  .tool-card-ai .tool-card-edge { background: #062E5C; }
-  .tool-card-ops { background: rgba(122, 106, 79, 0.06); }
-  .tool-card-ops .tool-card-edge { background: #7A6A4F; }
 
-  .legend-chip {
-    @apply inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-ink-muted;
-  }
-  .legend-chip-dot {
-    @apply w-3 h-3 inline-block rounded-sm;
-  }
 
   /* ============================================================
      DIVIDERS

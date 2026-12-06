@@ -199,6 +199,8 @@ const beliefs = [
     <div class="relative z-10">
       <div
         id="showcase-track"
+        role="group"
+        aria-label="Selected case studies"
         class="flex gap-6 md:gap-8 overflow-x-auto motion-safe:scroll-smooth pt-2 -mt-2 pb-4"
         style="scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; padding-left: max(1.5rem, calc((100vw - 80rem) / 2 + 2.5rem)); scroll-padding-left: max(1.5rem, calc((100vw - 80rem) / 2 + 2.5rem)); padding-right: 2rem;"
       >
@@ -267,7 +269,7 @@ const beliefs = [
                 <div class="absolute pointer-events-none" data-plx="0.045" style="top: 7%; right: -10%; width: 62%; max-width: 290px; max-height: 45%; overflow: hidden; will-change: transform;">
                   {cs.artwork === 'px-org' && <PxStrata decorative class="w-full h-auto" />}
                   {cs.artwork === 'linear' && (
-                    <svg viewBox="0 0 480 440" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" aria-label="Linear migration trajectory">
+                    <svg viewBox="0 0 480 440" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" aria-hidden="true">
                       <circle cx="60" cy="300" r="16" fill="#02101D" stroke="#F4EFE5" stroke-width="5"/>
                       <circle cx="60" cy="300" r="6" fill="#E13D0F"/>
                       <path d="M 60 300 C 180 300, 280 312, 440 320" fill="none" stroke="#F4EFE5" stroke-width="3.5" stroke-linecap="round" opacity="0.35" stroke-dasharray="9 9"/>
@@ -278,7 +280,7 @@ const beliefs = [
                     </svg>
                   )}
                   {cs.artwork === 'branch-repositioning' && (
-                    <svg viewBox="0 0 480 540" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" aria-label="Branch repositioning system">
+                    <svg viewBox="0 0 480 540" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" aria-hidden="true">
                       <line x1="240" y1="60" x2="240" y2="380" stroke="#E13D0F" stroke-width="3.5" stroke-linecap="round"/>
                       <circle cx="240" cy="50" r="12" fill="#F4EFE5" stroke="#E13D0F" stroke-width="3.5"/>
                       <circle cx="240" cy="50" r="5" fill="#E13D0F"/>
@@ -314,7 +316,7 @@ const beliefs = [
                     </svg>
                   )}
                   {cs.artwork === 'auxin' && (
-                    <svg viewBox="0 0 480 440" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" aria-label="Auxin design system mosaic">
+                    <svg viewBox="0 0 480 440" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" aria-hidden="true">
                       <rect x="60" y="40" width="200" height="100" rx="8" fill="#9B40C4"/>
                       <rect x="280" y="40" width="60" height="46" rx="8" fill="none" stroke="#F4EFE5" stroke-width="2.5"/>
                       <rect x="360" y="40" width="60" height="46" rx="8" fill="#F4EFE5" opacity="0.9"/>
@@ -377,7 +379,7 @@ const beliefs = [
                         {cs.metricLabel}
                       </p>
                     </div>
-                    <span class="font-mono text-xs uppercase tracking-[0.18em] transition-all motion-safe:group-hover:translate-x-1" style={`color: ${t.text};`}>
+                    <span class="font-mono text-xs uppercase tracking-[0.18em] whitespace-nowrap shrink-0 transition-all motion-safe:group-hover:translate-x-1" style={`color: ${t.text};`}>
                       Read →
                     </span>
                   </div>
@@ -421,7 +423,7 @@ const beliefs = [
               <div class="md:col-span-7">
                 <p class="eyebrow mb-3">{cs.eyebrow}</p>
                 <h3 class="font-display text-2xl md:text-3xl text-ink group-hover:text-orange transition-colors leading-tight">
-                  {cs.title}
+                  {cs.title}<span class="md:hidden text-ink-muted" aria-hidden="true">&nbsp;→</span>
                 </h3>
                 <p class="mt-4 text-base text-ink-soft max-w-reading">{cs.summary}</p>
               </div>
@@ -429,7 +431,7 @@ const beliefs = [
                 <p class="font-display text-3xl text-ink">{cs.metric}</p>
                 <p class="stat-label md:text-right">{cs.metricLabel}</p>
               </div>
-              <div class="md:col-span-1 md:text-right pt-2">
+              <div class="hidden md:block md:col-span-1 md:text-right pt-2" aria-hidden="true">
                 <span class="inline-block text-ink-muted group-hover:text-orange motion-safe:group-hover:translate-x-1 transition-all">→</span>
               </div>
             </div>
@@ -472,7 +474,7 @@ const beliefs = [
               class="inline-flex items-center gap-2 px-6 py-3 border border-cream/30 text-cream font-mono text-xs uppercase tracking-[0.15em] hover:border-orange hover:text-orange transition-colors"
               style="border-radius: 999px;"
             >
-              See it live →
+              See it live <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
             </a>
             <a
               href="/ai"
@@ -487,7 +489,7 @@ const beliefs = [
         <div class="md:col-span-5 flex flex-col items-center md:items-end gap-10">
           <!-- Layered product composition with scroll parallax -->
           <div class="w-full relative" style="padding: 24px 0 48px;">
-            <div data-plx="-0.04" data-rot="-1" class="relative overflow-hidden" style="border-radius: 8px; border: 1px solid rgba(244,239,229,0.18); box-shadow: 0 32px 64px -16px rgba(0,0,0,0.45); transform: rotate(-1deg); will-change: transform;">
+            <div data-plx="-0.04" data-rot="-1" class="relative overflow-hidden" style="border-radius: 12px; border: 1px solid rgba(244,239,229,0.18); box-shadow: 0 32px 64px -16px rgba(0,0,0,0.45); transform: rotate(-1deg); will-change: transform;">
               <div class="flex items-center" style="gap: 6px; background: #0A1820; padding: 11px 14px; border-bottom: 1px solid rgba(244,239,229,0.1);">
                 <span style="width:9px;height:9px;border-radius:50%;background:rgba(244,239,229,0.25);"></span>
                 <span style="width:9px;height:9px;border-radius:50%;background:rgba(244,239,229,0.25);"></span>
@@ -496,10 +498,10 @@ const beliefs = [
               </div>
               <img src="/coursecode/02-course-detail.png" width="3414" height="1770" alt="Course Code, Sedona Golf Resort course detail" class="block w-full h-auto" />
             </div>
-            <div data-plx="0.07" data-rot="1.5" class="absolute overflow-hidden" style="right: -28px; bottom: -8px; width: 44%; border-radius: 6px; border: 1px solid rgba(244,239,229,0.2); box-shadow: 0 20px 48px -8px rgba(0,0,0,0.5); transform: rotate(1.5deg); will-change: transform;">
+            <div data-plx="0.07" data-rot="1.5" class="absolute overflow-hidden" style="right: -28px; bottom: -8px; width: 44%; border-radius: 12px; border: 1px solid rgba(244,239,229,0.2); box-shadow: 0 20px 48px -8px rgba(0,0,0,0.5); transform: rotate(1.5deg); will-change: transform;">
               <img src="/coursecode/03-community.png" width="3412" height="1768" alt="Course Code community" class="block w-full h-auto" />
             </div>
-            <div data-plx="0.11" data-rot="-2" class="absolute overflow-hidden" style="left: -36px; bottom: 56px; width: 38%; border-radius: 6px; border: 1px solid rgba(244,239,229,0.2); box-shadow: 0 20px 48px -8px rgba(0,0,0,0.5); transform: rotate(-2deg); will-change: transform;">
+            <div data-plx="0.11" data-rot="-2" class="absolute overflow-hidden" style="left: -36px; bottom: 56px; width: 38%; border-radius: 12px; border: 1px solid rgba(244,239,229,0.2); box-shadow: 0 20px 48px -8px rgba(0,0,0,0.5); transform: rotate(-2deg); will-change: transform;">
               <img src="/coursecode/04-pricing.png" width="1790" height="1760" alt="Course Code pricing" class="block w-full h-auto" />
             </div>
           </div>
@@ -611,15 +613,15 @@ const beliefs = [
           the realities of building things that ship. Not the success-only version.
         </p>
         <div class="flex flex-wrap items-baseline gap-x-7 gap-y-5">
-          <a href="https://open.spotify.com/show/6uE0yn2odzLyV3qyo7jVAP" target="_blank" rel="noopener" class="font-mono text-xs uppercase tracking-[0.15em] text-ink hover:text-orange transition-colors border-b border-ink/30 hover:border-orange pb-0.5 tap-pad">Spotify →</a>
-          <a href="https://podcasts.apple.com/us/podcast/bounce/id1745556826" target="_blank" rel="noopener" class="font-mono text-xs uppercase tracking-[0.15em] text-ink hover:text-orange transition-colors border-b border-ink/30 hover:border-orange pb-0.5 tap-pad">Apple →</a>
-          <a href="https://www.youtube.com/@BouncePodcast" target="_blank" rel="noopener" class="font-mono text-xs uppercase tracking-[0.15em] text-ink hover:text-orange transition-colors border-b border-ink/30 hover:border-orange pb-0.5 tap-pad">YouTube →</a>
+          <a href="https://open.spotify.com/show/6uE0yn2odzLyV3qyo7jVAP" target="_blank" rel="noopener" class="font-mono text-xs uppercase tracking-[0.15em] text-ink hover:text-orange transition-colors border-b border-ink/30 hover:border-orange pb-0.5 tap-pad">Spotify <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+          <a href="https://podcasts.apple.com/us/podcast/bounce/id1745556826" target="_blank" rel="noopener" class="font-mono text-xs uppercase tracking-[0.15em] text-ink hover:text-orange transition-colors border-b border-ink/30 hover:border-orange pb-0.5 tap-pad">Apple <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+          <a href="https://www.youtube.com/@BouncePodcast" target="_blank" rel="noopener" class="font-mono text-xs uppercase tracking-[0.15em] text-ink hover:text-orange transition-colors border-b border-ink/30 hover:border-orange pb-0.5 tap-pad">YouTube <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
         </div>
       </div>
       <div class="md:col-span-7 flex flex-col gap-4">
-        <iframe style="border-radius:14px" src="https://open.spotify.com/embed/episode/38SgLFucJ0AXv2PCGiBWVR?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Bounce episode: Beyond Figma: Soft Skills over Software"></iframe>
-        <iframe style="border-radius:14px" src="https://open.spotify.com/embed/episode/7KegJOqD6572O2pQsBlMfC?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Bounce episode: Take Control of Your Career: Get Off the Couch"></iframe>
-        <iframe style="border-radius:14px" src="https://open.spotify.com/embed/episode/6VMhAiNHQ6uC1dY5oCaBc0?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Bounce episode: Work Self vs. Authentic Self: Finding Balance"></iframe>
+        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/38SgLFucJ0AXv2PCGiBWVR?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Bounce episode: Beyond Figma: Soft Skills over Software"></iframe>
+        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/7KegJOqD6572O2pQsBlMfC?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Bounce episode: Take Control of Your Career: Get Off the Couch"></iframe>
+        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/6VMhAiNHQ6uC1dY5oCaBc0?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Bounce episode: Work Self vs. Authentic Self: Finding Balance"></iframe>
       </div>
     </div>
   </section>
@@ -729,7 +731,7 @@ const beliefs = [
           product experience organization spanning product strategy, design, UX research, content,
           technical documentation, and design systems for an enterprise mobile measurement and
           engagement platform. I'm also the founder of
-          <a href="https://coursecode.golf" target="_blank" rel="noopener" class="text-ink hover:text-orange border-b border-ink/30 hover:border-orange transition-colors">Course Code</a>,
+          <a href="https://coursecode.golf" target="_blank" rel="noopener" class="text-ink hover:text-orange border-b border-ink/30 hover:border-orange transition-colors">Course Code <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>,
           a live AI-native consumer product I built solo with an AI co-founder.
         </p>
         <p class="text-lg text-ink-soft leading-relaxed mb-10">
@@ -803,12 +805,18 @@ const beliefs = [
         0 16px 40px rgba(2, 16, 29, 0.14),
         0 32px 80px rgba(2, 16, 29, 0.10);
     }
-    /* Hook text: clamp to 2 lines */
-    .showcase-card-hook {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    /* On phones the card is narrower, so the artwork stops above the eyebrow. */
+    @media (max-width: 767px) {
+      .showcase-card [data-plx] { max-height: 29% !important; }
+    }
+    /* Hook text: two lines where the cards sit side by side; in full on phones. */
+    @media (min-width: 768px) {
+      .showcase-card-hook {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
     }
     /* Subtle artwork parallax on hover, only when motion is welcome */
     @media (prefers-reduced-motion: no-preference) {
@@ -930,11 +938,8 @@ const beliefs = [
         card.scrollIntoView({ inline: 'start', block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
       });
 
-      // Keyboard arrow navigation when section is focused
-      document.addEventListener('keydown', function(e) {
-        const rect = track.getBoundingClientRect();
-        const inView = rect.top < window.innerHeight && rect.bottom > 0;
-        if (!inView) return;
+      // Arrow keys move the track only while focus is inside the showcase.
+      (track.closest('section') || track).addEventListener('keydown', function(e) {
         if (e.key === 'ArrowLeft') {
           scrollTrack(-getCardWidth());
         } else if (e.key === 'ArrowRight') {

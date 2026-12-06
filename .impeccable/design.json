@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T03:00:26Z",
+  "generatedAt": "2026-12-06T03:30:52Z",
   "title": "Design System: Mollie Cox Portfolio",
   "extensions": {
     "colorMeta": {
@@ -32,6 +32,66 @@
           "#FE876D",
           "#FCC1B3",
           "#FEE9E4"
+        ]
+      },
+      "signal-orange-press": {
+        "role": "primary",
+        "displayName": "Signal Orange Press",
+        "canonical": "#8C2108",
+        "tonalRamp": [
+          "#1B0301",
+          "#4A0C02",
+          "#7A210E",
+          "#A83F29",
+          "#D2634C",
+          "#F58D76",
+          "#FDC1B2",
+          "#FEE9E4"
+        ]
+      },
+      "signal-orange-soft": {
+        "role": "primary",
+        "displayName": "Signal Orange Soft",
+        "canonical": "#F5806A",
+        "tonalRamp": [
+          "#1B0301",
+          "#4B0B03",
+          "#7B2011",
+          "#A93E2B",
+          "#D3624E",
+          "#F68D78",
+          "#FDC0B3",
+          "#FFE9E4"
+        ]
+      },
+      "crayon-purple-read": {
+        "role": "secondary",
+        "displayName": "Crayon Purple Read",
+        "canonical": "#8F39B8",
+        "tonalRamp": [
+          "#14021D",
+          "#3B0551",
+          "#631884",
+          "#8B37B3",
+          "#B15DDC",
+          "#D489FD",
+          "#E6C0FC",
+          "#F6E9FF"
+        ]
+      },
+      "crayon-purple-light": {
+        "role": "secondary",
+        "displayName": "Crayon Purple Light",
+        "canonical": "#C896E0",
+        "tonalRamp": [
+          "#110616",
+          "#34193F",
+          "#59326A",
+          "#7E5093",
+          "#A373BA",
+          "#C69ADC",
+          "#E5C1F7",
+          "#F7E9FE"
         ]
       },
       "crayon-purple": {
@@ -172,16 +232,16 @@
       "ink-muted": {
         "role": "neutral",
         "displayName": "Ink Muted",
-        "canonical": "#6B6B5E",
+        "canonical": "#62625A",
         "tonalRamp": [
-          "#0B0B08",
-          "#272720",
-          "#46463B",
-          "#67675A",
-          "#8A8A7D",
-          "#AFAFA2",
-          "#D2D2C7",
-          "#EFEFE8"
+          "#0B0B09",
+          "#272722",
+          "#45453F",
+          "#67675F",
+          "#8A8A81",
+          "#AEAEA7",
+          "#D1D1CB",
+          "#EFEFEA"
         ]
       }
     },
@@ -360,6 +420,11 @@
         "section": "colors"
       },
       {
+        "name": "The Reading Pen Rule",
+        "body": "Brand orange and purple are display colors. Below 24px each steps to its reading value: deeper on paper, lighter on Ink. The step is set by two custom properties, `--orange-text` and `--purple-text`, which flip inside any dark ground, so a label never has to know where it sits. No text is set with reduced opacity to make it quieter; quiet text is Ink Muted on paper and Cream at 70% on Ink.",
+        "section": "colors"
+      },
+      {
         "name": "The Full Stop Rule",
         "body": "Every page title ends in a Signal Orange full stop, set at 85% of the headline size. A section headline takes the orange stop when it states an outcome or sits on Ink; a section headline that only names what follows ends in a plain Ink period. A bare figure never takes one. A figure set as a headline in its own right, such as the retained revenue on the repositioning case, may.",
         "section": "colors"
@@ -389,7 +454,8 @@
       "Do end every page title with a Signal Orange full stop at 85% size, and section headlines that state an outcome.",
       "Do put a monospace label above an entry and a monospace caption under every figure.",
       "Do set every claim and every figure in New Spirit at weight 500.",
-      "Do keep running copy to 68 characters per line and headlines to 20 to 28.",
+      "Do keep running copy to about 70 characters per line and headlines to 20 to 28. Headings wrap balanced; body copy wraps without a stranded last word.",
+      "Do set orange and purple text under 24px in the reading pens, and keep every label at 12px or larger.",
       "Do keep pages flat, and give shadows only to showcase cards and screenshot frames.",
       "Do make every action a full pill in monospace capitals.",
       "Do separate sections with ground color and Ink hairlines at 10%.",
@@ -404,9 +470,13 @@
       "Don't set a single word or label in both Signal Orange and Crayon Purple.",
       "Don't set more than one phrase per page in orange display type.",
       "Don't put a full stop after a bare figure.",
+      "Don't set small text in Signal Orange (#E13D0F) or put Cream text on it. It fails 4.5:1 both ways.",
+      "Don't lower the opacity of text to quiet it.",
       "Don't set New Spirit in bold.",
       "Don't set passages of body copy in italic. Satoshi italic is for a single word, a title or a short caption.",
       "Don't add a shadow to a card that holds only text.",
+      "Don't set a full sentence in uppercase monospace. Mono capitals name, count or date; a caption that reads as a sentence is body copy.",
+      "Don't mark a category with a colored edge on a card. Name it in a label.",
       "Don't use Navy, Taupe or Slate outside diagrams, icons and the numbers that key them.",
       "Don't box the linocut icons or shrink them below 52px."
     ]

@@ -190,7 +190,7 @@ A warm paper-and-ink base carrying two annotation colors, one leading and one an
 - **Ink Soft** (#1F2A37): Body copy and resting nav links.
 - **Ink Muted** (#62625A): Monospace captions under figures and other metadata. It holds 4.5:1 on Cream, Cream Warm and Crayon Wash.
 
-Hairlines are Ink at low opacity, not a separate gray: 5% under the header, 10% between rows and around cards, 15% inside the stat grid.
+Hairlines are Ink at low opacity, not a separate gray: 10% under the header, 10% between rows and around cards, 15% inside the stat grid.
 
 Each showcase card and case study hero carries its own wash over the dark ground, a single radial fade from one corner at no more than 36% strength: purple (#9B40C4) for the design system, amber (#E13D0F) for Course Code, gold (#D4A54B) for the repositioning, cyan (#78C8DC) for the Linear migration, and navy on the Product Experience showcase card. The remaining case heroes sit on plain Ink. These are per-case themes, not system tokens, and a wash is never the subject of a hero: it sits behind a headline and a diagram.
 
@@ -215,7 +215,7 @@ Each showcase card and case study hero carries its own wash over the dark ground
 - **Display** (500, clamp(3rem, 8vw, 7rem), 0.95): The homepage statement only. Held to about 18 characters per line.
 - **Headline** (500, clamp(2.25rem, 5vw, 4.5rem), 1.0): Case study titles and section headlines, held to 20 to 28 characters per line. Stat figures use the same face at up to clamp(4rem, 9vw, 8.5rem) with a 0.85 line height.
 - **Title** (500, clamp(1.75rem, 3vw, 2.75rem), 1.1): Headings inside long-form case studies, and card titles at 1.5rem.
-- **Body** (400, 1.125rem, 1.625): Running copy in Ink Soft, held to 68 characters per line. Lead paragraphs step up to 1.25rem or 1.5rem.
+- **Body** (400, 1.125rem, 1.625): Running copy in Ink Soft, held to about 70 characters per line (the `reading` measure, 48ch of Satoshi). Lead paragraphs step up to 1.25rem or 1.5rem.
 - **Label** (400, 0.75rem, 0.18em, uppercase): Eyebrows, stat captions, button text, metadata. Button text tightens to 0.15em. No label is set smaller than 0.75rem.
 - **Pull quote** (500 italic, 1.5rem): A short line in New Spirit italic, Signal Orange, set beneath the middle column of a three-column block.
 
@@ -232,7 +232,7 @@ Content sits in one centered container, 80rem wide, with 24px gutters that widen
 
 Inside the container the grid is twelve columns from 768px up, and a single column below it. Common splits are 7 and 5 for a headline beside an artifact, and 1, 7 and 4 for the numbered list rows. Almost all responsive behavior hangs on that one breakpoint.
 
-Text measure is set in characters, not pixels. Running copy holds to 68 characters. Headlines hold to 20 to 28. This keeps the serif from running long and leaves open paper beside it.
+Text measure is set in characters, not pixels. Running copy holds to about 70 characters: the `reading` measure is 48ch, because the ch unit is the width of a zero and Satoshi sets roughly one and a half letters in that space. Paragraphs that set no measure of their own take it by default. Headlines hold to 20 to 28. This keeps the serif from running long and leaves open paper beside it.
 
 The paper itself is ruled. Light sections carry vertical column lines every 96px, with a fainter line every 24px, and are closed 32px from the top and bottom by a 12px double-rule band. Dark sections carry a 48px square grid in white at 3% opacity.
 
@@ -291,9 +291,10 @@ All color changes take 200ms.
 - **Voice band:** Crayon Wash ground, 18px corner, padding of clamp(28px, 5vw, 72px), with a Crayon Purple hairline dividing copy from figures.
 
 ### Navigation
-- **Header:** Fixed, Cream at 80% with a backdrop blur and a 5% Ink hairline beneath. The name sits left in New Spirit with its orange full stop.
+- **Header:** Fixed, opaque Cream with a 10% Ink hairline beneath, so it never greys over a dark section. The name sits left in New Spirit with its orange full stop. A "Skip to content" pill is the first Tab stop and shows only when focused.
 - **Links:** Satoshi in Ink Soft. Hover darkens to Ink and draws a 1px Signal Orange underline from left to right over 300ms. The current page keeps the underline.
-- **Mobile:** Below 768px the links collapse behind a three-line toggle that opens a full-screen Cream overlay.
+- **Mobile:** Below 768px a compact Contact pill stays in the header beside a 44px three-line toggle. The toggle opens a full-screen Cream overlay, announced as a dialog, that scrolls when its links are taller than the screen and underlines the current page in Signal Orange.
+- **Links that leave the site:** Carry a ↗ and the spoken hint "opens in a new tab".
 - **Footer:** Ink ground with the 48px square grid, three columns, monospace column labels in Cream at 70%.
 
 ### Showcase Card
@@ -308,6 +309,18 @@ Three ledger columns directly under a case study hero: Problem, What I did, Resu
 ### Case Close and Contact Band
 Every case study ends with the next case as a serif link, a way back to all work, and the contact pills. Every other page ends with the contact band: the ruled-paper ground, a voice eyebrow, a serif invitation and the same pills. The address is shown as selectable text beside them.
 
+### Flow Steps
+The phone form of a process diagram. The same steps run top to bottom as an ordered list: a 32px outlined numeral, a serif step name, a short note, joined by an Ink hairline rail. The drawn diagram replaces it once its labels can be read (640px for the small before and after pictures, 1024px for the wide flows). A diagram label is never left to shrink below about 10px.
+
+### Bar Compare
+Two labeled bars on one scale, built in HTML so the labels hold at every width. A monospace label and a serif value sit above each bar; a dashed Ink tick marks the target on both tracks and is named once beneath. Signal Orange for the result, Ink for the baseline, 2px corners.
+
+### Image Viewer
+One full-screen Ink dialog for every "view at full size" thumbnail. The image opens at up to its natural size; when it is wider than the screen an "Actual size" pill switches to a pannable view. Close pill, Escape, or a click outside the image returns to the thumbnail that opened it. The caption sits beneath in body copy at 0.875rem, sentence case.
+
+### Tool Card
+A hairline cell with a 12px corner and no fill: a monospace category label, a serif name, one line of body copy. It does not lift or shadow on hover, because it is not a control.
+
 ### Ledger Facts
 A definition list set as ledger rows: a monospace label in a fixed left column, the value in body copy at 1.125rem, an Ink hairline above each row. Used under the homepage statement for role, scope and founder facts.
 
@@ -320,7 +333,7 @@ Used for the operating model work. A full-width row opened by a hairline that tu
 - **Do** end every page title with a Signal Orange full stop at 85% size, and section headlines that state an outcome.
 - **Do** put a monospace label above an entry and a monospace caption under every figure.
 - **Do** set every claim and every figure in New Spirit at weight 500.
-- **Do** keep running copy to 68 characters per line and headlines to 20 to 28.
+- **Do** keep running copy to about 70 characters per line and headlines to 20 to 28. Headings wrap balanced; body copy wraps without a stranded last word.
 - **Do** set orange and purple text under 24px in the reading pens, and keep every label at 12px or larger.
 - **Do** keep pages flat, and give shadows only to showcase cards and screenshot frames.
 - **Do** make every action a full pill in monospace capitals.
@@ -341,5 +354,7 @@ Used for the operating model work. A full-width row opened by a hairline that tu
 - **Don't** set New Spirit in bold.
 - **Don't** set passages of body copy in italic. Satoshi italic is for a single word, a title or a short caption.
 - **Don't** add a shadow to a card that holds only text.
+- **Don't** set a full sentence in uppercase monospace. Mono capitals name, count or date; a caption that reads as a sentence is body copy.
+- **Don't** mark a category with a colored edge on a card. Name it in a label.
 - **Don't** use Navy, Taupe or Slate outside diagrams, icons and the numbers that key them.
 - **Don't** box the linocut icons or shrink them below 52px.

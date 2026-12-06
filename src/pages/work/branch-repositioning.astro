@@ -17,7 +17,7 @@ import CaseClose from '../../components/CaseClose.astro';
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28 relative z-10">
       <a
         href="/#work"
-        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-cream/60 hover:text-orange transition-colors mb-16"
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-cream/60 hover:text-orange transition-colors mb-16 tap-pad"
       >
         ← All work
       </a>
@@ -41,7 +41,7 @@ import CaseClose from '../../components/CaseClose.astro';
               class="inline-flex items-center gap-2 px-6 py-3 bg-orange-deep text-cream font-mono text-xs uppercase tracking-[0.15em] hover:bg-orange-press transition-colors"
               style="border-radius: 999px;"
             >
-              See it live →
+              See it live <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
             </a>
             <a
               href="https://www.branch.io/about/"
@@ -50,7 +50,7 @@ import CaseClose from '../../components/CaseClose.astro';
               class="inline-flex items-center gap-2 px-6 py-3 border border-cream/30 text-cream font-mono text-xs uppercase tracking-[0.15em] hover:border-orange hover:text-orange transition-colors"
               style="border-radius: 999px;"
             >
-              Read the brand story →
+              Read the brand story <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
             </a>
           </div>
         </div>
@@ -152,7 +152,7 @@ import CaseClose from '../../components/CaseClose.astro';
         </div>
         <div>
           <p class="eyebrow-light mb-2">Status</p>
-          <p class="text-cream">Live · <a href="https://www.branch.io" target="_blank" rel="noopener" class="underline decoration-orange/40 hover:decoration-orange hover:text-orange transition-colors">branch.io</a></p>
+          <p class="text-cream">Live · <a href="https://www.branch.io" target="_blank" rel="noopener" class="underline decoration-orange/40 hover:decoration-orange hover:text-orange transition-colors">branch.io <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></p>
         </div>
       </div>
     </div>
@@ -392,7 +392,7 @@ import CaseClose from '../../components/CaseClose.astro';
       <iframe
         class="absolute top-0 left-0 w-full h-full"
         style="border-radius: 16px;"
-        src="https://www.youtube.com/embed/5Y9hpdVFpqQ"
+        src="https://www.youtube-nocookie.com/embed/5Y9hpdVFpqQ"
         title="Ivy by Branch · The new brand applied to product"
         frameborder="0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

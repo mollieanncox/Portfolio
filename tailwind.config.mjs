@@ -52,7 +52,7 @@ export default {
         'display-md': ['clamp(1.75rem, 3vw, 2.75rem)', { lineHeight: '1.1', letterSpacing: '-0.01em' }],
       },
       maxWidth: {
-        'reading': '68ch',
+        'reading': '48ch',
         'wide': '78ch',
       },
     },

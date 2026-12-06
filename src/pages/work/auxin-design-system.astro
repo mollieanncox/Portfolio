@@ -18,7 +18,7 @@ import CaseClose from '../../components/CaseClose.astro';
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28 relative z-10">
       <a
         href="/#work"
-        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-cream/60 hover:text-orange transition-colors mb-16"
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-cream/60 hover:text-orange transition-colors mb-16 tap-pad"
       >
         ← All work
       </a>
@@ -156,7 +156,7 @@ import CaseClose from '../../components/CaseClose.astro';
                 data-modal-src="/auxin/before-summary.png"
                 data-modal-caption="Before. The original Summary dashboard. Marketing-blue, dense table-and-chart layout, no surface hierarchy."
                 class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
-                style="border-radius: 14px;"
+                style="border-radius: 16px;"
                 aria-label="View before screen at full size"
               >
                 <img
@@ -179,7 +179,7 @@ import CaseClose from '../../components/CaseClose.astro';
                 data-modal-src="/auxin/after-home.png"
                 data-modal-caption="After. The new Home dashboard. AI-forward, card-based, dark surface, personalized greeting, Ivy assistant integrated as a first-class surface."
                 class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
-                style="border-radius: 14px;"
+                style="border-radius: 16px;"
                 aria-label="View after screen at full size"
               >
                 <img
@@ -207,7 +207,7 @@ import CaseClose from '../../components/CaseClose.astro';
                 data-modal-src="/auxin/before-partners.png"
                 data-modal-caption="Before. The original Partner Management screen. Sidebar list of every partner, dense settings tabs, no signal hierarchy."
                 class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
-                style="border-radius: 14px;"
+                style="border-radius: 16px;"
                 aria-label="View before screen at full size"
               >
                 <img
@@ -230,7 +230,7 @@ import CaseClose from '../../components/CaseClose.astro';
                 data-modal-src="/auxin/after-deep-linking.png"
                 data-modal-caption="After. Partner Network Deep Linking. Active networks surfaced with conversion lift, Ivy recommendation banner, inactive networks moved to a secondary list."
                 class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
-                style="border-radius: 14px;"
+                style="border-radius: 16px;"
                 aria-label="View after screen at full size"
               >
                 <img
@@ -249,7 +249,7 @@ import CaseClose from '../../components/CaseClose.astro';
           </div>
         </div>
       </div>
-      <p class="mt-12 font-mono text-xs uppercase tracking-[0.15em] text-ink-muted max-w-reading">
+      <p class="mt-12 text-sm text-ink-muted max-w-reading">
         The legacy product shipped without a system. The new product shipped because of one.
       </p>
     </div>
@@ -475,7 +475,7 @@ import CaseClose from '../../components/CaseClose.astro';
             data-modal-src="/auxin/system-light.png"
             data-modal-caption="The design system. Light theme. Components and color tokens shown together on a single canvas."
             class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-2xl"
-            style="border-radius: 14px;"
+            style="border-radius: 16px;"
             aria-label="View light theme design system at full size"
           >
             <img
@@ -499,7 +499,7 @@ import CaseClose from '../../components/CaseClose.astro';
             data-modal-src="/auxin/system-dark.png"
             data-modal-caption="The design system. Dark theme. Same components, same tokens, theme-aware foreground and background pairs."
             class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-2xl"
-            style="border-radius: 14px;"
+            style="border-radius: 16px;"
             aria-label="View dark theme design system at full size"
           >
             <img
@@ -618,9 +618,9 @@ import CaseClose from '../../components/CaseClose.astro';
           <p class="flow-step-name">The gate</p>
           <p class="flow-step-note">3 paths out</p>
           <ul class="mt-4 space-y-2">
-            <li class="bg-white px-4 py-3" style="border: 1.5px solid #E13D0F; border-radius: 8px;"><p class="flow-step-kicker text-orange-read">Path A</p><p class="font-display text-lg text-ink leading-tight">New component</p></li>
-            <li class="bg-white px-4 py-3" style="border: 1.5px solid #9B40C4; border-radius: 8px;"><p class="flow-step-kicker text-purple-read">Path B</p><p class="font-display text-lg text-ink leading-tight">Component change</p></li>
-            <li class="bg-white px-4 py-3" style="border: 1.5px solid #062E5C; border-radius: 8px;"><p class="flow-step-kicker" style="color: #062E5C;">Path C</p><p class="font-display text-lg text-ink leading-tight">Bug fix</p></li>
+            <li class="bg-white px-4 py-3" style="border: 1.5px solid #E13D0F; border-radius: 12px;"><p class="flow-step-kicker text-orange-read">Path A</p><p class="font-display text-lg text-ink leading-tight">New component</p></li>
+            <li class="bg-white px-4 py-3" style="border: 1.5px solid #9B40C4; border-radius: 12px;"><p class="flow-step-kicker text-purple-read">Path B</p><p class="font-display text-lg text-ink leading-tight">Component change</p></li>
+            <li class="bg-white px-4 py-3" style="border: 1.5px solid #062E5C; border-radius: 12px;"><p class="flow-step-kicker" style="color: #062E5C;">Path C</p><p class="font-display text-lg text-ink leading-tight">Bug fix</p></li>
           </ul>
         </li>
         <li style="--step: #E13D0F;">
@@ -780,7 +780,7 @@ import CaseClose from '../../components/CaseClose.astro';
           data-modal-src="/auxin/after-organic-channel.png"
           data-modal-caption="Organic channel performance dashboard. Email campaign analytics with click-to-install, click-to-open, and app adoption metrics, plus a six-month performance trend chart with benchmark indicators."
           class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
-          style="border-radius: 14px;"
+          style="border-radius: 16px;"
           aria-label="View organic channel performance dashboard at full size"
         >
           <img
@@ -805,7 +805,7 @@ import CaseClose from '../../components/CaseClose.astro';
           data-modal-src="/auxin/after-channel-experiment.png"
           data-modal-caption="Channel performance with campaign incrementality experiment. Multi-filter setup, Branch Confidence Score, statistical significance, 50.4 percent conversion rate lift, and a test-versus-control line chart."
           class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
-          style="border-radius: 14px;"
+          style="border-radius: 16px;"
           aria-label="View channel performance experiment at full size"
         >
           <img
@@ -830,7 +830,7 @@ import CaseClose from '../../components/CaseClose.astro';
           data-modal-src="/auxin/after-channel-map.png"
           data-modal-caption="Channel performance with geographic heat map. Total QR scans, bill pays, conversion rate, and active employees, plus a US store performance heat map."
           class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
-          style="border-radius: 14px;"
+          style="border-radius: 16px;"
           aria-label="View channel performance heat map at full size"
         >
           <img
@@ -855,7 +855,7 @@ import CaseClose from '../../components/CaseClose.astro';
           data-modal-src="/auxin/after-partners-light.png"
           data-modal-caption="Same system. Different product. Light theme. The same component library and tokens applied to a distinct customer surface with full theme awareness."
           class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
-          style="border-radius: 14px;"
+          style="border-radius: 16px;"
           aria-label="View partner directory in light theme at full size"
         >
           <img

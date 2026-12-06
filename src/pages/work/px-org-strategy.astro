@@ -16,7 +16,7 @@ import PxStrata from '../../components/PxStrata.astro';
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28 relative z-10">
       <a
         href="/#work"
-        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-cream/60 hover:text-orange transition-colors mb-16"
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-cream/60 hover:text-orange transition-colors mb-16 tap-pad"
       >
         ← All work
       </a>
@@ -342,9 +342,9 @@ import PxStrata from '../../components/PxStrata.astro';
           { num: '05', name: 'Community', target: '90', unit: '%', cap: 'Internal certification', barPct: 90, color: '#9B40C4' },
           { num: '06', name: 'AI', target: '40', unit: '%', cap: 'Task automation', barPct: 40, color: '#E13D0F' },
         ].map((p) => (
-          <div class="grid grid-cols-[80px_1fr_auto] md:grid-cols-[140px_1fr_auto] gap-4 md:gap-8 items-center">
-            <!-- Number + name on one line -->
-            <div class="flex items-baseline gap-2 md:gap-3">
+          <div class="grid grid-cols-[1fr_auto] md:grid-cols-[140px_1fr_auto] gap-x-4 gap-y-2 md:gap-8 items-center">
+            <!-- Number + name on one line; above the bar on phones -->
+            <div class="col-span-2 md:col-span-1 flex items-baseline gap-2 md:gap-3">
               <p class={`font-mono text-xs md:text-sm tracking-[0.15em] font-semibold ${p.color === '#9B40C4' ? 'text-purple-read' : 'text-orange-read'}`}>{p.num}</p>
               <p class="font-mono text-xs md:text-xs tracking-[0.15em] text-ink uppercase">{p.name}</p>
             </div>
