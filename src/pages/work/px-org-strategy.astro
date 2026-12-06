@@ -329,7 +329,7 @@ import PxStrata from '../../components/PxStrata.astro';
       <!-- Top rule + header strip -->
       <div class="flex items-baseline justify-between border-t-2 border-ink pt-3 mb-1">
         <p class="font-mono text-xs uppercase tracking-[0.2em] text-ink">PX maturity · 2026 targets</p>
-        <p class="font-mono text-[10px] md:text-xs uppercase tracking-[0.18em] text-ink-muted">06 pillars · 8 targets</p>
+        <p class="font-mono text-xs md:text-xs uppercase tracking-[0.18em] text-ink-muted">06 pillars · 8 targets</p>
       </div>
 
       <!-- Six pillar rows -->
@@ -345,8 +345,8 @@ import PxStrata from '../../components/PxStrata.astro';
           <div class="grid grid-cols-[80px_1fr_auto] md:grid-cols-[140px_1fr_auto] gap-4 md:gap-8 items-center">
             <!-- Number + name on one line -->
             <div class="flex items-baseline gap-2 md:gap-3">
-              <p class="font-mono text-xs md:text-sm tracking-[0.15em] font-semibold" style={`color: ${p.color};`}>{p.num}</p>
-              <p class="font-mono text-[10px] md:text-xs tracking-[0.15em] text-ink uppercase">{p.name}</p>
+              <p class={`font-mono text-xs md:text-sm tracking-[0.15em] font-semibold ${p.color === '#9B40C4' ? 'text-purple-read' : 'text-orange-read'}`}>{p.num}</p>
+              <p class="font-mono text-xs md:text-xs tracking-[0.15em] text-ink uppercase">{p.name}</p>
             </div>
 
             <!-- The proportional bar with capability label below -->
@@ -366,13 +366,13 @@ import PxStrata from '../../components/PxStrata.astro';
                 </div>
               )}
               <!-- Capability label below the bar -->
-              <p class="font-mono text-[10px] md:text-[11px] tracking-[0.1em] text-ink-muted uppercase mt-2">{p.cap}</p>
+              <p class="font-mono text-xs tracking-[0.1em] text-ink-muted uppercase mt-2">{p.cap}</p>
             </div>
 
             <!-- Big target number, right-aligned, centered on bar -->
             <div class="text-right whitespace-nowrap">
               <span class="font-display text-ink leading-none" style="font-size: clamp(1.5rem, 2.4vw, 2.25rem);">{p.target}</span>
-              <span class="font-display text-orange ml-0.5" style="font-size: clamp(0.875rem, 1.2vw, 1.125rem); letter-spacing: 0.03em;">{p.unit}</span>
+              <span class="font-display text-orange-read ml-0.5" style="font-size: clamp(0.875rem, 1.2vw, 1.125rem); letter-spacing: 0.03em;">{p.unit}</span>
             </div>
           </div>
         ))}
@@ -381,17 +381,17 @@ import PxStrata from '../../components/PxStrata.astro';
       <!-- Bottom rule + aggregate strip -->
       <div class="border-t-2 border-ink mt-12 pt-5">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-8 items-baseline">
-          <p class="font-mono text-[10px] md:text-xs uppercase tracking-[0.18em] text-ink-muted">Aggregate metrics</p>
+          <p class="font-mono text-xs md:text-xs uppercase tracking-[0.18em] text-ink-muted">Aggregate metrics</p>
           <div class="flex items-baseline gap-3 justify-between md:justify-start">
-            <p class="font-mono text-[10px] md:text-xs uppercase tracking-[0.15em] text-ink">UX quality</p>
+            <p class="font-mono text-xs md:text-xs uppercase tracking-[0.15em] text-ink">UX quality</p>
             <p class="font-display text-xl md:text-2xl text-ink leading-none">≥ 8.5</p>
           </div>
           <div class="flex items-baseline gap-3 justify-between md:justify-start">
-            <p class="font-mono text-[10px] md:text-xs uppercase tracking-[0.15em] text-ink">Cycle time</p>
+            <p class="font-mono text-xs md:text-xs uppercase tracking-[0.15em] text-ink">Cycle time</p>
             <p class="font-display text-xl md:text-2xl text-ink leading-none">−25%</p>
           </div>
           <div class="flex items-baseline gap-3 justify-between md:justify-end">
-            <p class="font-mono text-[10px] md:text-xs uppercase tracking-[0.15em] text-ink">Evaluable</p>
+            <p class="font-mono text-xs md:text-xs uppercase tracking-[0.15em] text-ink">Evaluable</p>
             <p class="font-display text-xl md:text-2xl text-orange italic leading-none">Yes</p>
           </div>
         </div>

@@ -14,7 +14,29 @@
     @apply bg-cream text-ink font-sans antialiased;
     font-feature-settings: 'ss01', 'ss02';
   }
-  ::selection { @apply bg-orange text-cream; }
+  ::selection { @apply bg-orange-deep text-cream; }
+
+  /* Reading pens. Signal Orange and Crayon Purple are too light for small
+     text, so labels and inline words take a deeper step on paper and a
+     lighter one on ink. Full stops, fills and display sizes keep the
+     brand values. */
+  :root {
+    --orange-text: #A8290A;
+    --purple-text: #8F39B8;
+  }
+  .bg-ink,
+  .case-hero-dark,
+  .showcase-card,
+  [data-ground='dark'] {
+    --orange-text: #F5806A;
+    --purple-text: #C896E0;
+  }
+  .bg-cream,
+  .bg-cream-warm,
+  [data-ground='light'] {
+    --orange-text: #A8290A;
+    --purple-text: #8F39B8;
+  }
   h1, h2, h3, h4 { @apply font-display; }
   a { @apply transition-colors duration-200; }
 
@@ -39,15 +61,28 @@
 
   /* Eyebrow base: orange. */
   .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.18em] text-orange;
+    @apply font-mono text-xs uppercase tracking-[0.18em];
+    color: var(--orange-text);
   }
   .eyebrow-light {
-    @apply font-mono text-xs uppercase tracking-[0.18em] text-orange;
+    @apply font-mono text-xs uppercase tracking-[0.18em];
+    color: var(--orange-text);
   }
   /* Voice eyebrow: purple. Used for editorial or personal-tone sections. */
   .eyebrow-voice {
     @apply font-mono text-xs uppercase tracking-[0.18em];
-    color: #9B40C4;
+    color: var(--purple-text);
+  }
+
+  /* Orange or purple set at text size reads with the deeper pen. */
+  .text-orange:is(.font-mono, .text-xs, .text-sm, .text-base, .text-lg, .text-xl),
+  .text-orange-read {
+    color: var(--orange-text);
+  }
+  .text-purple:is(.font-mono, .text-xs, .text-sm, .text-base, .text-lg, .text-xl),
+  .text-voice:is(.font-mono, .text-xs, .text-sm, .text-base, .text-lg, .text-xl),
+  .text-purple-read {
+    color: var(--purple-text);
   }
 
   /* Brand period: H1 only. Floats off the word, slightly smaller. */

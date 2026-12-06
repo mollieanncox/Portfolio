@@ -4,13 +4,17 @@ description: A cream ledger of work and outcomes, annotated in orange and purple
 colors:
   signal-orange: "#E13D0F"
   signal-orange-deep: "#A8290A"
+  signal-orange-press: "#8C2108"
+  signal-orange-soft: "#F5806A"
   crayon-purple: "#9B40C4"
+  crayon-purple-read: "#8F39B8"
+  crayon-purple-light: "#C896E0"
   crayon-wash: "#F0E5F8"
   cream: "#F4EFE5"
   cream-warm: "#EBE3D2"
   ink: "#02101D"
   ink-soft: "#1F2A37"
-  ink-muted: "#6B6B5E"
+  ink-muted: "#62625A"
   navy: "#062E5C"
   taupe: "#7A6A4F"
   slate: "#5C6770"
@@ -62,13 +66,13 @@ spacing:
   section-wide: "128px"
 components:
   button-primary:
-    backgroundColor: "{colors.signal-orange}"
+    backgroundColor: "{colors.signal-orange-deep}"
     textColor: "{colors.cream}"
     typography: "{typography.label}"
     rounded: "{rounded.pill}"
     padding: "12px 24px"
   button-primary-hover:
-    backgroundColor: "{colors.signal-orange-deep}"
+    backgroundColor: "{colors.signal-orange-press}"
   button-contact:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.cream}"
@@ -76,7 +80,7 @@ components:
     rounded: "{rounded.pill}"
     padding: "8px 20px"
   button-contact-hover:
-    backgroundColor: "{colors.signal-orange}"
+    backgroundColor: "{colors.signal-orange-deep}"
   button-voice:
     backgroundColor: "{colors.crayon-purple}"
     textColor: "{colors.cream}"
@@ -84,7 +88,7 @@ components:
     rounded: "{rounded.pill}"
     padding: "12px 24px"
   button-voice-hover:
-    backgroundColor: "{colors.signal-orange}"
+    backgroundColor: "{colors.signal-orange-deep}"
   button-ghost:
     textColor: "{colors.ink}"
     typography: "{typography.label}"
@@ -115,10 +119,10 @@ components:
   button-pill-ghost-hover:
     textColor: "{colors.signal-orange-deep}"
   eyebrow:
-    textColor: "{colors.signal-orange}"
+    textColor: "{colors.signal-orange-deep}"
     typography: "{typography.label}"
   eyebrow-voice:
-    textColor: "{colors.crayon-purple}"
+    textColor: "{colors.crayon-purple-read}"
     typography: "{typography.label}"
   belief-card:
     backgroundColor: "{colors.cream}"
@@ -167,11 +171,13 @@ The feel is precise and editorial. Components read as typeset parts of a documen
 A warm paper-and-ink base carrying two annotation colors, one leading and one answering.
 
 ### Primary
-- **Signal Orange** (#E13D0F): The first pen. It sets eyebrow labels, the full stop after a headline, the phrase a headline turns on, pull quotes, primary buttons, dot bullets, the nav underline, belief card borders and text selection. Tailwind name: `orange`.
-- **Signal Orange Deep** (#A8290A): The pressed state of Signal Orange. It is the hover ground of buttons and the hover color of links and ghost pills. Tailwind name: `orange-deep`.
+- **Signal Orange** (#E13D0F): The first pen at display size. It sets the full stop after a headline, the phrase a headline turns on, pull quotes at 24px and up, diagram fills, the nav underline and belief card borders. Against Cream it reaches 3.76:1, enough for large type and marks, not for small text. Tailwind name: `orange`.
+- **Signal Orange Deep** (#A8290A): The first pen at reading size. Every eyebrow, label and inline word in orange under 24px is set in it on paper (6.1:1 on Cream), and it is the ground of primary buttons, badges and text selection, where Cream text sits on it at the same ratio. Tailwind name: `orange-deep`.
+- **Signal Orange Soft** (#F5806A): The same pen on Ink. Eyebrows and small orange labels on dark grounds take it (7.5:1). Tailwind name: `orange-soft`.
+- **Signal Orange Press** (#8C2108): The hover ground of primary buttons. Tailwind name: `orange-press`.
 
 ### Secondary
-- **Crayon Purple** (#9B40C4): The second pen. On the homepage it is the author's voice: the italic word in the hero, the voice eyebrow, the voice band and its button. Inside case studies and inner pages it also paces a sequence: the middle label in a row of three, alternate cards in a set, the second station in a diagram.
+- **Crayon Purple** (#9B40C4): The second pen. On the homepage it is the author's voice: the italic word in the hero, the voice eyebrow, the voice band and its button. Inside case studies and inner pages it also paces a sequence: the middle label in a row of three, alternate cards in a set, the second station in a diagram. Purple text under 24px steps down to #8F39B8 on paper and up to #C896E0 on Ink.
 - **Crayon Wash** (#F0E5F8): The pale lavender ground of the voice band, the single section on the homepage that speaks in the first person about method.
 
 ### Tertiary
@@ -182,7 +188,7 @@ A warm paper-and-ink base carrying two annotation colors, one leading and one an
 - **Cream Warm** (#EBE3D2): A slightly deeper paper for comparison panels and quiet insets.
 - **Ink** (#02101D): Near-black navy. Headlines, the Contact button, the footer and every case study hero ground.
 - **Ink Soft** (#1F2A37): Body copy and resting nav links.
-- **Ink Muted** (#6B6B5E): Monospace captions under figures and other metadata.
+- **Ink Muted** (#62625A): Monospace captions under figures and other metadata. It holds 4.5:1 on Cream, Cream Warm and Crayon Wash.
 
 Hairlines are Ink at low opacity, not a separate gray: 5% under the header, 10% between rows and around cards, 15% inside the stat grid.
 
@@ -190,6 +196,8 @@ Each showcase card and case study hero carries its own wash over the dark ground
 
 ### Named Rules
 **The Two Pens Rule.** Orange leads, purple answers. Signal Orange marks labels, full stops, actions and the phrase a headline turns on. Crayon Purple marks the author's voice on the homepage and the alternate in a sequence everywhere else. One pen per word or label: a headline may carry a purple word and an orange full stop, and a purple eyebrow may sit over a headline with an orange phrase, but a single word or label is never set in both.
+
+**The Reading Pen Rule.** Brand orange and purple are display colors. Below 24px each steps to its reading value: deeper on paper, lighter on Ink. The step is set by two custom properties, `--orange-text` and `--purple-text`, which flip inside any dark ground, so a label never has to know where it sits. No text is set with reduced opacity to make it quieter; quiet text is Ink Muted on paper and Cream at 70% on Ink.
 
 **The Full Stop Rule.** Every page title ends in a Signal Orange full stop, set at 85% of the headline size. A section headline takes the orange stop when it states an outcome or sits on Ink; a section headline that only names what follows ends in a plain Ink period. A bare figure never takes one. A figure set as a headline in its own right, such as the retained revenue on the repositioning case, may.
 
@@ -208,7 +216,7 @@ Each showcase card and case study hero carries its own wash over the dark ground
 - **Headline** (500, clamp(2.25rem, 5vw, 4.5rem), 1.0): Case study titles and section headlines, held to 20 to 28 characters per line. Stat figures use the same face at up to clamp(4rem, 9vw, 8.5rem) with a 0.85 line height.
 - **Title** (500, clamp(1.75rem, 3vw, 2.75rem), 1.1): Headings inside long-form case studies, and card titles at 1.5rem.
 - **Body** (400, 1.125rem, 1.625): Running copy in Ink Soft, held to 68 characters per line. Lead paragraphs step up to 1.25rem or 1.5rem.
-- **Label** (400, 0.75rem, 0.18em, uppercase): Eyebrows, stat captions, button text, metadata. Button text tightens to 0.15em. Footer labels drop to 10px.
+- **Label** (400, 0.75rem, 0.18em, uppercase): Eyebrows, stat captions, button text, metadata. Button text tightens to 0.15em. No label is set smaller than 0.75rem.
 - **Pull quote** (500 italic, 1.5rem): A short line in New Spirit italic, Signal Orange, set beneath the middle column of a three-column block.
 
 Body copy is upright. Satoshi italic appears only for a single emphasized word, a title, or a short caption. Emphasis inside a headline is New Spirit italic.
@@ -256,24 +264,24 @@ Icons are drawn like linocuts: chunky, slightly imperfect, mixing a Signal Orang
 
 ### Buttons
 - **Shape:** Full pill (999px). Text is the Label style at 0.15em tracking, usually ending in an arrow.
-- **Primary:** Signal Orange ground, Cream text, 12px by 24px padding. Hover deepens to Signal Orange Deep.
-- **Contact:** Ink ground, Cream text, 8px by 20px padding. It sits in the header on every page. Hover turns it Signal Orange.
-- **Voice:** Crayon Purple ground, Cream text. Used once, on the voice band. Hover turns it Signal Orange.
-- **Ghost:** No ground, a 1px border at 30% of the text color. Ink on cream, Cream on ink. Hover turns both border and text Signal Orange.
-- **Text link:** Label style in Ink with a hairline underline. Hover turns it Signal Orange.
+- **Primary:** Signal Orange Deep ground, Cream text, 12px by 24px padding. Hover deepens to Signal Orange Press.
+- **Contact:** Ink ground, Cream text, 8px by 20px padding. It sits in the header on every page. Hover turns it Signal Orange Deep.
+- **Voice:** Crayon Purple ground, Cream text. Used once, on the voice band. Hover turns it Signal Orange Deep.
+- **Ghost:** No ground, a 1px border at 30% of the text color. Ink on cream, Cream on ink. Hover turns both border and text orange.
+- **Text link:** Label style in Ink with a hairline underline. Hover turns it Signal Orange Deep.
 - **Contact pills:** The pair that closes every page. An Ink pill, "Write an email", beside a ghost pill, "Copy address". Both are 44px tall. Hover turns the Ink pill Signal Orange Deep and the ghost pill's border and text Signal Orange Deep.
 - **Focus:** Every control takes a 2px Signal Orange ring, set 3px off its edge, when reached by keyboard. The Voice button's ring is Crayon Purple.
 
 All color changes take 200ms.
 
 ### Eyebrows
-- **Style:** Label style in Signal Orange, set above almost every headline. It names the company and dates of an entry, or the section.
+- **Style:** Label style in the orange reading pen (Signal Orange Deep on paper, Signal Orange Soft on Ink), set above almost every headline. It names the company and dates of an entry, or the section.
 - **Voice variant:** The same style in Crayon Purple, above personal-tone sections and closing statements, and on the middle label of a three-column block.
 
 ### Stats
 - **Style:** A figure in New Spirit with a monospace caption beneath in Ink Muted. Captions reserve two lines so neighboring figures stay aligned.
 - **Stat grid:** On the homepage, four figures sit in a two by two grid that opens with a 2px Ink rule and is divided by hairlines.
-- **On ink:** Figures turn Cream and captions drop to Cream at 60%.
+- **On ink:** Figures turn Cream and captions drop to Cream at 60% or 70%.
 
 ### Cards / Containers
 - **Belief card:** Cream ground, 2px corner, 2px Signal Orange border at 50%. Hover strengthens the border to 90% and lifts the card 2px. Holds a linocut icon, a numbered title and a short body.
@@ -286,7 +294,7 @@ All color changes take 200ms.
 - **Header:** Fixed, Cream at 80% with a backdrop blur and a 5% Ink hairline beneath. The name sits left in New Spirit with its orange full stop.
 - **Links:** Satoshi in Ink Soft. Hover darkens to Ink and draws a 1px Signal Orange underline from left to right over 300ms. The current page keeps the underline.
 - **Mobile:** Below 768px the links collapse behind a three-line toggle that opens a full-screen Cream overlay.
-- **Footer:** Ink ground with the 48px square grid, three columns, monospace column labels in Cream at 45%.
+- **Footer:** Ink ground with the 48px square grid, three columns, monospace column labels in Cream at 70%.
 
 ### Showcase Card
 The signature component. A tall card with a 20px corner, clamp(320px, 78vw, 460px) wide and clamp(480px, 72vh, 580px) tall, set in a horizontal track that snaps and can be dragged, swiped or stepped with round Ink arrow buttons. Each card has its own dark ground, a radial color wash, a paper-grain overlay, an outlined numeral in the corner and a piece of artwork. At the foot sit the eyebrow, a serif title, a two-line hook, and one large figure with its caption. Hover lifts the card 4px, deepens its shadow and shifts the artwork slightly.
@@ -313,6 +321,7 @@ Used for the operating model work. A full-width row opened by a hairline that tu
 - **Do** put a monospace label above an entry and a monospace caption under every figure.
 - **Do** set every claim and every figure in New Spirit at weight 500.
 - **Do** keep running copy to 68 characters per line and headlines to 20 to 28.
+- **Do** set orange and purple text under 24px in the reading pens, and keep every label at 12px or larger.
 - **Do** keep pages flat, and give shadows only to showcase cards and screenshot frames.
 - **Do** make every action a full pill in monospace capitals.
 - **Do** separate sections with ground color and Ink hairlines at 10%.
@@ -327,6 +336,8 @@ Used for the operating model work. A full-width row opened by a hairline that tu
 - **Don't** set a single word or label in both Signal Orange and Crayon Purple.
 - **Don't** set more than one phrase per page in orange display type.
 - **Don't** put a full stop after a bare figure.
+- **Don't** set small text in Signal Orange (#E13D0F) or put Cream text on it. It fails 4.5:1 both ways.
+- **Don't** lower the opacity of text to quiet it.
 - **Don't** set New Spirit in bold.
 - **Don't** set passages of body copy in italic. Satoshi italic is for a single word, a title or a short caption.
 - **Don't** add a shadow to a card that holds only text.

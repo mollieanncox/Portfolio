@@ -16,7 +16,7 @@ export default {
         ink: {
           DEFAULT: '#02101D',
           soft: '#1F2A37',
-          muted: '#6B6B5E',
+          muted: '#62625A',
         },
         cream: {
           DEFAULT: '#F4EFE5',
@@ -26,6 +26,7 @@ export default {
         orange: {
           DEFAULT: '#E13D0F',
           deep: '#A8290A',
+          press: '#8C2108',
           soft: '#F5806A',
           pale: '#FBB69E',
         },

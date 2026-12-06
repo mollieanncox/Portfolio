@@ -62,7 +62,7 @@ import CaseClose from '../../components/CaseClose.astro';
               <!-- Jira path: flat, dashed, faint -->
               <path d="M 60 300 C 180 300, 280 312, 440 320" fill="none" stroke="#F4EFE5" stroke-width="2.5" stroke-linecap="round" opacity="0.35" stroke-dasharray="7 7"/>
               <circle cx="440" cy="320" r="6" fill="none" stroke="#F4EFE5" stroke-width="2" opacity="0.5"/>
-              <text x="430" y="352" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" letter-spacing="2.5" opacity="0.5" text-anchor="end">JIRA · KEEP</text>
+              <text x="430" y="352" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" letter-spacing="2.5" opacity="0.7" text-anchor="end">JIRA · KEEP</text>
 
               <!-- Linear path: solid orange, ascending sharply -->
               <path d="M 60 300 C 200 300, 280 200, 440 60" fill="none" stroke="#E13D0F" stroke-width="3.5" stroke-linecap="round"/>
@@ -70,7 +70,7 @@ import CaseClose from '../../components/CaseClose.astro';
               <!-- Linear endpoint terminator -->
               <circle cx="440" cy="60" r="11" fill="#02101D" stroke="#E13D0F" stroke-width="3.5"/>
               <circle cx="440" cy="60" r="4" fill="#E13D0F"/>
-              <text x="430" y="34" fill="#E13D0F" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" letter-spacing="2.5" font-weight="500" text-anchor="end">LINEAR · 2.7×</text>
+              <text x="430" y="34" fill="#F5806A" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" letter-spacing="2.5" font-weight="500" text-anchor="end">LINEAR · 2.7×</text>
             </svg>
           </div>
         </div>
@@ -182,15 +182,15 @@ import CaseClose from '../../components/CaseClose.astro';
               <!-- Jira (before) bar - small, navy -->
               <g>
                 <text x="0" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#5C6770" letter-spacing="1.5">JIRA</text>
-                <text x="0" y="215" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#5C6770" letter-spacing="0.5" opacity="0.7">BEFORE</text>
+                <text x="0" y="215" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#5C6770" letter-spacing="0.5">BEFORE</text>
                 <rect x="120" y="187" width="148" height="34" fill="#02101D" rx="4"/>
                 <text x="280" y="210" font-family="ui-serif, Georgia, serif" font-size="20" font-weight="500" fill="#02101D">1.0× baseline</text>
               </g>
 
               <!-- Linear (after) bar - large, orange -->
               <g>
-                <text x="0" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#E13D0F" letter-spacing="1.5">LINEAR</text>
-                <text x="0" y="95" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#E13D0F" letter-spacing="0.5" opacity="0.8">AFTER</text>
+                <text x="0" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#A8290A" letter-spacing="1.5">LINEAR</text>
+                <text x="0" y="95" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#A8290A" letter-spacing="0.5">AFTER</text>
                 <rect x="120" y="67" width="400" height="34" fill="#E13D0F" rx="4"/>
                 <text x="532" y="90" font-family="ui-serif, Georgia, serif" font-size="20" font-weight="500" fill="#02101D">2.7×</text>
               </g>
@@ -198,11 +198,11 @@ import CaseClose from '../../components/CaseClose.astro';
               <!-- Target marker dashed line at 2× point -->
               <g>
                 <line x1="416" y1="40" x2="416" y2="240" stroke="#02101D" stroke-width="1" stroke-dasharray="4 4" opacity="0.4"/>
-                <text x="416" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#5C6770" letter-spacing="1.5" text-anchor="middle" opacity="0.8">TARGET 2×</text>
+                <text x="416" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#5C6770" letter-spacing="1.5" text-anchor="middle">TARGET 2×</text>
               </g>
 
               <!-- X axis labels -->
-              <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#5C6770" letter-spacing="1" opacity="0.6">
+              <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#5C6770" letter-spacing="1">
                 <text x="120" y="262" text-anchor="middle">0</text>
                 <text x="268" y="262" text-anchor="middle">1×</text>
                 <text x="416" y="262" text-anchor="middle">2×</text>
@@ -255,7 +255,7 @@ import CaseClose from '../../components/CaseClose.astro';
             <div class="md:col-span-2 md:text-right">
               <span
                 class={`font-mono text-xs uppercase tracking-[0.15em] px-3 py-1 ${
-                  row.status === 'HIT' ? 'bg-orange text-cream' : 'bg-cream-warm text-ink'
+                  row.status === 'HIT' ? 'bg-orange-deep text-cream' : 'bg-cream-warm text-ink'
                 }`}
                 style="border-radius: 999px;"
               >
