@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CaseBrief from '../../components/CaseBrief.astro';
 import CaseClose from '../../components/CaseClose.astro';
 ---
 
@@ -97,6 +98,12 @@ import CaseClose from '../../components/CaseClose.astro';
     </div>
   </section>
 
+  <CaseBrief
+    problem="Our Jira instance had years of accumulated complexity. The proposed fix was months of contractor-led cleanup."
+    work="Designed a six-week live pilot: real engineers doing real work, benchmarked in both systems, against five target metrics set before the pilot started."
+    result="Four targets hit, one partial, zero misses. The migration moved forward as a full org cut-over."
+  />
+
   <!-- =============================== -->
   <!-- The headline result -->
   <!-- =============================== -->
@@ -127,105 +134,15 @@ import CaseClose from '../../components/CaseClose.astro';
   </section>
 
   <!-- =============================== -->
-  <!-- THREE PILLARS: Question · Method · Recommendation -->
+  <!-- Quote callout -->
   <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-    <div class="pillar-grid">
-
-      <!-- Question -->
-      <div class="pillar">
-        <div class="pillar-icon">
-          <!-- Forked path / decision -->
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="40" cy="14" r="6" fill="#E13D0F"/>
-            <line x1="40" y1="20" x2="40" y2="36" stroke="#02101D" stroke-width="3"/>
-            <path d="M40 36 L 20 50 L 20 66" fill="none" stroke="#02101D" stroke-width="3" stroke-linecap="round"/>
-            <path d="M40 36 L 60 50 L 60 66" fill="none" stroke="#02101D" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="20" cy="68" r="5" fill="#E13D0F"/>
-            <circle cx="60" cy="68" r="5" fill="#02101D"/>
-          </svg>
-        </div>
-        <div class="pillar-meta">
-          <p class="eyebrow mb-3">The question</p>
-          <h2 class="font-display text-3xl text-ink leading-tight">
-            Fix what we have, or replace it?
-          </h2>
-        </div>
-        <div class="pillar-body">
-          <p class="text-ink-soft leading-relaxed">
-            Our Jira instance had years of accumulated complexity. Non-standardized
-            issue types, no cross-team initiative visibility, significant abandoned
-            space alongside active work. The proposed fix was months of contractor-led
-            cleanup. Before signing off, I wanted to test a different question.
-          </p>
-        </div>
-        <div class="pillar-tagline"></div>
-      </div>
-
-      <!-- Method -->
-      <div class="pillar">
-        <div class="pillar-icon">
-          <!-- Scales / measurement -->
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <line x1="40" y1="14" x2="40" y2="60" stroke="#02101D" stroke-width="3"/>
-            <line x1="14" y1="22" x2="66" y2="22" stroke="#02101D" stroke-width="3"/>
-            <!-- Left pan -->
-            <path d="M14 22 L 8 40 L 26 40 Z" fill="#E13D0F" stroke="#02101D" stroke-width="2.5" stroke-linejoin="round"/>
-            <line x1="14" y1="22" x2="14" y2="32" stroke="#02101D" stroke-width="2"/>
-            <!-- Right pan -->
-            <path d="M66 22 L 60 40 L 78 40 Z" fill="#E13D0F" stroke="#02101D" stroke-width="2.5" stroke-linejoin="round"/>
-            <line x1="66" y1="22" x2="66" y2="32" stroke="#02101D" stroke-width="2"/>
-            <!-- Base -->
-            <rect x="30" y="60" width="20" height="6" fill="#02101D"/>
-            <circle cx="40" cy="14" r="3" fill="#E13D0F"/>
-          </svg>
-        </div>
-        <div class="pillar-meta">
-          <p class="eyebrow-voice mb-3">The method</p>
-          <h2 class="font-display text-3xl text-ink leading-tight">
-            Real engineers, real work, real data.
-          </h2>
-        </div>
-        <div class="pillar-body">
-          <p class="text-ink-soft leading-relaxed">
-            I designed a six-week live pilot. Not a sandbox. Real engineers doing
-            real work, benchmarked in both systems. Five target metrics set before
-            the pilot started. Issue throughput, satisfaction, cycle completion,
-            tracking percentage, resolution time.
-          </p>
-        </div>
-        <div class="pillar-tagline">
-          <p class="font-display text-2xl italic text-orange">"The data made the case."</p>
-        </div>
-      </div>
-
-      <!-- Recommendation -->
-      <div class="pillar">
-        <div class="pillar-icon">
-          <!-- Upward arrow / forward motion -->
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <path d="M40 12 L 60 36 L 50 36 L 50 64 L 30 64 L 30 36 L 20 36 Z" fill="#E13D0F" stroke="#02101D" stroke-width="3" stroke-linejoin="round"/>
-            <line x1="34" y1="46" x2="46" y2="46" stroke="#F4EFE5" stroke-width="2" opacity="0.6"/>
-            <line x1="34" y1="54" x2="46" y2="54" stroke="#F4EFE5" stroke-width="2" opacity="0.6"/>
-          </svg>
-        </div>
-        <div class="pillar-meta">
-          <p class="eyebrow mb-3">The recommendation</p>
-          <h2 class="font-display text-3xl text-ink leading-tight">
-            A capability decision, not a cost cut.
-          </h2>
-        </div>
-        <div class="pillar-body">
-          <p class="text-ink-soft leading-relaxed">
-            The financial case wasn't a savings story. It was a capability story.
-            Capability decisions survive procurement cycles. Savings decisions get
-            re-litigated. The migration moved forward as a full org cut-over with
-            white-glove customer success onboarding.
-          </p>
-        </div>
-        <div class="pillar-tagline"></div>
-      </div>
-
+  <section class="bg-ink text-cream py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <p class="eyebrow-light mb-8">Voice of the engineer</p>
+      <blockquote class="font-display text-cream leading-[1.05] tracking-tight max-w-[24ch]" style="font-size: clamp(2rem, 5vw, 4rem);">
+        "Please let us keep using Linear. I desperately do not want to go back to Jira<span class="text-orange">."</span>
+      </blockquote>
+      <p class="mt-8 font-mono text-sm text-cream/60 uppercase tracking-wider">Pilot engineer · Post-pilot survey</p>
     </div>
   </section>
 
@@ -352,15 +269,105 @@ import CaseClose from '../../components/CaseClose.astro';
   </section>
 
   <!-- =============================== -->
-  <!-- Quote callout -->
+  <!-- THREE PILLARS: Question · Method · Recommendation -->
   <!-- =============================== -->
-  <section class="bg-ink text-cream py-24 md:py-32">
-    <div class="max-w-7xl mx-auto px-6 md:px-10">
-      <p class="eyebrow-light mb-8">Voice of the engineer</p>
-      <blockquote class="font-display text-cream leading-[1.05] tracking-tight max-w-[24ch]" style="font-size: clamp(2rem, 5vw, 4rem);">
-        "Please let us keep using Linear. I desperately do not want to go back to Jira<span class="text-orange">."</span>
-      </blockquote>
-      <p class="mt-8 font-mono text-sm text-cream/60 uppercase tracking-wider">Pilot engineer · Post-pilot survey</p>
+  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+    <div class="pillar-grid">
+
+      <!-- Question -->
+      <div class="pillar">
+        <div class="pillar-icon">
+          <!-- Forked path / decision -->
+          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="14" r="6" fill="#E13D0F"/>
+            <line x1="40" y1="20" x2="40" y2="36" stroke="#02101D" stroke-width="3"/>
+            <path d="M40 36 L 20 50 L 20 66" fill="none" stroke="#02101D" stroke-width="3" stroke-linecap="round"/>
+            <path d="M40 36 L 60 50 L 60 66" fill="none" stroke="#02101D" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="20" cy="68" r="5" fill="#E13D0F"/>
+            <circle cx="60" cy="68" r="5" fill="#02101D"/>
+          </svg>
+        </div>
+        <div class="pillar-meta">
+          <p class="eyebrow mb-3">The question</p>
+          <h2 class="font-display text-3xl text-ink leading-tight">
+            Fix what we have, or replace it?
+          </h2>
+        </div>
+        <div class="pillar-body">
+          <p class="text-ink-soft leading-relaxed">
+            Our Jira instance had years of accumulated complexity. Non-standardized
+            issue types, no cross-team initiative visibility, significant abandoned
+            space alongside active work. The proposed fix was months of contractor-led
+            cleanup. Before signing off, I wanted to test a different question.
+          </p>
+        </div>
+        <div class="pillar-tagline"></div>
+      </div>
+
+      <!-- Method -->
+      <div class="pillar">
+        <div class="pillar-icon">
+          <!-- Scales / measurement -->
+          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+            <line x1="40" y1="14" x2="40" y2="60" stroke="#02101D" stroke-width="3"/>
+            <line x1="14" y1="22" x2="66" y2="22" stroke="#02101D" stroke-width="3"/>
+            <!-- Left pan -->
+            <path d="M14 22 L 8 40 L 26 40 Z" fill="#E13D0F" stroke="#02101D" stroke-width="2.5" stroke-linejoin="round"/>
+            <line x1="14" y1="22" x2="14" y2="32" stroke="#02101D" stroke-width="2"/>
+            <!-- Right pan -->
+            <path d="M66 22 L 60 40 L 78 40 Z" fill="#E13D0F" stroke="#02101D" stroke-width="2.5" stroke-linejoin="round"/>
+            <line x1="66" y1="22" x2="66" y2="32" stroke="#02101D" stroke-width="2"/>
+            <!-- Base -->
+            <rect x="30" y="60" width="20" height="6" fill="#02101D"/>
+            <circle cx="40" cy="14" r="3" fill="#E13D0F"/>
+          </svg>
+        </div>
+        <div class="pillar-meta">
+          <p class="eyebrow-voice mb-3">The method</p>
+          <h2 class="font-display text-3xl text-ink leading-tight">
+            Real engineers, real work, real data.
+          </h2>
+        </div>
+        <div class="pillar-body">
+          <p class="text-ink-soft leading-relaxed">
+            I designed a six-week live pilot. Not a sandbox. Real engineers doing
+            real work, benchmarked in both systems. Five target metrics set before
+            the pilot started. Issue throughput, satisfaction, cycle completion,
+            tracking percentage, resolution time.
+          </p>
+        </div>
+        <div class="pillar-tagline">
+          <p class="font-display text-2xl italic text-orange">"The data made the case."</p>
+        </div>
+      </div>
+
+      <!-- Recommendation -->
+      <div class="pillar">
+        <div class="pillar-icon">
+          <!-- Upward arrow / forward motion -->
+          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 12 L 60 36 L 50 36 L 50 64 L 30 64 L 30 36 L 20 36 Z" fill="#E13D0F" stroke="#02101D" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="34" y1="46" x2="46" y2="46" stroke="#F4EFE5" stroke-width="2" opacity="0.6"/>
+            <line x1="34" y1="54" x2="46" y2="54" stroke="#F4EFE5" stroke-width="2" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="pillar-meta">
+          <p class="eyebrow mb-3">The recommendation</p>
+          <h2 class="font-display text-3xl text-ink leading-tight">
+            A capability decision.
+          </h2>
+        </div>
+        <div class="pillar-body">
+          <p class="text-ink-soft leading-relaxed">
+            The financial case wasn't a savings story. It was a capability story.
+            Capability decisions survive procurement cycles. Savings decisions get
+            re-litigated. The migration moved forward as a full org cut-over with
+            white-glove customer success onboarding.
+          </p>
+        </div>
+        <div class="pillar-tagline"></div>
+      </div>
+
     </div>
   </section>
 
@@ -370,7 +377,7 @@ import CaseClose from '../../components/CaseClose.astro';
   <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <p class="eyebrow mb-3">What I did</p>
     <h2 class="font-display text-display-md text-ink leading-tight max-w-[26ch] mb-16">
-      Design leadership isn't just about what ships.
+      The question, the test, the dissent.
     </h2>
 
     <div class="grid md:grid-cols-3 gap-6 md:gap-8">

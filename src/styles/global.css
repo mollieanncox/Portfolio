@@ -126,6 +126,40 @@
   }
 
   /* ============================================================
+     CASE BRIEF
+     Three ledger columns under a case hero: problem, work, result.
+     Stacks to hairline rows on phones.
+     ============================================================ */
+
+  .case-brief {
+    @apply grid gap-y-8 md:grid-cols-3 md:gap-x-10;
+  }
+  .case-brief > div {
+    @apply md:pl-8;
+    border-top: 1px solid rgba(2, 16, 29, 0.15);
+    padding-top: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .case-brief > div {
+      border-top: 0;
+      padding-top: 0;
+      border-left: 1px solid rgba(2, 16, 29, 0.15);
+    }
+    .case-brief > div:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+  }
+  .case-brief dt {
+    @apply font-mono text-xs uppercase tracking-[0.15em] text-ink-muted mb-3;
+  }
+  .case-brief dd {
+    @apply text-lg text-ink leading-snug;
+    max-width: 44ch;
+    text-wrap: pretty;
+  }
+
+  /* ============================================================
      PILL BUTTONS
      Ink for the contact action, a hairline ghost for the quiet one.
      44px tall so they are comfortable under a thumb.

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CaseBrief from '../../components/CaseBrief.astro';
 import CaseClose from '../../components/CaseClose.astro';
 ---
 
@@ -160,6 +161,185 @@ import CaseClose from '../../components/CaseClose.astro';
           <p class="text-cream">Adopted org-wide</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <CaseBrief
+    problem="Problems got framed by PM alone. Designers entered at ticket assignment instead of problem framing. Teams shipped features without success metrics, and nothing got deprecated because nothing had been measured."
+    work="Designed a participatory workshop that asked each discipline to define its current reality first, then a four-phase operating model with named DACI ownership, paired briefs, and mandatory success metrics before Build."
+    result="Adopted across product, design, engineering, and PMM. Every significant initiative gets a formal Invest, Iterate, or Deprecate decision."
+  />
+
+  <!-- =============================== -->
+  <!-- THE SHIFT (before/after operating model) -->
+  <!-- =============================== -->
+  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+    <p class="eyebrow mb-3">The shift</p>
+    <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-12">
+      From sequential handoffs to a shared operating model.
+    </h2>
+
+    <p class="text-lg text-ink-soft leading-relaxed max-w-reading mb-16">
+      Two side-by-side pictures, before the deep dive.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+
+      <!-- BEFORE column -->
+      <div class="p-6 md:p-8 bg-cream-warm/40 border border-ink/10" style="border-radius: 16px;">
+        <div class="flex items-baseline justify-between mb-8">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">Before</p>
+          <p class="font-mono text-xs uppercase tracking-[0.15em] text-ink-muted opacity-60">Sequential handoff</p>
+        </div>
+
+        <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto mb-8" role="img" aria-label="Before state. Four sequential stages flowing left to right: PM frames alone, Design enters at ticket assignment, Engineering builds scoped solution, and Analytics arrives only if remembered. The Analytics box is shown with a dashed border indicating it was often missing.">
+
+          <!-- Stage 01: PM frames alone -->
+          <g>
+            <rect x="10" y="100" width="100" height="70" rx="6" fill="#FFFFFF" stroke="#02101D" stroke-width="1.5"/>
+            <text x="22" y="124" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#02101D" letter-spacing="1.5">01</text>
+            <text x="22" y="146" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#02101D" font-weight="500">PM frames</text>
+            <text x="22" y="162" font-family="'new-spirit', Georgia, serif" font-size="10" fill="#5C6770" font-style="italic">alone</text>
+          </g>
+
+          <!-- Arrow -->
+          <g stroke="#02101D" stroke-width="1.5" fill="none" opacity="0.5">
+            <line x1="112" y1="135" x2="128" y2="135"/>
+            <polyline points="123,131 128,135 123,139"/>
+          </g>
+
+          <!-- Stage 02: Design ticketed -->
+          <g>
+            <rect x="130" y="100" width="100" height="70" rx="6" fill="#FFFFFF" stroke="#02101D" stroke-width="1.5"/>
+            <text x="142" y="124" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#02101D" letter-spacing="1.5">02</text>
+            <text x="142" y="146" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#02101D" font-weight="500">Design</text>
+            <text x="142" y="162" font-family="'new-spirit', Georgia, serif" font-size="10" fill="#5C6770" font-style="italic">at ticket</text>
+          </g>
+
+          <!-- Arrow -->
+          <g stroke="#02101D" stroke-width="1.5" fill="none" opacity="0.5">
+            <line x1="232" y1="135" x2="248" y2="135"/>
+            <polyline points="243,131 248,135 243,139"/>
+          </g>
+
+          <!-- Stage 03: Engineering reacts -->
+          <g>
+            <rect x="250" y="100" width="100" height="70" rx="6" fill="#FFFFFF" stroke="#02101D" stroke-width="1.5"/>
+            <text x="262" y="124" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#02101D" letter-spacing="1.5">03</text>
+            <text x="262" y="146" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#02101D" font-weight="500">Eng builds</text>
+            <text x="262" y="162" font-family="'new-spirit', Georgia, serif" font-size="10" fill="#5C6770" font-style="italic">scoped</text>
+          </g>
+
+          <!-- Arrow (broken/faded) -->
+          <g stroke="#02101D" stroke-width="1.5" fill="none" opacity="0.25" stroke-dasharray="3 2">
+            <line x1="352" y1="135" x2="368" y2="135"/>
+            <polyline points="363,131 368,135 363,139"/>
+          </g>
+
+          <!-- Stage 04: Analytics? (dashed, faded) -->
+          <g>
+            <rect x="370" y="100" width="100" height="70" rx="6" fill="#FFFFFF" stroke="#02101D" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
+            <text x="382" y="124" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#02101D" letter-spacing="1.5" opacity="0.5">04?</text>
+            <text x="382" y="146" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#02101D" font-weight="500" opacity="0.5">Analytics</text>
+            <text x="382" y="162" font-family="'new-spirit', Georgia, serif" font-size="10" fill="#5C6770" font-style="italic" opacity="0.5">if remembered</text>
+          </g>
+
+        </svg>
+
+        <!-- Symptoms list -->
+        <p class="font-mono text-xs uppercase tracking-[0.15em] text-ink-muted mb-4">The symptoms</p>
+        <ul class="space-y-2 text-sm text-ink-soft leading-relaxed">
+          <li class="flex gap-2"><span class="text-ink-muted">·</span><span>No success metrics before Build</span></li>
+          <li class="flex gap-2"><span class="text-ink-muted">·</span><span>Designers enter at ticket assignment</span></li>
+          <li class="flex gap-2"><span class="text-ink-muted">·</span><span>Engineers reverse-engineer context</span></li>
+          <li class="flex gap-2"><span class="text-ink-muted">·</span><span>Nothing deprecated, system gets heavier</span></li>
+          <li class="flex gap-2"><span class="text-ink-muted">·</span><span>Define is a black hole</span></li>
+        </ul>
+      </div>
+
+      <!-- AFTER column -->
+      <div class="p-6 md:p-8 bg-cream-warm/40 border border-orange/20" style="border-radius: 16px;">
+        <div class="flex items-baseline justify-between mb-8">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange">After</p>
+          <p class="font-mono text-xs uppercase tracking-[0.15em] text-orange opacity-70">Shared operating model</p>
+        </div>
+
+        <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto mb-8" role="img" aria-label="After state. Four phases running left to right: Discover, Plan, Build, Measure. Two standing threads run as horizontal bands above and below the phases: Design at the top, Customer proximity at the bottom. Each phase has a colored accent edge.">
+
+          <!-- Design standing thread (top) -->
+          <g>
+            <rect x="10" y="60" width="460" height="20" rx="10" fill="#E13D0F" opacity="0.12" stroke="#E13D0F" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="20" y="74" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#E13D0F" letter-spacing="1.5">DESIGN · STANDING THREAD</text>
+          </g>
+
+          <!-- Phase 01 Discover -->
+          <g>
+            <rect x="10" y="95" width="108" height="80" rx="6" fill="#FFFFFF" stroke="#E13D0F" stroke-width="2.5"/>
+            <text x="22" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#E13D0F" letter-spacing="1.5">01</text>
+            <text x="22" y="140" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#02101D" font-weight="500">Discover</text>
+            <text x="22" y="158" font-family="'new-spirit', Georgia, serif" font-size="10" fill="#5C6770" font-style="italic">Brief signed</text>
+          </g>
+
+          <!-- Arrow -->
+          <g stroke="#02101D" stroke-width="1.5" fill="none">
+            <line x1="118" y1="135" x2="130" y2="135"/>
+            <polyline points="125,131 130,135 125,139"/>
+          </g>
+
+          <!-- Phase 02 Plan -->
+          <g>
+            <rect x="132" y="95" width="108" height="80" rx="6" fill="#FFFFFF" stroke="#9B40C4" stroke-width="2.5"/>
+            <text x="144" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#9B40C4" letter-spacing="1.5">02</text>
+            <text x="144" y="140" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#02101D" font-weight="500">Plan</text>
+            <text x="144" y="158" font-family="'new-spirit', Georgia, serif" font-size="10" fill="#5C6770" font-style="italic">Metrics paired</text>
+          </g>
+
+          <!-- Arrow -->
+          <g stroke="#02101D" stroke-width="1.5" fill="none">
+            <line x1="240" y1="135" x2="252" y2="135"/>
+            <polyline points="247,131 252,135 247,139"/>
+          </g>
+
+          <!-- Phase 03 Build -->
+          <g>
+            <rect x="254" y="95" width="108" height="80" rx="6" fill="#FFFFFF" stroke="#062E5C" stroke-width="2.5"/>
+            <text x="266" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#062E5C" letter-spacing="1.5">03</text>
+            <text x="266" y="140" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#02101D" font-weight="500">Build</text>
+            <text x="266" y="158" font-family="'new-spirit', Georgia, serif" font-size="10" fill="#5C6770" font-style="italic">SDLC inside</text>
+          </g>
+
+          <!-- Arrow -->
+          <g stroke="#02101D" stroke-width="1.5" fill="none">
+            <line x1="362" y1="135" x2="374" y2="135"/>
+            <polyline points="369,131 374,135 369,139"/>
+          </g>
+
+          <!-- Phase 04 Measure -->
+          <g>
+            <rect x="376" y="95" width="94" height="80" rx="6" fill="#FFFFFF" stroke="#7A6A4F" stroke-width="2.5"/>
+            <text x="388" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#7A6A4F" letter-spacing="1.5">04</text>
+            <text x="388" y="140" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#02101D" font-weight="500">Measure</text>
+            <text x="388" y="158" font-family="'new-spirit', Georgia, serif" font-size="10" fill="#5C6770" font-style="italic">Decide</text>
+          </g>
+
+          <!-- Customer proximity standing thread (bottom) -->
+          <g>
+            <rect x="10" y="190" width="460" height="20" rx="10" fill="#9B40C4" opacity="0.12" stroke="#9B40C4" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="20" y="204" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#9B40C4" letter-spacing="1.5">CUSTOMER PROXIMITY · STANDING THREAD</text>
+          </g>
+        </svg>
+
+        <!-- What changed list -->
+        <p class="font-mono text-xs uppercase tracking-[0.15em] text-orange mb-4">What changed</p>
+        <ul class="space-y-2 text-sm text-ink-soft leading-relaxed">
+          <li class="flex gap-2"><span class="text-orange">·</span><span>Triad in the room from Discover</span></li>
+          <li class="flex gap-2"><span class="text-orange">·</span><span>Success metrics required before Build</span></li>
+          <li class="flex gap-2"><span class="text-orange">·</span><span>Standing threads, not one-time gates</span></li>
+          <li class="flex gap-2"><span class="text-orange">·</span><span>Invest, iterate, or deprecate decision</span></li>
+          <li class="flex gap-2"><span class="text-orange">·</span><span>Dashboards at launch, not after</span></li>
+        </ul>
+      </div>
+
     </div>
   </section>
 
@@ -539,188 +719,17 @@ import CaseClose from '../../components/CaseClose.astro';
   </section>
 
   <!-- =============================== -->
-  <!-- THE SHIFT (before/after operating model) -->
-  <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 pt-12 md:pt-16 pb-24 md:pb-32">
-    <p class="eyebrow mb-3">The shift</p>
-    <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-12">
-      From sequential handoffs to a shared operating model.
-    </h2>
-
-    <p class="text-lg text-ink-soft leading-relaxed max-w-reading mb-16">
-      The workshop surfaced what was actually breaking. The four-phase model is the response.
-      Two side-by-side pictures, before the deep dive.
-    </p>
-
-    <div class="grid md:grid-cols-2 gap-6 md:gap-8">
-
-      <!-- BEFORE column -->
-      <div class="p-6 md:p-8 bg-cream-warm/40 border border-ink/10" style="border-radius: 16px;">
-        <div class="flex items-baseline justify-between mb-8">
-          <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">Before</p>
-          <p class="font-mono text-xs uppercase tracking-[0.15em] text-ink-muted opacity-60">Sequential handoff</p>
-        </div>
-
-        <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto mb-8" role="img" aria-label="Before state. Four sequential stages flowing left to right: PM frames alone, Design enters at ticket assignment, Engineering builds scoped solution, and Analytics arrives only if remembered. The Analytics box is shown with a dashed border indicating it was often missing.">
-
-          <!-- Stage 01: PM frames alone -->
-          <g>
-            <rect x="10" y="100" width="100" height="70" rx="6" fill="#FFFFFF" stroke="#02101D" stroke-width="1.5"/>
-            <text x="22" y="124" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#02101D" letter-spacing="1.5">01</text>
-            <text x="22" y="146" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#02101D" font-weight="500">PM frames</text>
-            <text x="22" y="162" font-family="'new-spirit', Georgia, serif" font-size="10" fill="#5C6770" font-style="italic">alone</text>
-          </g>
-
-          <!-- Arrow -->
-          <g stroke="#02101D" stroke-width="1.5" fill="none" opacity="0.5">
-            <line x1="112" y1="135" x2="128" y2="135"/>
-            <polyline points="123,131 128,135 123,139"/>
-          </g>
-
-          <!-- Stage 02: Design ticketed -->
-          <g>
-            <rect x="130" y="100" width="100" height="70" rx="6" fill="#FFFFFF" stroke="#02101D" stroke-width="1.5"/>
-            <text x="142" y="124" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#02101D" letter-spacing="1.5">02</text>
-            <text x="142" y="146" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#02101D" font-weight="500">Design</text>
-            <text x="142" y="162" font-family="'new-spirit', Georgia, serif" font-size="10" fill="#5C6770" font-style="italic">at ticket</text>
-          </g>
-
-          <!-- Arrow -->
-          <g stroke="#02101D" stroke-width="1.5" fill="none" opacity="0.5">
-            <line x1="232" y1="135" x2="248" y2="135"/>
-            <polyline points="243,131 248,135 243,139"/>
-          </g>
-
-          <!-- Stage 03: Engineering reacts -->
-          <g>
-            <rect x="250" y="100" width="100" height="70" rx="6" fill="#FFFFFF" stroke="#02101D" stroke-width="1.5"/>
-            <text x="262" y="124" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#02101D" letter-spacing="1.5">03</text>
-            <text x="262" y="146" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#02101D" font-weight="500">Eng builds</text>
-            <text x="262" y="162" font-family="'new-spirit', Georgia, serif" font-size="10" fill="#5C6770" font-style="italic">scoped</text>
-          </g>
-
-          <!-- Arrow (broken/faded) -->
-          <g stroke="#02101D" stroke-width="1.5" fill="none" opacity="0.25" stroke-dasharray="3 2">
-            <line x1="352" y1="135" x2="368" y2="135"/>
-            <polyline points="363,131 368,135 363,139"/>
-          </g>
-
-          <!-- Stage 04: Analytics? (dashed, faded) -->
-          <g>
-            <rect x="370" y="100" width="100" height="70" rx="6" fill="#FFFFFF" stroke="#02101D" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
-            <text x="382" y="124" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#02101D" letter-spacing="1.5" opacity="0.5">04?</text>
-            <text x="382" y="146" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#02101D" font-weight="500" opacity="0.5">Analytics</text>
-            <text x="382" y="162" font-family="'new-spirit', Georgia, serif" font-size="10" fill="#5C6770" font-style="italic" opacity="0.5">if remembered</text>
-          </g>
-
-        </svg>
-
-        <!-- Symptoms list -->
-        <p class="font-mono text-xs uppercase tracking-[0.15em] text-ink-muted mb-4">The symptoms</p>
-        <ul class="space-y-2 text-sm text-ink-soft leading-relaxed">
-          <li class="flex gap-2"><span class="text-ink-muted">·</span><span>No success metrics before Build</span></li>
-          <li class="flex gap-2"><span class="text-ink-muted">·</span><span>Designers enter at ticket assignment</span></li>
-          <li class="flex gap-2"><span class="text-ink-muted">·</span><span>Engineers reverse-engineer context</span></li>
-          <li class="flex gap-2"><span class="text-ink-muted">·</span><span>Nothing deprecated, system gets heavier</span></li>
-          <li class="flex gap-2"><span class="text-ink-muted">·</span><span>Define is a black hole</span></li>
-        </ul>
-      </div>
-
-      <!-- AFTER column -->
-      <div class="p-6 md:p-8 bg-cream-warm/40 border border-orange/20" style="border-radius: 16px;">
-        <div class="flex items-baseline justify-between mb-8">
-          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange">After</p>
-          <p class="font-mono text-xs uppercase tracking-[0.15em] text-orange opacity-70">Shared operating model</p>
-        </div>
-
-        <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto mb-8" role="img" aria-label="After state. Four phases running left to right: Discover, Plan, Build, Measure. Two standing threads run as horizontal bands above and below the phases: Design at the top, Customer proximity at the bottom. Each phase has a colored accent edge.">
-
-          <!-- Design standing thread (top) -->
-          <g>
-            <rect x="10" y="60" width="460" height="20" rx="10" fill="#E13D0F" opacity="0.12" stroke="#E13D0F" stroke-width="1.2" stroke-dasharray="4 3"/>
-            <text x="20" y="74" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#E13D0F" letter-spacing="1.5">DESIGN · STANDING THREAD</text>
-          </g>
-
-          <!-- Phase 01 Discover -->
-          <g>
-            <rect x="10" y="95" width="108" height="80" rx="6" fill="#FFFFFF" stroke="#E13D0F" stroke-width="2.5"/>
-            <text x="22" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#E13D0F" letter-spacing="1.5">01</text>
-            <text x="22" y="140" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#02101D" font-weight="500">Discover</text>
-            <text x="22" y="158" font-family="'new-spirit', Georgia, serif" font-size="10" fill="#5C6770" font-style="italic">Brief signed</text>
-          </g>
-
-          <!-- Arrow -->
-          <g stroke="#02101D" stroke-width="1.5" fill="none">
-            <line x1="118" y1="135" x2="130" y2="135"/>
-            <polyline points="125,131 130,135 125,139"/>
-          </g>
-
-          <!-- Phase 02 Plan -->
-          <g>
-            <rect x="132" y="95" width="108" height="80" rx="6" fill="#FFFFFF" stroke="#9B40C4" stroke-width="2.5"/>
-            <text x="144" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#9B40C4" letter-spacing="1.5">02</text>
-            <text x="144" y="140" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#02101D" font-weight="500">Plan</text>
-            <text x="144" y="158" font-family="'new-spirit', Georgia, serif" font-size="10" fill="#5C6770" font-style="italic">Metrics paired</text>
-          </g>
-
-          <!-- Arrow -->
-          <g stroke="#02101D" stroke-width="1.5" fill="none">
-            <line x1="240" y1="135" x2="252" y2="135"/>
-            <polyline points="247,131 252,135 247,139"/>
-          </g>
-
-          <!-- Phase 03 Build -->
-          <g>
-            <rect x="254" y="95" width="108" height="80" rx="6" fill="#FFFFFF" stroke="#062E5C" stroke-width="2.5"/>
-            <text x="266" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#062E5C" letter-spacing="1.5">03</text>
-            <text x="266" y="140" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#02101D" font-weight="500">Build</text>
-            <text x="266" y="158" font-family="'new-spirit', Georgia, serif" font-size="10" fill="#5C6770" font-style="italic">SDLC inside</text>
-          </g>
-
-          <!-- Arrow -->
-          <g stroke="#02101D" stroke-width="1.5" fill="none">
-            <line x1="362" y1="135" x2="374" y2="135"/>
-            <polyline points="369,131 374,135 369,139"/>
-          </g>
-
-          <!-- Phase 04 Measure -->
-          <g>
-            <rect x="376" y="95" width="94" height="80" rx="6" fill="#FFFFFF" stroke="#7A6A4F" stroke-width="2.5"/>
-            <text x="388" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#7A6A4F" letter-spacing="1.5">04</text>
-            <text x="388" y="140" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#02101D" font-weight="500">Measure</text>
-            <text x="388" y="158" font-family="'new-spirit', Georgia, serif" font-size="10" fill="#5C6770" font-style="italic">Decide</text>
-          </g>
-
-          <!-- Customer proximity standing thread (bottom) -->
-          <g>
-            <rect x="10" y="190" width="460" height="20" rx="10" fill="#9B40C4" opacity="0.12" stroke="#9B40C4" stroke-width="1.2" stroke-dasharray="4 3"/>
-            <text x="20" y="204" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#9B40C4" letter-spacing="1.5">CUSTOMER PROXIMITY · STANDING THREAD</text>
-          </g>
-        </svg>
-
-        <!-- What changed list -->
-        <p class="font-mono text-xs uppercase tracking-[0.15em] text-orange mb-4">What changed</p>
-        <ul class="space-y-2 text-sm text-ink-soft leading-relaxed">
-          <li class="flex gap-2"><span class="text-orange">·</span><span>Triad in the room from Discover</span></li>
-          <li class="flex gap-2"><span class="text-orange">·</span><span>Success metrics required before Build</span></li>
-          <li class="flex gap-2"><span class="text-orange">·</span><span>Standing threads, not one-time gates</span></li>
-          <li class="flex gap-2"><span class="text-orange">·</span><span>Invest, iterate, or deprecate decision</span></li>
-          <li class="flex gap-2"><span class="text-orange">·</span><span>Dashboards at launch, not after</span></li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- =============================== -->
   <!-- THE FOUR-PHASE MODEL (visual diagram) -->
   <!-- =============================== -->
   <section class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
     <p class="eyebrow mb-3">The framework</p>
-    <h2 class="font-display text-display-md text-ink leading-tight max-w-[22ch] mb-16">
+    <h2 class="font-display text-display-md text-ink leading-tight max-w-[22ch] mb-6">
       The four-phase model.
     </h2>
+    <p class="text-lg text-ink-soft leading-relaxed max-w-reading mb-16">
+      The workshop surfaced what was actually breaking. The four-phase model is the response.
+    </p>
 
     <!-- PDLC flow diagram: phases as horizontal track with standing threads above/below -->
     <div class="mb-16 p-8 md:p-12 bg-cream border border-ink/10" style="border-radius: 16px;">
@@ -812,7 +821,7 @@ import CaseClose from '../../components/CaseClose.astro';
     </div>
 
     <!-- Phase cards in a row, flowing left to right -->
-    <div class="grid md:grid-cols-4 gap-4 md:gap-6 mb-16">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 mb-16">
       {[
         {
           num: '01',
@@ -839,13 +848,10 @@ import CaseClose from '../../components/CaseClose.astro';
           desc: 'Post-launch reviews against Plan metrics. Triad reconvenes. Invest, Iterate, or Deprecate decision documented.',
         },
       ].map((phase) => (
-        <div class="relative p-6 md:p-8 bg-cream border border-ink/10 h-full flex flex-col" style="border-radius: 16px;">
-          <div class="absolute left-0 top-0 bottom-0" style={`width: 6px; background: ${phase.color}; border-radius: 16px 0 0 16px;`}></div>
-          <div class="pl-3">
-            <p class="font-mono text-xs uppercase tracking-wider mb-3" style={`color: ${phase.color};`}>{phase.num}</p>
-            <p class="font-display text-3xl text-ink mb-4 leading-tight">{phase.name}</p>
-            <p class="text-sm text-ink-soft leading-relaxed">{phase.desc}</p>
-          </div>
+        <div class="border-t border-ink/25 pt-5">
+          <p class="font-mono text-xs uppercase tracking-wider text-ink-muted mb-3">{phase.num}</p>
+          <p class="font-display text-3xl text-ink mb-3 leading-tight">{phase.name}</p>
+          <p class="text-base text-ink-soft leading-relaxed">{phase.desc}</p>
         </div>
       ))}
     </div>
@@ -854,7 +860,7 @@ import CaseClose from '../../components/CaseClose.astro';
     <div class="max-w-reading">
       <p class="text-lg text-ink-soft leading-relaxed">
         Design and customer proximity run through all four phases as standing
-        threads, not one-time gates. Design is never "started" at ticket assignment
+        threads, not one-time gates. Design is never "started" at ticket assignment.
         Customer contact is a calendar commitment with defined minimums per phase.
         The PDLC governs initiative-level work; SDLC runs inside Build.
       </p>
@@ -891,7 +897,7 @@ import CaseClose from '../../components/CaseClose.astro';
           <div class="pillar-meta">
             <p class="eyebrow mb-3">Non-negotiable one</p>
             <h3 class="font-display text-3xl text-ink leading-tight">
-              Triad from Discover, not Plan.
+              Triad from Discover.
             </h3>
           </div>
           <div class="pillar-body">
@@ -1066,8 +1072,8 @@ import CaseClose from '../../components/CaseClose.astro';
       <p class="eyebrow-voice mb-8">The meta-point</p>
 
       <h2 class="font-display text-ink leading-[0.95] tracking-tight mb-12" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">
-        Operating model design isn't about choosing a process framework.<br/>
-        <span class="text-orange">It's about making the invisible rules of product development visible enough for teams to align around them.</span>
+        Operating model design is
+        <span class="text-orange">making the invisible rules of product development visible enough for teams to align around them.</span>
       </h2>
 
       <div class="max-w-3xl">
