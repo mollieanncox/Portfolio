@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T19:47:39Z",
+  "generatedAt": "2026-12-07T20:23:18Z",
   "title": "Design System: Mollie Cox Portfolio",
   "extensions": {
     "colorMeta": {
@@ -416,7 +416,7 @@
     "rules": [
       {
         "name": "The Two Pens Rule",
-        "body": "Orange leads, purple answers. Signal Orange marks labels, full stops, actions and the phrase a headline turns on. Crayon Purple marks the author's voice on the homepage and the alternate in a sequence everywhere else. One pen per word or label: a headline may carry a purple word and an orange full stop, and a purple eyebrow may sit over a headline with an orange phrase, but a single word or label is never set in both.",
+        "body": "Orange leads, purple answers. Signal Orange marks labels, full stops, actions and the one phrase a closing statement turns on. Crayon Purple marks the author's voice on the homepage and the alternate in a sequence everywhere else. One pen per word or label: a headline may carry a purple word and an orange full stop, and a purple eyebrow may sit over a headline with an orange phrase, but a single word or label is never set in both.",
         "section": "colors"
       },
       {
@@ -431,7 +431,7 @@
       },
       {
         "name": "The Turning Phrase Rule",
-        "body": "A closing statement may set the phrase it turns on in Signal Orange, up to a whole second line. This is the one place orange colors running display type. It is used once per page, in the closing statement.",
+        "body": "A closing statement may set the phrase it turns on in Signal Orange, up to a whole second line. This is the one place orange colors running display type. It is used once per page, in the closing statement; where a page ends in the contact band, the band's invitation is that phrase. A turn earlier on the page is set in New Spirit italic in the color of the line it belongs to, Ink on paper and Cream on Ink. Stat figures and the pull quote are roles of their own and are not counted.",
         "section": "colors"
       },
       {

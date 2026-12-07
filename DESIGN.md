@@ -195,13 +195,13 @@ Hairlines are Ink at low opacity, not a separate gray: 10% under the header, 10%
 Each showcase card and case study hero carries its own wash over the dark ground, a single radial fade from one corner at no more than 36% strength: purple (#9B40C4) for the design system, amber (#E13D0F) for Course Code, gold (#D4A54B) for the repositioning, cyan (#78C8DC) for the Linear migration, and navy on the Product Experience showcase card. The remaining case heroes sit on plain Ink. These are per-case themes, not system tokens, and a wash is never the subject of a hero: it sits behind a headline and a diagram.
 
 ### Named Rules
-**The Two Pens Rule.** Orange leads, purple answers. Signal Orange marks labels, full stops, actions and the phrase a headline turns on. Crayon Purple marks the author's voice on the homepage and the alternate in a sequence everywhere else. One pen per word or label: a headline may carry a purple word and an orange full stop, and a purple eyebrow may sit over a headline with an orange phrase, but a single word or label is never set in both.
+**The Two Pens Rule.** Orange leads, purple answers. Signal Orange marks labels, full stops, actions and the one phrase a closing statement turns on. Crayon Purple marks the author's voice on the homepage and the alternate in a sequence everywhere else. One pen per word or label: a headline may carry a purple word and an orange full stop, and a purple eyebrow may sit over a headline with an orange phrase, but a single word or label is never set in both.
 
 **The Reading Pen Rule.** Brand orange and purple are display colors. Below 24px each steps to its reading value: deeper on paper, lighter on Ink. The step is set by two custom properties, `--orange-text` and `--purple-text`, which flip inside any dark ground, so a label never has to know where it sits. No text is set with reduced opacity to make it quieter; quiet text is Ink Muted on paper and Cream at 70% on Ink.
 
 **The Full Stop Rule.** Every page title ends in a Signal Orange full stop, set at 85% of the headline size. A section headline takes the orange stop when it states an outcome or sits on Ink; a section headline that only names what follows ends in a plain Ink period. A bare figure never takes one. A figure set as a headline in its own right, such as the retained revenue on the repositioning case, may.
 
-**The Turning Phrase Rule.** A closing statement may set the phrase it turns on in Signal Orange, up to a whole second line. This is the one place orange colors running display type. It is used once per page, in the closing statement.
+**The Turning Phrase Rule.** A closing statement may set the phrase it turns on in Signal Orange, up to a whole second line. This is the one place orange colors running display type. It is used once per page, in the closing statement; where a page ends in the contact band, the band's invitation is that phrase. A turn earlier on the page is set in New Spirit italic in the color of the line it belongs to, Ink on paper and Cream on Ink. Stat figures and the pull quote are roles of their own and are not counted.
 
 ## Typography
 
@@ -298,7 +298,7 @@ All color changes take 200ms.
 - **Footer:** Ink ground with the 48px square grid, three columns, monospace column labels in Cream at 70%.
 
 ### Showcase Card
-The signature component. A dark card with a 20px corner, its own ground, a radial color wash, a paper-grain overlay and a piece of artwork. The outcome leads: one large figure sits at the top left with its monospace caption, the artwork sits beside it at the top right, and the eyebrow, a serif title, a two-line hook and "Read →" run along the foot. The artwork fades into the card color just above the text. A result that is stated and not counted is set as a word at a quieter size. The measured results come first in the set. Hover lifts the card 4px, deepens its shadow and shifts the artwork slightly.
+The signature component. A dark card with a 20px corner, its own ground, a radial color wash, a paper-grain overlay and a piece of artwork. The outcome leads: one large figure sits at the top left with its monospace caption, the artwork sits beside it at the top right, and the eyebrow, a serif title, a two-line hook and "Read →" run along the foot. The artwork fades into the card color just above the text. The artwork carries no words: a diagram reused from a case hero drops its labels on the card. A result that is stated and not counted is set as a word at a quieter size. The measured results come first in the set. Hover lifts the card 4px, deepens its shadow and shifts the artwork slightly.
 
 - **From 1024px:** The four cards sit in a two by two grid inside the container, at least 21rem tall, so every figure is on screen at once. There is nothing to scroll and no controls.
 - **Below 1024px:** The cards sit in one horizontal row that bleeds to the viewport edge, snaps, and can be swiped or dragged. Each is clamp(320px, 78vw, 460px) wide and at least 27rem tall; all take the height of the tallest. A monospace "1 / 4" counter names the position. From 768px round Ink arrow buttons step the row; on phones a "Swipe to advance" label sits beside the counter.
@@ -307,6 +307,8 @@ The signature component. A dark card with a 20px corner, its own ground, a radia
 ### Case Study Hero
 Ink ground, 48px square grid, one radial wash keyed to the case, grain on top. A back link, an eyebrow, a Cream headline with its orange full stop, a summary, and a diagram anchored right. Below a hairline, a row of labeled facts such as role, duration, team and outcome.
 
+Every label in a hero diagram is one size: JetBrains Mono at 13.5 units of a 480-unit drawing, which is 10px once the drawing is 356px wide. Below that width the drawing gives way to Flow Steps carrying the same words, so a hero label is never smaller than 10px. A drawing with only two labels, such as the migration curve, stays and its labels grow instead. The switch follows the width of the diagram's own column, not the viewport.
+
 ### Case Brief
 Three ledger columns directly under a case study hero: Problem, What I did, Result. A monospace label in Ink Muted over one or two sentences of body copy at 1.125rem, divided by Ink hairlines. On phones the columns stack into rows. Every sentence comes from the case study beneath it.
 
@@ -314,7 +316,7 @@ Three ledger columns directly under a case study hero: Problem, What I did, Resu
 Every case study ends with the next case as a serif link, a way back to all work, and the contact pills. Every other page ends with the contact band: the ruled-paper ground, a voice eyebrow, a serif invitation and the same pills. A page may set its own eyebrow, invitation and one extra ghost pill, as Teaching does; the address and the pair of pills do not change. The address is shown as selectable text beside them. The not-found page carries the same address block under its links. Each of these blocks is the page's `#contact` target, and anchor jumps stop 20px below the header so the block clears it.
 
 ### Flow Steps
-The phone form of a process diagram. The same steps run top to bottom as an ordered list: a 32px outlined numeral, a serif step name, a short note, joined by an Ink hairline rail. The drawn diagram replaces it once its labels can be read (640px for the small before and after pictures, 1024px for the wide flows). A diagram label is never left to shrink below about 10px.
+The phone form of a process diagram. The same steps run top to bottom as an ordered list: a 32px outlined numeral, a serif step name, a short note, joined by an Ink hairline rail. The drawn diagram replaces it once its labels can be read (640px for the small before and after pictures, 1024px for the wide flows). A diagram label is never left to shrink below about 10px. In a case study hero the list sits on Ink: Cream names, notes in Cream at 70%, a Cream hairline rail or a Signal Orange one where the drawing's spine is orange, and the drawing's thread labels as monospace lines above and below the steps.
 
 ### Bar Compare
 Two labeled bars on one scale, built in HTML so the labels hold at every width. A monospace label and a serif value sit above each bar; a dashed Ink tick marks the target on both tracks and is named once beneath. Signal Orange for the result, Ink for the baseline, 2px corners.

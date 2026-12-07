@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import CaseBrief from '../../components/CaseBrief.astro';
 import ImageZoom from '../../components/ImageZoom.astro';
 import CaseClose from '../../components/CaseClose.astro';
+import HeroSteps from '../../components/HeroSteps.astro';
 ---
 
 <Base
@@ -41,7 +42,7 @@ import CaseClose from '../../components/CaseClose.astro';
         <!-- Artifact column: four phases with two standing threads -->
         <div class="md:col-span-5 flex justify-center md:justify-end items-start mt-8 md:mt-0">
           <div class="case-hero-artifact w-full max-w-sm md:max-w-none">
-            <svg viewBox="0 0 480 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four product development phases with two standing threads, design at the top, customer proximity at the bottom, running across all phases">
+            <svg class="hero-diagram" viewBox="0 0 480 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four product development phases with two standing threads, design at the top, customer proximity at the bottom, running across all phases">
 
               <!-- Subtle grid backdrop -->
               <g opacity="0.06">
@@ -53,7 +54,7 @@ import CaseClose from '../../components/CaseClose.astro';
               </g>
 
               <!-- TOP THREAD: Design (orange, dashed, runs across all phases) -->
-              <text x="240" y="10" text-anchor="middle" fill="#F5806A" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" letter-spacing="2">DESIGN · STANDING THREAD</text>
+              <text class="dg-label" x="240" y="12" text-anchor="middle" fill="#F5806A">DESIGN · STANDING THREAD</text>
               <line x1="60" y1="22" x2="420" y2="22" stroke="#E13D0F" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
               <circle cx="240" cy="22" r="4" fill="#E13D0F"/>
 
@@ -66,9 +67,9 @@ import CaseClose from '../../components/CaseClose.astro';
                   <circle cx="0" cy="0" r="9" fill="none" stroke="#F4EFE5" stroke-width="1.5"/>
                   <circle cx="0" cy="0" r="4" fill="#E13D0F"/>
                 </g>
-                <text x="140" y="28" fill="#F5806A" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="500" letter-spacing="2">01</text>
-                <text x="140" y="46" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="2" opacity="0.95">DISCOVER</text>
-                <text x="140" y="60" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" letter-spacing="1" opacity="0.55">Signed problem brief</text>
+                <text class="dg-label" x="140" y="22" fill="#F5806A" font-weight="500">01</text>
+                <text class="dg-label" x="140" y="40" fill="#F4EFE5" opacity="0.95">DISCOVER</text>
+                <text class="dg-label dg-note" x="140" y="57" fill="#F4EFE5" opacity="0.55">Signed problem brief</text>
               </g>
 
               <!-- Connector arrow Discover -> Plan -->
@@ -89,9 +90,9 @@ import CaseClose from '../../components/CaseClose.astro';
                   <line x1="5" y1="-5" x2="9" y2="-5" stroke="#F4EFE5" stroke-width="1"/>
                   <line x1="5" y1="-1" x2="9" y2="-1" stroke="#F4EFE5" stroke-width="1"/>
                 </g>
-                <text x="140" y="28" fill="#C896E0" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="500" letter-spacing="2">02</text>
-                <text x="140" y="46" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="2" opacity="0.95">PLAN</text>
-                <text x="140" y="60" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" letter-spacing="1" opacity="0.55">Paired briefs + metrics</text>
+                <text class="dg-label" x="140" y="22" fill="#C896E0" font-weight="500">02</text>
+                <text class="dg-label" x="140" y="40" fill="#F4EFE5" opacity="0.95">PLAN</text>
+                <text class="dg-label dg-note" x="140" y="57" fill="#F4EFE5" opacity="0.55">Paired briefs + metrics</text>
               </g>
 
               <!-- Connector arrow Plan -> Build -->
@@ -108,9 +109,9 @@ import CaseClose from '../../components/CaseClose.astro';
                   <rect x="-12" y="-12" width="24" height="24" fill="none" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                   <rect x="-6" y="-6" width="12" height="12" fill="none" stroke="#F4EFE5" stroke-width="1"/>
                 </g>
-                <text x="140" y="28" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="500" letter-spacing="2">03</text>
-                <text x="140" y="46" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="2" opacity="0.95">BUILD</text>
-                <text x="140" y="60" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" letter-spacing="1" opacity="0.55">SDLC inside · Design QA</text>
+                <text class="dg-label" x="140" y="22" fill="#F4EFE5" font-weight="500">03</text>
+                <text class="dg-label" x="140" y="40" fill="#F4EFE5" opacity="0.95">BUILD</text>
+                <text class="dg-label dg-note" x="140" y="57" fill="#F4EFE5" opacity="0.55">SDLC inside · Design QA</text>
               </g>
 
               <!-- Connector arrow Build -> Measure -->
@@ -129,16 +130,27 @@ import CaseClose from '../../components/CaseClose.astro';
                   <line x1="4" y1="10" x2="4" y2="-2" stroke="#F4EFE5" stroke-width="3" stroke-linecap="round"/>
                   <line x1="11" y1="10" x2="11" y2="-10" stroke="#F4EFE5" stroke-width="3" stroke-linecap="round"/>
                 </g>
-                <text x="140" y="28" fill="#F5806A" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="500" letter-spacing="2">04</text>
-                <text x="140" y="46" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="2" opacity="0.95">MEASURE</text>
-                <text x="140" y="60" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" letter-spacing="1" opacity="0.55">Invest · Iterate · Deprecate</text>
+                <text class="dg-label" x="140" y="22" fill="#F5806A" font-weight="500">04</text>
+                <text class="dg-label" x="140" y="40" fill="#F4EFE5" opacity="0.95">MEASURE</text>
+                <text class="dg-label dg-note" x="140" y="57" fill="#F4EFE5" opacity="0.55">Invest · Iterate · Deprecate</text>
               </g>
 
               <!-- BOTTOM THREAD: Customer proximity (purple, dashed) -->
               <line x1="60" y1="420" x2="420" y2="420" stroke="#9B40C4" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
               <circle cx="240" cy="420" r="4" fill="#9B40C4"/>
-              <text x="240" y="438" text-anchor="middle" fill="#C896E0" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" letter-spacing="2">CUSTOMER PROXIMITY · STANDING THREAD</text>
+              <text class="dg-label" x="240" y="438" text-anchor="middle" fill="#C896E0">CUSTOMER PROXIMITY · STANDING THREAD</text>
             </svg>
+            <HeroSteps
+              top="Design · standing thread"
+              bottom="Customer proximity · standing thread"
+              bottomTone="purple"
+              steps={[
+                { num: '01', name: 'Discover', note: 'Signed problem brief' },
+                { num: '02', name: 'Plan', note: 'Paired briefs + metrics', tone: 'purple' },
+                { num: '03', name: 'Build', note: 'SDLC inside · Design QA', tone: 'cream' },
+                { num: '04', name: 'Measure', note: 'Invest · Iterate · Deprecate' },
+              ]}
+            />
           </div>
         </div>
 
