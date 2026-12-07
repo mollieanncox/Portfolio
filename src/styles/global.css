@@ -5,12 +5,21 @@
 /* Fonts loaded via <link> in src/layouts/Base.astro */
 
 @layer base {
+  /* The fixed header's height, hairline included: 85px on phones, where its
+     controls are 44px tall, and 73px from 768px. The header takes this height
+     and the page starts exactly beneath it, so no strip of paper shows between
+     the header and a dark hero. */
+  :root { --header-h: 5.3125rem; }
+  @media (min-width: 768px) {
+    :root { --header-h: 4.5625rem; }
+  }
   html {
     scroll-behavior: smooth;
-    /* Keeps anchor targets and keyboard-focused elements clear of the fixed
-       header: 73px on desktop, 85px on phones. */
-    scroll-padding-top: 6.5rem;
+    /* Keeps anchor targets and keyboard-focused elements clear of the header. */
+    scroll-padding-top: calc(var(--header-h) + 1.25rem);
   }
+  .site-header { height: var(--header-h); }
+  .site-main { padding-top: var(--header-h); }
   body {
     @apply bg-cream text-ink font-sans antialiased;
     font-feature-settings: 'ss01', 'ss02';
@@ -818,6 +827,23 @@ h1, h2, h3, h4,
 .rise-3 { animation: rise 0.7s ease 0.22s backwards; }
 .rise-4 { animation: rise 0.7s ease 0.3s backwards; }
 .rise-5 { animation: rise 0.7s ease 0.38s backwards; }
+
+/* ============================================================
+   SHORT SCREENS
+   A phone on its side has about 390px of height. A fixed header would
+   keep a fifth of it for the whole scroll, so here the header scrolls
+   away with the page and each hero starts close to the top.
+   ============================================================ */
+@media (max-height: 500px) {
+  html { scroll-padding-top: 1.25rem; }
+  .site-header { position: static; }
+  .site-main { padding-top: 0; }
+  .hero-grid > .max-w-7xl,
+  .case-hero-dark > .max-w-7xl {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+}
 
 /* ============================================================
    REDUCED MOTION

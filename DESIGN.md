@@ -138,7 +138,7 @@ components:
     textColor: "{colors.cream}"
     rounded: "{rounded.showcase}"
     width: "clamp(320px, 78vw, 460px)"
-    height: "clamp(480px, 72vh, 580px)"
+    height: "min(27rem, 100dvh - header - 1.5rem)"
   voice-band:
     backgroundColor: "{colors.crayon-wash}"
     textColor: "{colors.ink}"
@@ -280,7 +280,7 @@ All color changes take 200ms.
 
 ### Stats
 - **Style:** A figure in New Spirit with a monospace caption beneath in Ink Muted. Captions reserve two lines so neighboring figures stay aligned.
-- **Stat grid:** On the homepage, four figures sit in a two by two grid that opens with a 2px Ink rule and is divided by hairlines.
+- **Stat grid:** On the homepage, four figures sit in a two by two grid that opens with a 2px Ink rule and is divided by hairlines. The grid carries outcomes, each with the case it comes from; facts about role and scope belong to the ledger rows beside it.
 - **On ink:** Figures turn Cream and captions drop to Cream at 60% or 70%.
 
 ### Cards / Containers
@@ -291,14 +291,18 @@ All color changes take 200ms.
 - **Voice band:** Crayon Wash ground, 18px corner, padding of clamp(28px, 5vw, 72px), with a Crayon Purple hairline dividing copy from figures.
 
 ### Navigation
-- **Header:** Fixed, opaque Cream with a 10% Ink hairline beneath, so it never greys over a dark section. The name sits left in New Spirit with its orange full stop. A "Skip to content" pill is the first Tab stop and shows only when focused.
+- **Header:** Fixed, opaque Cream with a 10% Ink hairline beneath, so it never greys over a dark section. Its height is one value, `--header-h` (85px on phones, 73px from 768px), and the page begins exactly beneath it, so no Cream shows between the header and a dark hero. On touch screens every header link has a tap area at least 44px tall. When the viewport is under 500px tall, as on a phone held sideways, the header scrolls away with the page and heroes start 32px from the top. The name sits left in New Spirit with its orange full stop. A "Skip to content" pill is the first Tab stop and shows only when focused.
 - **Links:** Satoshi in Ink Soft. Hover darkens to Ink and draws a 1px Signal Orange underline from left to right over 300ms. The current page keeps the underline.
 - **Mobile:** Below 768px a compact Contact pill stays in the header beside a 44px three-line toggle. The menu's own Contact link closes the menu before it jumps. The toggle opens a full-screen Cream overlay, announced as a dialog, that scrolls when its links are taller than the screen and underlines the current page in Signal Orange.
 - **Links that leave the site:** Carry a ↗ and the spoken hint "opens in a new tab".
 - **Footer:** Ink ground with the 48px square grid, three columns, monospace column labels in Cream at 70%.
 
 ### Showcase Card
-The signature component. A tall card with a 20px corner, clamp(320px, 78vw, 460px) wide and clamp(480px, 72vh, 580px) tall, set in a horizontal track that snaps and can be dragged, swiped or stepped with round Ink arrow buttons. Each card has its own dark ground, a radial color wash, a paper-grain overlay, an outlined numeral in the corner and a piece of artwork. At the foot sit the eyebrow, a serif title, a two-line hook, and one large figure with its caption. Hover lifts the card 4px, deepens its shadow and shifts the artwork slightly.
+The signature component. A dark card with a 20px corner, its own ground, a radial color wash, a paper-grain overlay and a piece of artwork. The outcome leads: one large figure sits at the top left with its monospace caption, the artwork sits beside it at the top right, and the eyebrow, a serif title, a two-line hook and "Read →" run along the foot. The artwork fades into the card color just above the text. A result that is stated and not counted is set as a word at a quieter size. The measured results come first in the set. Hover lifts the card 4px, deepens its shadow and shifts the artwork slightly.
+
+- **From 1024px:** The four cards sit in a two by two grid inside the container, at least 21rem tall, so every figure is on screen at once. There is nothing to scroll and no controls.
+- **Below 1024px:** The cards sit in one horizontal row that bleeds to the viewport edge, snaps, and can be swiped or dragged. Each is clamp(320px, 78vw, 460px) wide and at least 27rem tall; all take the height of the tallest. A monospace "1 / 4" counter names the position. From 768px round Ink arrow buttons step the row; on phones a "Swipe to advance" label sits beside the counter.
+- **Short screens:** When the viewport is under 500px tall the card is capped to the screen height and the hook is dropped first.
 
 ### Case Study Hero
 Ink ground, 48px square grid, one radial wash keyed to the case, grain on top. A back link, an eyebrow, a Cream headline with its orange full stop, a summary, and a diagram anchored right. Below a hairline, a row of labeled facts such as role, duration, team and outcome.
@@ -307,7 +311,7 @@ Ink ground, 48px square grid, one radial wash keyed to the case, grain on top. A
 Three ledger columns directly under a case study hero: Problem, What I did, Result. A monospace label in Ink Muted over one or two sentences of body copy at 1.125rem, divided by Ink hairlines. On phones the columns stack into rows. Every sentence comes from the case study beneath it.
 
 ### Case Close and Contact Band
-Every case study ends with the next case as a serif link, a way back to all work, and the contact pills. Every other page ends with the contact band: the ruled-paper ground, a voice eyebrow, a serif invitation and the same pills. A page may set its own eyebrow, invitation and one extra ghost pill, as Teaching does; the address and the pair of pills do not change. The address is shown as selectable text beside them. The not-found page carries the same address block under its links. Each of these blocks is the page's `#contact` target, and anchor jumps stop 104px from the top so the block clears the fixed header.
+Every case study ends with the next case as a serif link, a way back to all work, and the contact pills. Every other page ends with the contact band: the ruled-paper ground, a voice eyebrow, a serif invitation and the same pills. A page may set its own eyebrow, invitation and one extra ghost pill, as Teaching does; the address and the pair of pills do not change. The address is shown as selectable text beside them. The not-found page carries the same address block under its links. Each of these blocks is the page's `#contact` target, and anchor jumps stop 20px below the header so the block clears it.
 
 ### Flow Steps
 The phone form of a process diagram. The same steps run top to bottom as an ordered list: a 32px outlined numeral, a serif step name, a short note, joined by an Ink hairline rail. The drawn diagram replaces it once its labels can be read (640px for the small before and after pictures, 1024px for the wide flows). A diagram label is never left to shrink below about 10px.
