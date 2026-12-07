@@ -265,7 +265,7 @@ Icons are drawn like linocuts: chunky, slightly imperfect, mixing a Signal Orang
 ### Buttons
 - **Shape:** Full pill (999px). Text is the Label style at 0.15em tracking, usually ending in an arrow.
 - **Primary:** Signal Orange Deep ground, Cream text, 12px by 24px padding. Hover deepens to Signal Orange Press.
-- **Contact:** Ink ground, Cream text, 8px by 20px padding. It sits in the header on every page. Hover turns it Signal Orange Deep.
+- **Contact:** Ink ground, Cream text, 8px by 20px padding. It sits in the header on every page and jumps to that page's contact block, where the address is written out; it never opens a mail app itself. Its ↓ says the jump stays on the page. Hover turns it Signal Orange Deep.
 - **Voice:** Crayon Purple ground, Cream text. Used once, on the voice band. Hover turns it Signal Orange Deep.
 - **Ghost:** No ground, a 1px border at 30% of the text color. Ink on cream, Cream on ink. Hover turns both border and text orange.
 - **Text link:** Label style in Ink with a hairline underline. Hover turns it Signal Orange Deep.
@@ -293,7 +293,7 @@ All color changes take 200ms.
 ### Navigation
 - **Header:** Fixed, opaque Cream with a 10% Ink hairline beneath, so it never greys over a dark section. The name sits left in New Spirit with its orange full stop. A "Skip to content" pill is the first Tab stop and shows only when focused.
 - **Links:** Satoshi in Ink Soft. Hover darkens to Ink and draws a 1px Signal Orange underline from left to right over 300ms. The current page keeps the underline.
-- **Mobile:** Below 768px a compact Contact pill stays in the header beside a 44px three-line toggle. The toggle opens a full-screen Cream overlay, announced as a dialog, that scrolls when its links are taller than the screen and underlines the current page in Signal Orange.
+- **Mobile:** Below 768px a compact Contact pill stays in the header beside a 44px three-line toggle. The menu's own Contact link closes the menu before it jumps. The toggle opens a full-screen Cream overlay, announced as a dialog, that scrolls when its links are taller than the screen and underlines the current page in Signal Orange.
 - **Links that leave the site:** Carry a ↗ and the spoken hint "opens in a new tab".
 - **Footer:** Ink ground with the 48px square grid, three columns, monospace column labels in Cream at 70%.
 
@@ -307,7 +307,7 @@ Ink ground, 48px square grid, one radial wash keyed to the case, grain on top. A
 Three ledger columns directly under a case study hero: Problem, What I did, Result. A monospace label in Ink Muted over one or two sentences of body copy at 1.125rem, divided by Ink hairlines. On phones the columns stack into rows. Every sentence comes from the case study beneath it.
 
 ### Case Close and Contact Band
-Every case study ends with the next case as a serif link, a way back to all work, and the contact pills. Every other page ends with the contact band: the ruled-paper ground, a voice eyebrow, a serif invitation and the same pills. The address is shown as selectable text beside them.
+Every case study ends with the next case as a serif link, a way back to all work, and the contact pills. Every other page ends with the contact band: the ruled-paper ground, a voice eyebrow, a serif invitation and the same pills. A page may set its own eyebrow, invitation and one extra ghost pill, as Teaching does; the address and the pair of pills do not change. The address is shown as selectable text beside them. The not-found page carries the same address block under its links. Each of these blocks is the page's `#contact` target, and anchor jumps stop 104px from the top so the block clears the fixed header.
 
 ### Flow Steps
 The phone form of a process diagram. The same steps run top to bottom as an ordered list: a 32px outlined numeral, a serif step name, a short note, joined by an Ink hairline rail. The drawn diagram replaces it once its labels can be read (640px for the small before and after pictures, 1024px for the wide flows). A diagram label is never left to shrink below about 10px.
@@ -316,7 +316,10 @@ The phone form of a process diagram. The same steps run top to bottom as an orde
 Two labeled bars on one scale, built in HTML so the labels hold at every width. A monospace label and a serif value sit above each bar; a dashed Ink tick marks the target on both tracks and is named once beneath. Signal Orange for the result, Ink for the baseline, 2px corners.
 
 ### Image Viewer
-One full-screen Ink dialog for every "view at full size" thumbnail. The image opens at up to its natural size; when it is wider than the screen an "Actual size" pill switches to a pannable view. Close pill, Escape, or a click outside the image returns to the thumbnail that opened it. The caption sits beneath in body copy at 0.875rem, sentence case.
+One full-screen Ink dialog for every "view at full size" thumbnail. The image opens at up to its natural size; when it is wider than the screen an "Actual size" pill switches to a pannable view. Close pill, Escape, or a click outside the image returns to the thumbnail that opened it. The caption sits beneath in body copy at 0.875rem, sentence case. Every thumbnail that opens it carries a "View full ↗" badge in its bottom right corner: Label style, 2px corner, Ink on light images and Cream on dark ones. The badge shows at rest, so it reads on touch screens as well as under a pointer.
+
+### Video Frame
+A 16:9 Ink frame with a 16px corner. It holds a still from the video under a Cream play disc with an Ink triangle; the disc turns Signal Orange Deep on hover. The player loads in place only when the still is pressed, so nothing is fetched from the video host before then. Beneath, the caption sits left and a "Watch on YouTube ↗" text link sits right. Without scripts, or when the player is blocked, the still is a plain link to the video.
 
 ### Tool Card
 A hairline cell with a 12px corner and no fill: a monospace category label, a serif name, one line of body copy. It does not lift or shadow on hover, because it is not a control.
