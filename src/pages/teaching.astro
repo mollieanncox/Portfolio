@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ContactBand from '../components/ContactBand.astro';
 
 const directReportTestimonials = [
   {
@@ -426,36 +427,19 @@ const courseOutcomes = [
   <!-- ============================== -->
   <!-- Contact close -->
   <!-- ============================== -->
-  <section class="grid-backdrop overflow-hidden border-b border-ink/10">
-    <div class="grid-backdrop-band-top"></div>
-    <div class="grid-backdrop-band-bottom"></div>
-    <div class="max-w-7xl mx-auto px-6 md:px-10 py-28 md:py-36 relative z-10">
-      <p class="eyebrow-voice mb-8">Work with me</p>
-
-      <h2 class="font-display text-ink leading-[0.95] tracking-tight mb-12" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">
-        Available for talks, workshops, and 1:1 mentoring.<br/>
-        <span class="text-orange">Let's get into it.</span>
-      </h2>
-
-      <div class="flex flex-wrap gap-4">
-        <a
-          href="https://maven.com/mollie-cox/design-career-catalyst"
-          target="_blank"
-          rel="noopener"
-          class="inline-flex items-center gap-2 px-6 py-3 bg-orange-deep text-cream font-mono text-xs uppercase tracking-[0.15em] hover:bg-orange-press transition-colors"
-          style="border-radius: 999px;"
-        >
-          Join the Maven waitlist <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
-        </a>
-        <a
-          href="mailto:molliecox@gmail.com"
-          class="inline-flex items-center gap-2 px-6 py-3 border border-ink/30 text-ink font-mono text-xs uppercase tracking-[0.15em] hover:border-orange hover:text-orange transition-colors"
-          style="border-radius: 999px;"
-        >
-          Email for talks & workshops →
-        </a>
-      </div>
-    </div>
-  </section>
+  <ContactBand subject="Talks, workshops and mentoring" eyebrow="Work with me">
+    <Fragment slot="headline">
+      Available for talks, workshops, and 1:1 mentoring.<br/>
+      <span class="text-orange">Let's get into it.</span>
+    </Fragment>
+    <a
+      href="https://maven.com/mollie-cox/design-career-catalyst"
+      target="_blank"
+      rel="noopener"
+      class="btn-pill btn-pill-ghost"
+    >
+      Join the Maven waitlist <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
+    </a>
+  </ContactBand>
 
 </Base>

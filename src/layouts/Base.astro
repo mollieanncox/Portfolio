@@ -99,18 +99,21 @@ const isAbout = path === '/about';
           <a href="/about" class={`nav-link ${isAbout ? 'nav-link-current' : ''}`} aria-current={isAbout ? 'page' : undefined}>About</a>
           <a href="https://open.spotify.com/show/6uE0yn2odzLyV3qyo7jVAP" target="_blank" rel="noopener" class="nav-link">Bounce <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
           <!-- Contact CTA button -->
+          <!-- An in-page jump, not a mailto: the block it lands on shows the
+               address as text with "Write an email" and "Copy address", so it
+               works for visitors with no mail app. -->
           <a
-            href="mailto:molliecox@gmail.com?subject=Hello%2C%20via%20molliecox.com"
+            href="#contact"
             class="inline-flex items-center gap-2 px-5 py-2 bg-ink text-cream font-mono text-xs uppercase tracking-[0.15em] hover:bg-orange-deep transition-colors"
             style="border-radius: 999px;"
           >
-            Contact →
+            Contact <span aria-hidden="true">↓</span>
           </a>
         </div>
         <!-- Phones: the contact route stays one tap away, beside the menu button -->
         <div class="md:hidden flex items-center gap-1 -mr-2">
         <a
-          href="mailto:molliecox@gmail.com?subject=Hello%2C%20via%20molliecox.com"
+          href="#contact"
           class="inline-flex items-center min-h-[44px] px-4 bg-ink text-cream font-mono text-xs uppercase tracking-[0.15em] hover:bg-orange-deep transition-colors"
           style="border-radius: 999px;"
         >
@@ -166,11 +169,11 @@ const isAbout = path === '/about';
         </div>
         <div style="margin-top: clamp(2rem, 6vh, 4rem);">
           <a
-            href="mailto:molliecox@gmail.com?subject=Hello%2C%20via%20molliecox.com"
+            href="#contact"
             class="mobile-nav-link font-mono"
             style="display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.75rem 1.5rem; background-color: #02101D; color: #F4EFE5; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; border-radius: 999px; text-decoration: none;"
           >
-            Contact →
+            Contact <span aria-hidden="true">↓</span>
           </a>
         </div>
       </div>
@@ -210,6 +213,11 @@ const isAbout = path === '/about';
           if (restoreFocus) toggle?.focus();
         }
       }
+      // A page with no contact block of its own still has the address in the
+      // footer: send the Contact pills there so they never lead nowhere.
+      if (!document.getElementById('contact')) {
+        document.querySelectorAll('a[href="#contact"]').forEach(a => a.setAttribute('href', '#footer-contact'));
+      }
       toggle?.addEventListener('click', () => setMenu(!isOpen));
       closeBtn?.addEventListener('click', () => setMenu(false, true));
       mobileLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
@@ -232,7 +240,7 @@ const isAbout = path === '/about';
             Product and design leader. AI-native founder.
           </p>
         </div>
-        <div>
+        <div id="footer-contact">
           <p class="font-mono text-xs uppercase tracking-[0.16em] text-cream/70 mb-4">Get in touch</p>
           <a href="mailto:molliecox@gmail.com?subject=Hello%2C%20via%20molliecox.com" class="footer-link">molliecox@gmail.com</a>
           <a href="https://linkedin.com/in/molliecox" target="_blank" rel="noopener" class="footer-link">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>

@@ -387,22 +387,61 @@ import CaseClose from '../../components/CaseClose.astro';
         </p>
       </div>
     </div>
-    <!-- Responsive 16:9 YouTube embed -->
-    <div class="relative w-full" style="padding-bottom: 56.25%;">
-      <iframe
-        class="absolute top-0 left-0 w-full h-full"
-        style="border-radius: 16px;"
-        src="https://www.youtube-nocookie.com/embed/5Y9hpdVFpqQ"
-        title="Ivy by Branch · The new brand applied to product"
-        frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen
-        loading="lazy"
-      ></iframe>
+    <!-- The demo, as a poster first. The player is third-party and loads only
+         when asked for; until then, and if it is blocked, the frame still
+         shows the product, and the link beside the caption still works. -->
+    <div class="video-frame" data-video>
+      <a
+        href="https://www.youtube.com/watch?v=5Y9hpdVFpqQ"
+        class="video-poster group"
+        data-video-play
+        data-video-src="https://www.youtube-nocookie.com/embed/5Y9hpdVFpqQ?autoplay=1"
+        data-video-title="Ivy by Branch · The new brand applied to product"
+        aria-label="Play the Ivy product demo"
+      >
+        <img
+          src="/branch/ivy-demo-poster.jpg" width="1280" height="720"
+          alt=""
+          loading="lazy"
+        />
+        <span class="video-play" aria-hidden="true">
+          <svg width="22" height="24" viewBox="0 0 22 24" fill="currentColor"><path d="M2 1.6v20.8a1 1 0 0 0 1.5.87l18-10.4a1 1 0 0 0 0-1.74l-18-10.4A1 1 0 0 0 2 1.6Z"/></svg>
+        </span>
+      </a>
     </div>
-    <p class="mt-6 font-mono text-xs uppercase tracking-[0.15em] text-ink-muted">
-      Ivy product demo · Live on branch.io
-    </p>
+    <div class="mt-6 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+      <p class="font-mono text-xs uppercase tracking-[0.15em] text-ink-muted">
+        Ivy product demo · Live on branch.io
+      </p>
+      <a
+        href="https://www.youtube.com/watch?v=5Y9hpdVFpqQ"
+        target="_blank"
+        rel="noopener"
+        class="tap-pad relative font-mono text-xs uppercase tracking-[0.15em] text-ink hover:text-orange-deep transition-colors"
+      >
+        Watch on YouTube <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </div>
+    <script>
+      // Swap the poster for the player in place. With no script the poster is
+      // an ordinary link to the video.
+      document.querySelectorAll<HTMLElement>('[data-video]').forEach((frame) => {
+        const play = frame.querySelector<HTMLAnchorElement>('[data-video-play]');
+        if (!play) return;
+        play.addEventListener('click', (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          const player = document.createElement('iframe');
+          player.src = play.dataset.videoSrc || '';
+          player.title = play.dataset.videoTitle || 'Video';
+          player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          player.allowFullscreen = true;
+          player.tabIndex = 0;
+          play.replaceWith(player);
+          player.focus();
+        });
+      });
+    </script>
   </section>
 
   <!-- =============================== -->

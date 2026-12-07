@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T03:30:52Z",
+  "generatedAt": "2026-12-07T18:11:12Z",
   "title": "Design System: Mollie Cox Portfolio",
   "extensions": {
     "colorMeta": {
@@ -336,7 +336,7 @@
       "kind": "button",
       "refersTo": "button-contact",
       "description": "The header action on every page. Ink pill that turns Signal Orange on hover.",
-      "html": "<a class=\"ds-btn-contact\" href=\"#\">Contact →</a>",
+      "html": "<a class=\"ds-btn-contact\" href=\"#\">Contact ↓</a>",
       "css": ".ds-btn-contact { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; line-height: 1.33; padding: 8px 20px; background: #02101D; color: #F4EFE5; } .ds-btn-contact:hover { background: #E13D0F; }"
     },
     {

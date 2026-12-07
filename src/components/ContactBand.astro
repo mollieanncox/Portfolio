@@ -1,29 +1,35 @@
 ---
-// The closing invitation used on the homepage, About and the AI page.
+// The closing invitation on every page that is not a case study. The header's
+// Contact pill jumps here, so the section carries the id it points at.
 import ContactAddress from './ContactAddress.astro';
 interface Props {
   subject?: string;
+  eyebrow?: string;
 }
-const { subject } = Astro.props;
+const { subject, eyebrow = 'Get in touch' } = Astro.props;
 ---
-<section class="grid-backdrop overflow-hidden border-b border-ink/10">
+<section id="contact" class="grid-backdrop overflow-hidden border-b border-ink/10">
   <div class="grid-backdrop-band-top"></div>
   <div class="grid-backdrop-band-bottom"></div>
   <div class="max-w-7xl mx-auto px-6 md:px-10 py-28 md:py-36 relative z-10">
-    <p class="eyebrow-voice mb-8">Get in touch</p>
+    <p class="eyebrow-voice mb-8">{eyebrow}</p>
     <h2 class="font-display text-ink leading-[0.95] tracking-tight mb-12" style="font-size: clamp(2rem, 6vw, 5.5rem);">
-      Always happy to talk shop with thoughtful builders and leaders.<br/>
-      <span class="text-orange">Reach out.</span>
+      <slot name="headline">
+        Always happy to talk shop with thoughtful builders and leaders.<br/>
+        <span class="text-orange">Reach out.</span>
+      </slot>
     </h2>
     <ContactAddress subject={subject}>
-      <a
-        href="https://linkedin.com/in/molliecox"
-        target="_blank"
-        rel="noopener"
-        class="btn-pill btn-pill-ghost"
-      >
-        LinkedIn <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
-      </a>
+      <slot>
+        <a
+          href="https://linkedin.com/in/molliecox"
+          target="_blank"
+          rel="noopener"
+          class="btn-pill btn-pill-ghost"
+        >
+          LinkedIn <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </slot>
     </ContactAddress>
   </div>
 </section>
