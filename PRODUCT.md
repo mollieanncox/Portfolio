@@ -83,7 +83,7 @@ The claim a neighboring portfolio could not truthfully copy is the pairing: exec
 | Case study | Headline figure on the site |
 |---|---|
 | Auxin design system (Branch) | 94% component adoption |
-| Course Code | 5.2K active users in 30 days, 18K+ courses indexed, 100% organic growth, +96% month over month |
+| Course Code | 5.2K visitors in 30 days (PostHog, includes anonymous visitors), 18K+ courses indexed, 100% organic growth, +96% month over month |
 | Branch repositioning | $1M ARR retained at launch |
 | Linear migration (Branch) | 2.7× throughput per engineer |
 | PDLC redesign (Branch) | Four-phase lifecycle |
