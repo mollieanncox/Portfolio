@@ -1,0 +1,61 @@
+---
+// The address, shown as text a visitor can select, with two ways to use it:
+// open a mail client, or copy it. The copy control is there for visitors on
+// webmail, where a mailto link does nothing visible.
+interface Props {
+  subject?: string;
+}
+const { subject = 'Hello, via molliecox.com' } = Astro.props;
+const address = 'molliecox@gmail.com';
+const href = `mailto:${address}?subject=${encodeURIComponent(subject)}`;
+---
+<div data-contact>
+  <p
+    class="font-display text-ink leading-tight break-words select-all"
+    style="font-size: clamp(1.5rem, 2.4vw, 2rem);"
+    data-contact-address
+  >{address}</p>
+  <div class="flex flex-wrap items-center gap-3 mt-6">
+    <a href={href} class="btn-pill btn-pill-ink">Write an email <span aria-hidden="true">→</span></a>
+    <button type="button" class="btn-pill btn-pill-ghost" style="min-width: 11.5rem;" data-contact-copy>Copy address</button>
+    <slot />
+  </div>
+  <span class="sr-only" role="status" data-contact-status></span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-contact]').forEach((root) => {
+    const button = root.querySelector<HTMLButtonElement>('[data-contact-copy]');
+    const address = root.querySelector<HTMLElement>('[data-contact-address]');
+    const status = root.querySelector<HTMLElement>('[data-contact-status]');
+    if (!button || !address) return;
+    const idle = button.textContent || 'Copy address';
+    let timer: number | undefined;
+
+    function say(label: string, announcement: string) {
+      button!.textContent = label;
+      if (status) status.textContent = announcement;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button!.textContent = idle;
+        if (status) status.textContent = '';
+      }, 2600);
+    }
+
+    button.addEventListener('click', async () => {
+      const text = (address.textContent || '').trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        say('Copied', 'Address copied.');
+      } catch {
+        // No clipboard access: select the address so one keystroke copies it.
+        const range = document.createRange();
+        range.selectNodeContents(address);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        say('Selected', 'Address selected. Copy it with your keyboard.');
+      }
+    });
+  });
+</script>

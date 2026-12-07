@@ -1,5 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CaseBrief from '../../components/CaseBrief.astro';
+import CaseClose from '../../components/CaseClose.astro';
+import PxStrata from '../../components/PxStrata.astro';
 ---
 
 <Base
@@ -13,7 +16,7 @@ import Base from '../../layouts/Base.astro';
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28 relative z-10">
       <a
         href="/#work"
-        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-cream/60 hover:text-orange transition-colors mb-16"
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-cream/60 hover:text-orange transition-colors mb-16 tap-pad"
       >
         ← All work
       </a>
@@ -39,143 +42,7 @@ import Base from '../../layouts/Base.astro';
         <!-- Artifact column -->
         <div class="md:col-span-5 flex justify-center md:justify-end items-start mt-8 md:mt-0">
           <div class="case-hero-artifact w-full max-w-sm md:max-w-none">
-            <svg viewBox="0 0 480 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six pillars of Product Experience stacked as architectural strata with the North Star running through as an orange thread">
-
-              <!-- Subtle grid backdrop -->
-              <g opacity="0.06">
-                <line stroke="#F4EFE5" stroke-width="0.5" x1="80" y1="40" x2="80" y2="520"/>
-                <line stroke="#F4EFE5" stroke-width="0.5" x1="160" y1="40" x2="160" y2="520"/>
-                <line stroke="#F4EFE5" stroke-width="0.5" x1="240" y1="40" x2="240" y2="520"/>
-                <line stroke="#F4EFE5" stroke-width="0.5" x1="320" y1="40" x2="320" y2="520"/>
-                <line stroke="#F4EFE5" stroke-width="0.5" x1="400" y1="40" x2="400" y2="520"/>
-              </g>
-
-              <!-- North Star vertical thread -->
-              <line x1="280" y1="50" x2="280" y2="510" stroke="#E13D0F" stroke-width="2" stroke-linecap="round"/>
-
-              <!-- North Star marker at top -->
-              <circle cx="280" cy="40" r="8" fill="#02101D" stroke="#E13D0F" stroke-width="2"/>
-              <circle cx="280" cy="40" r="3" fill="#E13D0F"/>
-              <text x="280" y="22" text-anchor="middle" fill="#E13D0F" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" letter-spacing="2">NORTH STAR</text>
-
-              <!-- Pillar 01: Design -->
-              <g transform="translate(0, 80)">
-                <rect x="60" y="0" width="360" height="50" rx="2" fill="none" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <g transform="translate(90, 25)">
-                  <rect x="-10" y="-9" width="9" height="7" fill="none" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" rx="0.5"/>
-                  <rect x="1" y="-9" width="9" height="7" fill="none" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" rx="0.5"/>
-                  <rect x="-10" y="0" width="20" height="7" fill="none" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" rx="0.5"/>
-                </g>
-                <text x="130" y="22" fill="#E13D0F" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="500" letter-spacing="2">01</text>
-                <text x="130" y="38" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="2" opacity="0.92">DESIGN</text>
-                <line x1="340" y1="14" x2="410" y2="14" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <line x1="340" y1="25" x2="410" y2="25" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <line x1="340" y1="36" x2="410" y2="36" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <circle cx="280" cy="25" r="4" fill="#E13D0F"/>
-              </g>
-
-              <!-- Pillar 02: Content -->
-              <g transform="translate(0, 150)">
-                <rect x="60" y="0" width="360" height="50" rx="2" fill="none" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <g transform="translate(90, 25)">
-                  <path d="M-9,-10 L-9,10 L9,10 L9,-5 L4,-10 Z" fill="none" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <line x1="-5" y1="-3" x2="5" y2="-3" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="-5" y1="2" x2="5" y2="2" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="-5" y1="7" x2="2" y2="7" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                </g>
-                <text x="130" y="22" fill="#E13D0F" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="500" letter-spacing="2">02</text>
-                <text x="130" y="38" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="2" opacity="0.92">CONTENT</text>
-                <line x1="340" y1="14" x2="410" y2="14" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <line x1="340" y1="25" x2="410" y2="25" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <line x1="340" y1="36" x2="410" y2="36" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <circle cx="280" cy="25" r="4" fill="#E13D0F"/>
-              </g>
-
-              <!-- Pillar 03: Documentation -->
-              <g transform="translate(0, 220)">
-                <rect x="60" y="0" width="360" height="50" rx="2" fill="none" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <g transform="translate(90, 25)">
-                  <path d="M-10,-8 L-10,8 L0,9 L10,8 L10,-8 L0,-7 Z" fill="none" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <line x1="0" y1="-7" x2="0" y2="9" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round"/>
-                  <line x1="-7" y1="-2" x2="-3" y2="-1" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="3" y1="-1" x2="7" y2="-2" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="-7" y1="3" x2="-3" y2="4" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                </g>
-                <text x="130" y="22" fill="#E13D0F" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="500" letter-spacing="2">03</text>
-                <text x="130" y="38" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="2" opacity="0.92">DOCS</text>
-                <line x1="340" y1="14" x2="410" y2="14" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <line x1="340" y1="25" x2="410" y2="25" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <line x1="340" y1="36" x2="410" y2="36" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <circle cx="280" cy="25" r="4" fill="#E13D0F"/>
-              </g>
-
-              <!-- Pillar 04: Research -->
-              <g transform="translate(0, 290)">
-                <rect x="60" y="0" width="360" height="50" rx="2" fill="none" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <g transform="translate(90, 25)">
-                  <circle cx="-2" cy="-2" r="8" fill="none" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round"/>
-                  <line x1="4" y1="4" x2="10" y2="10" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round"/>
-                  <line x1="-5" y1="-1" x2="-5" y2="1" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="-2" y1="-3" x2="-2" y2="1" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="1" y1="-5" x2="1" y2="1" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                </g>
-                <text x="130" y="22" fill="#E13D0F" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="500" letter-spacing="2">04</text>
-                <text x="130" y="38" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="2" opacity="0.92">RESEARCH</text>
-                <line x1="340" y1="14" x2="410" y2="14" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <line x1="340" y1="25" x2="410" y2="25" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <line x1="340" y1="36" x2="410" y2="36" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <circle cx="280" cy="25" r="4" fill="#E13D0F"/>
-              </g>
-
-              <!-- Pillar 05: Community -->
-              <g transform="translate(0, 360)">
-                <rect x="60" y="0" width="360" height="50" rx="2" fill="none" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <g transform="translate(90, 25)">
-                  <circle cx="-6" cy="-4" r="4" fill="none" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="6" cy="-4" r="4" fill="none" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="0" cy="6" r="4" fill="none" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round"/>
-                  <line x1="-3" y1="-2" x2="3" y2="-2" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="-4" y1="-1" x2="-1" y2="4" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="4" y1="-1" x2="1" y2="4" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                </g>
-                <text x="130" y="22" fill="#E13D0F" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="500" letter-spacing="2">05</text>
-                <text x="130" y="38" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="2" opacity="0.92">COMMUNITY</text>
-                <line x1="340" y1="14" x2="410" y2="14" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <line x1="340" y1="25" x2="410" y2="25" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <line x1="340" y1="36" x2="410" y2="36" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <circle cx="280" cy="25" r="4" fill="#E13D0F"/>
-              </g>
-
-              <!-- Pillar 06: AI -->
-              <g transform="translate(0, 430)">
-                <rect x="60" y="0" width="360" height="50" rx="2" fill="none" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <g transform="translate(90, 25)">
-                  <rect x="-8" y="-8" width="16" height="16" fill="none" stroke="#F4EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" rx="0.5"/>
-                  <rect x="-4" y="-4" width="8" height="8" fill="none" stroke="#F4EFE5" stroke-width="1"/>
-                  <line x1="-11" y1="-4" x2="-8" y2="-4" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="-11" y1="0" x2="-8" y2="0" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="-11" y1="4" x2="-8" y2="4" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="8" y1="-4" x2="11" y2="-4" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="8" y1="0" x2="11" y2="0" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="8" y1="4" x2="11" y2="4" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="-4" y1="-11" x2="-4" y2="-8" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="0" y1="-11" x2="0" y2="-8" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="4" y1="-11" x2="4" y2="-8" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="-4" y1="8" x2="-4" y2="11" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="0" y1="8" x2="0" y2="11" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="4" y1="8" x2="4" y2="11" stroke="#F4EFE5" stroke-width="1" stroke-linecap="round"/>
-                </g>
-                <text x="130" y="22" fill="#E13D0F" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="500" letter-spacing="2">06</text>
-                <text x="130" y="38" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="2" opacity="0.92">AI</text>
-                <line x1="340" y1="14" x2="410" y2="14" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <line x1="340" y1="25" x2="410" y2="25" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <line x1="340" y1="36" x2="410" y2="36" stroke="#F4EFE5" stroke-width="1" opacity="0.3"/>
-                <circle cx="280" cy="25" r="4" fill="#E13D0F"/>
-              </g>
-
-              <!-- Base label -->
-              <text x="280" y="540" text-anchor="middle" fill="#E13D0F" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" letter-spacing="2" opacity="0.6">ONE NORTH STAR</text>
-            </svg>
+            <PxStrata />
           </div>
         </div>
 
@@ -201,6 +68,12 @@ import Base from '../../layouts/Base.astro';
       </div>
     </div>
   </section>
+
+  <CaseBrief
+    problem="The function already extended well beyond traditional product design. Without a clear strategy, that breadth looked like a collection of responsibilities rather than a coherent function."
+    work="Defined what the function does: its scope, its outcomes, and its place in the broader product org. Six pillars under one North Star, each with measurable targets."
+    result="Operating model adopted. The team got a shared language for priorities and tradeoffs, and the company a clearer way to invest in product quality."
+  />
 
   <!-- =============================== -->
   <!-- North Star -->
@@ -250,6 +123,38 @@ import Base from '../../layouts/Base.astro';
           PX needed to become a strategic product partner with a defined scope, a
           shared operating model, and measurable outcomes.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================== -->
+  <!-- The operating model shift -->
+  <!-- =============================== -->
+  <section class="bg-ink text-cream py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <p class="eyebrow-light mb-8">The operating model shift</p>
+
+      <div class="grid md:grid-cols-2 gap-12 md:gap-16">
+        <div class="max-w-reading">
+          <p class="font-display text-3xl text-orange mb-6">Before</p>
+          <p class="font-display text-2xl text-cream leading-tight mb-6">
+            Design makes the product usable.
+          </p>
+          <p class="text-cream/70 leading-relaxed">
+            Function defined by craft boundary. Design as downstream service. Screens
+            after decisions.
+          </p>
+        </div>
+        <div class="max-w-reading">
+          <p class="font-display text-3xl text-orange mb-6">After</p>
+          <p class="font-display text-2xl text-cream leading-tight mb-6">
+            Product Experience makes the product understandable, adoptable, scalable, and trustworthy<span class="text-orange">.</span>
+          </p>
+          <p class="text-cream/70 leading-relaxed">
+            Function defined by customer outcomes. PX as strategic product partner. The
+            connective tissue between strategy, quality, and adoption.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -401,49 +306,21 @@ import Base from '../../layouts/Base.astro';
   </section>
 
   <!-- =============================== -->
-  <!-- The operating model shift -->
-  <!-- =============================== -->
-  <section class="bg-ink text-cream py-24 md:py-32">
-    <div class="max-w-7xl mx-auto px-6 md:px-10">
-      <p class="eyebrow-light mb-8">The operating model shift</p>
-
-      <div class="grid md:grid-cols-2 gap-12 md:gap-16">
-        <div class="max-w-reading">
-          <p class="font-display text-3xl text-orange mb-6">Before</p>
-          <p class="font-display text-2xl text-cream leading-tight mb-6">
-            Design makes the product usable.
-          </p>
-          <p class="text-cream/70 leading-relaxed">
-            Function defined by craft boundary. Design as downstream service. Screens
-            after decisions.
-          </p>
-        </div>
-        <div class="max-w-reading">
-          <p class="font-display text-3xl text-orange mb-6">After</p>
-          <p class="font-display text-2xl text-cream leading-tight mb-6">
-            Product Experience makes the product understandable, adoptable, scalable, and trustworthy<span class="text-orange">.</span>
-          </p>
-          <p class="text-cream/70 leading-relaxed">
-            Function defined by customer outcomes. PX as strategic product partner. The
-            connective tissue between strategy, quality, and adoption.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =============================== -->
   <!-- MATURITY TARGETS BOARD (modular typographic system) -->
   <!-- =============================== -->
   <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <p class="eyebrow mb-3">Maturity targets board</p>
     <h2 class="font-display text-display-md text-ink leading-tight max-w-[26ch] mb-12">
-      Measurable as a business function, not just visible as a craft.
+      Measurable as a business function.
     </h2>
     <p class="text-lg text-ink-soft max-w-reading mb-16">
       Six pillars. Six headline targets. Aggregate function metrics underneath.
       Designed so the function can be evaluated like any other strategic capability,
       not just admired as craft.
+    </p>
+
+    <p class="mb-10 text-ink-soft max-w-reading">
+      2026 maturity targets, not realized outcomes. The strategy was designed to make Product Experience measurable as a business function.
     </p>
 
     <!-- The board itself: rigorous typographic composition -->
@@ -452,7 +329,7 @@ import Base from '../../layouts/Base.astro';
       <!-- Top rule + header strip -->
       <div class="flex items-baseline justify-between border-t-2 border-ink pt-3 mb-1">
         <p class="font-mono text-xs uppercase tracking-[0.2em] text-ink">PX maturity · 2026 targets</p>
-        <p class="font-mono text-[10px] md:text-xs uppercase tracking-[0.18em] text-ink-muted">06 pillars · 8 targets</p>
+        <p class="font-mono text-xs md:text-xs uppercase tracking-[0.18em] text-ink-muted">06 pillars · 8 targets</p>
       </div>
 
       <!-- Six pillar rows -->
@@ -465,11 +342,11 @@ import Base from '../../layouts/Base.astro';
           { num: '05', name: 'Community', target: '90', unit: '%', cap: 'Internal certification', barPct: 90, color: '#9B40C4' },
           { num: '06', name: 'AI', target: '40', unit: '%', cap: 'Task automation', barPct: 40, color: '#E13D0F' },
         ].map((p) => (
-          <div class="grid grid-cols-[80px_1fr_auto] md:grid-cols-[140px_1fr_auto] gap-4 md:gap-8 items-center">
-            <!-- Number + name on one line -->
-            <div class="flex items-baseline gap-2 md:gap-3">
-              <p class="font-mono text-xs md:text-sm tracking-[0.15em] font-semibold" style={`color: ${p.color};`}>{p.num}</p>
-              <p class="font-mono text-[10px] md:text-xs tracking-[0.15em] text-ink uppercase">{p.name}</p>
+          <div class="grid grid-cols-[1fr_auto] md:grid-cols-[140px_1fr_auto] gap-x-4 gap-y-2 md:gap-8 items-center">
+            <!-- Number + name on one line; above the bar on phones -->
+            <div class="col-span-2 md:col-span-1 flex items-baseline gap-2 md:gap-3">
+              <p class={`font-mono text-xs md:text-sm tracking-[0.15em] font-semibold ${p.color === '#9B40C4' ? 'text-purple-read' : 'text-orange-read'}`}>{p.num}</p>
+              <p class="font-mono text-xs md:text-xs tracking-[0.15em] text-ink uppercase">{p.name}</p>
             </div>
 
             <!-- The proportional bar with capability label below -->
@@ -477,7 +354,7 @@ import Base from '../../layouts/Base.astro';
               <!-- Tick reference line (faint, full width) -->
               <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-px bg-ink/[0.08] pointer-events-none"></div>
               <!-- The actual bar -->
-              <div class="relative h-3 md:h-3.5" style={`background: ${p.color}; width: ${p.barPct}%; border-radius: 2px;`}></div>
+              <div class="relative h-3 md:h-3.5" style={`border: 1.5px solid ${p.color}; width: ${p.barPct}%; border-radius: 2px;`}></div>
               <!-- Break-scale indicator for 3x -->
               {p.breakScale && (
                 <div class="absolute right-0 top-0 h-3 md:h-3.5 flex items-center">
@@ -489,13 +366,13 @@ import Base from '../../layouts/Base.astro';
                 </div>
               )}
               <!-- Capability label below the bar -->
-              <p class="font-mono text-[10px] md:text-[11px] tracking-[0.1em] text-ink-muted uppercase mt-2">{p.cap}</p>
+              <p class="font-mono text-xs tracking-[0.1em] text-ink-muted uppercase mt-2">{p.cap}</p>
             </div>
 
             <!-- Big target number, right-aligned, centered on bar -->
             <div class="text-right whitespace-nowrap">
               <span class="font-display text-ink leading-none" style="font-size: clamp(1.5rem, 2.4vw, 2.25rem);">{p.target}</span>
-              <span class="font-display text-orange ml-0.5" style="font-size: clamp(0.875rem, 1.2vw, 1.125rem); letter-spacing: 0.03em;">{p.unit}</span>
+              <span class="font-display text-orange-read ml-0.5" style="font-size: clamp(0.875rem, 1.2vw, 1.125rem); letter-spacing: 0.03em;">{p.unit}</span>
             </div>
           </div>
         ))}
@@ -504,36 +381,33 @@ import Base from '../../layouts/Base.astro';
       <!-- Bottom rule + aggregate strip -->
       <div class="border-t-2 border-ink mt-12 pt-5">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-8 items-baseline">
-          <p class="font-mono text-[10px] md:text-xs uppercase tracking-[0.18em] text-ink-muted">Aggregate metrics</p>
+          <p class="font-mono text-xs md:text-xs uppercase tracking-[0.18em] text-ink-muted">Aggregate metrics</p>
           <div class="flex items-baseline gap-3 justify-between md:justify-start">
-            <p class="font-mono text-[10px] md:text-xs uppercase tracking-[0.15em] text-ink">UX quality</p>
+            <p class="font-mono text-xs md:text-xs uppercase tracking-[0.15em] text-ink">UX quality</p>
             <p class="font-display text-xl md:text-2xl text-ink leading-none">≥ 8.5</p>
           </div>
           <div class="flex items-baseline gap-3 justify-between md:justify-start">
-            <p class="font-mono text-[10px] md:text-xs uppercase tracking-[0.15em] text-ink">Cycle time</p>
+            <p class="font-mono text-xs md:text-xs uppercase tracking-[0.15em] text-ink">Cycle time</p>
             <p class="font-display text-xl md:text-2xl text-ink leading-none">−25%</p>
           </div>
           <div class="flex items-baseline gap-3 justify-between md:justify-end">
-            <p class="font-mono text-[10px] md:text-xs uppercase tracking-[0.15em] text-ink">Evaluable</p>
+            <p class="font-mono text-xs md:text-xs uppercase tracking-[0.15em] text-ink">Evaluable</p>
             <p class="font-display text-xl md:text-2xl text-orange italic leading-none">Yes</p>
           </div>
         </div>
       </div>
     </div>
 
-    <p class="mt-10 text-sm text-ink-muted font-mono max-w-reading">
-      2026 maturity targets, not realized outcomes. The strategy was designed to make Product Experience measurable as a business function.
-    </p>
   </section>
 
   <!-- =============================== -->
-  <!-- What made this executive (3-pillar) -->
+  <!-- What the work required (3-pillar) -->
   <!-- =============================== -->
   <section class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
-      <p class="eyebrow mb-3">What made this executive</p>
+      <p class="eyebrow mb-3">What the work required</p>
       <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-16">
-        Defining a function, not leading work inside one.
+        Defining the function itself.
       </h2>
 
       <div class="pillar-grid">
@@ -615,7 +489,7 @@ import Base from '../../layouts/Base.astro';
           <div class="pillar-meta">
             <p class="eyebrow mb-3">Measurement maturity</p>
             <h3 class="font-display text-3xl text-ink leading-tight">
-              Targets, not just intentions.
+              Targets for every pillar.
             </h3>
           </div>
           <div class="pillar-body">
@@ -643,19 +517,20 @@ import Base from '../../layouts/Base.astro';
       <p class="eyebrow-voice mb-8">The meta-point</p>
 
       <h2 class="font-display text-ink leading-[0.95] tracking-tight mb-12" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">
-        Product Experience can't be defined by discipline boundaries.<br/>
-        <span class="text-orange">It's defined by customer outcomes.</span>
+        Product Experience is
+        <span class="text-orange">defined by customer outcomes.</span>
       </h2>
 
       <div class="max-w-3xl">
         <p class="text-xl text-ink-soft leading-relaxed">
           Understanding. Adoption. Confidence. Loyalty. That gave the team a stronger
           strategic identity, and the company a clearer way to invest in product
-          quality. The work that most differentiates a Sr. Director from a VP isn't
-          choosing a process framework. It's defining the function itself.
+          quality. The work wasn't choosing a process framework. It was defining
+          the function itself.
         </p>
       </div>
     </div>
   </section>
 
+  <CaseClose slug="px-org-strategy" />
 </Base>
