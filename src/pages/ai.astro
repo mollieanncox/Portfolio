@@ -102,7 +102,7 @@ import ContactBand from '../components/ContactBand.astro';
         <div class="pillar-meta">
           <p class="eyebrow mb-3">SOUL.md</p>
           <h3 class="font-display text-3xl text-ink leading-tight">
-            Who she is.
+            The AI's personality, values and decision rights.
           </h3>
         </div>
         <div class="pillar-body">
@@ -134,7 +134,7 @@ import ContactBand from '../components/ContactBand.astro';
         <div class="pillar-meta">
           <p class="eyebrow mb-3">AGENTS.md</p>
           <h3 class="font-display text-3xl text-ink leading-tight">
-            The operating agreement.
+            The rules she works under.
           </h3>
         </div>
         <div class="pillar-body">
@@ -162,7 +162,7 @@ import ContactBand from '../components/ContactBand.astro';
         <div class="pillar-meta">
           <p class="eyebrow-voice mb-3">MEMORY.md</p>
           <h3 class="font-display text-3xl text-ink leading-tight">
-            The persistent brain.
+            What she remembers between sessions.
           </h3>
         </div>
         <div class="pillar-body">
@@ -263,12 +263,14 @@ import ContactBand from '../components/ContactBand.astro';
             <p class="eyebrow mb-2">Layer 01</p>
             <p class="font-display text-2xl text-ink leading-tight">AI as co-founder.</p>
             <p class="text-sm text-ink-muted mt-2">Development</p>
+            <p class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted mt-2">OpenClaw + Claude</p>
           </div>
           <div class="md:col-span-9">
             <p class="text-lg text-ink-soft leading-relaxed mb-4">
-              My AI co-founder runs on OpenClaw plus Anthropic's Claude. Sonnet for execution.
-              Opus for strategy. She has her own GitHub account, her own Linear user, API keys
-              to every production system, QA authority, and deploy access.
+              My AI co-founder builds and ships the product. She has her own GitHub account,
+              her own Linear user, API keys to every production system, QA authority, and deploy
+              access. She runs on OpenClaw plus Anthropic's Claude: Sonnet for execution, Opus
+              for strategy.
             </p>
             <p class="text-lg text-ink-soft leading-relaxed">
               Model split was a deliberate product decision. Opus for strategy is expensive
@@ -291,13 +293,14 @@ import ContactBand from '../components/ContactBand.astro';
               </svg>
             </div>
             <p class="eyebrow mb-2">Layer 02</p>
-            <p class="font-display text-2xl text-ink leading-tight">Claude in the product.</p>
+            <p class="font-display text-2xl text-ink leading-tight">AI inside the product.</p>
             <p class="text-sm text-ink-muted mt-2">Intelligence</p>
+            <p class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted mt-2">Anthropic SDK</p>
           </div>
           <div class="md:col-span-9">
             <p class="text-lg text-ink-soft leading-relaxed mb-4">
-              The Anthropic SDK is a direct production dependency in package.json.
-              Claude isn't just how Course Code was built. It's running inside Course Code.
+              Claude isn't just how Course Code was built. It's running inside Course Code:
+              the Anthropic SDK is a direct production dependency in package.json.
             </p>
             <p class="text-lg text-ink-soft leading-relaxed">
               The data extraction pipeline uses Claude to normalize and structure dress
@@ -321,13 +324,14 @@ import ContactBand from '../components/ContactBand.astro';
               </svg>
             </div>
             <p class="eyebrow mb-2">Layer 03</p>
-            <p class="font-display text-2xl text-ink leading-tight">n8n for operations.</p>
+            <p class="font-display text-2xl text-ink leading-tight">Operations without manual work.</p>
             <p class="text-sm text-ink-muted mt-2">Automation</p>
+            <p class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted mt-2">self-hosted n8n</p>
           </div>
           <div class="md:col-span-9">
             <p class="text-lg text-ink-soft leading-relaxed mb-4">
-              Self-hosted n8n handles the automation layer that keeps the business running
-              without manual intervention. Weekly health reports route from PostHog to Slack.
+              The automation layer keeps the business running without manual intervention,
+              on self-hosted n8n. Weekly health reports route from PostHog to Slack.
               Klaviyo nurture sequences fire on onboarding completion. Linear webhooks
               activate my AI co-founder when I move a ticket.
             </p>
@@ -361,11 +365,11 @@ import ContactBand from '../components/ContactBand.astro';
       <p class="eyebrow mb-6">Six rules</p>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-16">
         {[
-          { num: '01', rule: 'No new cron jobs without explicit approval', why: 'Crons compound. Each one adds a fixed recurring cost forever.' },
-          { num: '02', rule: 'Model split is non-negotiable', why: 'Sonnet for execution. Opus for strategy only. Haiku for fallbacks.' },
-          { num: '03', rule: 'Session hygiene', why: 'New topic, new session. Long sessions compound token burn exponentially.' },
-          { num: '04', rule: 'Subagents for big work', why: 'Coding over 50 lines or deep research gets its own isolated context.' },
-          { num: '05', rule: 'Root file size limits', why: 'Heartbeat files under 1KB. Root files auto-load on every session.' },
+          { num: '01', rule: 'No new scheduled jobs without explicit approval', why: 'Cron jobs compound. Each one adds a fixed recurring cost forever.' },
+          { num: '02', rule: 'The expensive model is for strategy only', why: 'The model split is non-negotiable. Sonnet for execution, Opus for strategy, Haiku for fallbacks.' },
+          { num: '03', rule: 'New topic, new session', why: 'Session hygiene. Long sessions compound token burn exponentially.' },
+          { num: '04', rule: 'Big work gets its own isolated context', why: 'Coding over 50 lines or deep research goes to a subagent.' },
+          { num: '05', rule: 'Keep the always-loaded files small', why: 'Root files auto-load on every session. Heartbeat files stay under 1KB.' },
           { num: '06', rule: 'Archive aggressively', why: 'Done tasks move out of active context. Ship log lives in reference.' },
         ].map((row) => (
           <div class="p-6 md:p-7 bg-cream border border-ink/10 h-full flex flex-col" style="border-radius: 12px;">
