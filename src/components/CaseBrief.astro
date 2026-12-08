@@ -1,7 +1,9 @@
 ---
 // The case in three lines, directly under the hero: what was wrong, what I did,
 // what came of it. Every sentence is lifted from the case study below it.
-// `index` adds one line of jump links to the sections that follow.
+// `index` adds one line of jump links to the sections that follow, and a
+// slim copy of that line that pins under the header once the brief has
+// scrolled away, marking the section being read.
 interface Props {
   problem: string;
   work: string;
@@ -38,3 +40,71 @@ const { problem, work, result, index = [] } = Astro.props;
     )}
   </div>
 </section>
+{index.length > 0 && (
+  <nav class="case-rail" aria-label="Page sections" data-case-rail hidden>
+    <div class="case-rail-inner">
+      <ul data-case-rail-list>
+        {index.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+      <a href="#top" class="case-rail-top">Top <span aria-hidden="true">↑</span></a>
+    </div>
+  </nav>
+)}
+{index.length > 0 && (
+  <script is:inline>
+  (function () {
+    var rail = document.querySelector('[data-case-rail]');
+    var rest = document.querySelector('.case-index');
+    if (!rail || !rest) return;
+    var list = rail.querySelector('[data-case-rail-list]');
+    var links = Array.prototype.slice.call(list.querySelectorAll('a'));
+    // Looked up as the page scrolls: this runs before the sections below exist.
+    var ids = links.map(function (a) { return decodeURIComponent(a.getAttribute('href').slice(1)); });
+    var header = document.querySelector('.site-header');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var shown = false, current = -1, raf = null;
+    rail.hidden = false;
+    rail.inert = true;
+    document.documentElement.classList.add('has-case-rail');
+
+    function update() {
+      raf = null;
+      // The header scrolls away on short screens; then the rail sits at the top.
+      var top = getComputedStyle(header).position === 'fixed' ? header.offsetHeight : 0;
+      var show = rest.getBoundingClientRect().bottom < top;
+      if (show !== shown) {
+        shown = show;
+        rail.classList.toggle('is-shown', show);
+        rail.inert = !show;
+      }
+      if (!show) return;
+      // The section being read: the last one whose start has passed under the rail.
+      var line = top + rail.offsetHeight + 32, now = -1;
+      for (var i = 0; i < ids.length; i++) {
+        var t = document.getElementById(ids[i]);
+        if (t && t.getBoundingClientRect().top <= line) now = i;
+      }
+      // At the foot of the page the last section may never reach the line.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) now = ids.length - 1;
+      if (now === current) return;
+      if (current > -1) links[current].removeAttribute('aria-current');
+      current = now;
+      if (now < 0) return;
+      links[now].setAttribute('aria-current', 'location');
+      // Keep the marked link in view when the line is wider than the screen.
+      var a = links[now];
+      var left = a.offsetLeft - (list.clientWidth - a.offsetWidth) / 2;
+      list.scrollTo({ left: Math.max(0, left), behavior: reduce.matches ? 'auto' : 'smooth' });
+    }
+    function queue() { if (!raf) raf = requestAnimationFrame(update); }
+    list.addEventListener('scroll', function () {
+      list.classList.toggle('is-scrolled', list.scrollLeft > 4);
+    }, { passive: true });
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+  })();
+  </script>
+)}

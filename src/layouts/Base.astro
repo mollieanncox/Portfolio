@@ -312,6 +312,12 @@ const isAbout = path === '/about';
         }
         var vhc = window.innerHeight / 2;
         els.forEach(function (el) {
+          // A piece may ask to hold still on narrow screens, where a drift
+          // would carry it into the copy stacked above it.
+          if (el.dataset.plxFrom && window.innerWidth < parseFloat(el.dataset.plxFrom)) {
+            el.style.transform = el.dataset.rot ? 'rotate(' + el.dataset.rot + 'deg)' : '';
+            return;
+          }
           var r = el.getBoundingClientRect();
           var off = ((r.top + r.height / 2) - vhc) * parseFloat(el.dataset.plx);
           el.style.transform = 'rotate(' + (el.dataset.rot || 0) + 'deg) translateY(' + off.toFixed(1) + 'px)';

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T19:39:55Z",
+  "generatedAt": "2026-12-08T21:35:07Z",
   "title": "Design System: Mollie Cox Portfolio",
   "extensions": {
     "colorMeta": {
@@ -351,8 +351,8 @@
       "name": "Stat",
       "kind": "custom",
       "description": "A figure in the display serif with a monospace caption. Shown here as the homepage stat grid.",
-      "html": "<div class=\"ds-stat-grid\"><div class=\"ds-stat\"><p class=\"ds-stat-num\">94%</p><p class=\"ds-stat-label\">Component adoption · Auxin design system</p></div><div class=\"ds-stat\"><p class=\"ds-stat-num\">$1M</p><p class=\"ds-stat-label\">ARR retained at launch · Branch repositioning</p></div></div>",
-      "css": ".ds-stat-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid #02101D; max-width: 560px; } .ds-stat { padding: 20px 18px 22px; border-bottom: 1px solid rgba(2,16,29,0.15); } .ds-stat + .ds-stat { border-left: 1px solid rgba(2,16,29,0.15); } .ds-stat-num { font-family: 'new-spirit', Georgia, serif; font-weight: 500; font-size: 54px; line-height: 1; color: #02101D; margin: 0; } .ds-stat-label { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(2,16,29,0.5); margin: 8px 0 0; }"
+      "html": "<div class=\"ds-stat-grid\"><a class=\"ds-stat\" href=\"#\"><span class=\"ds-stat-num\">94%</span><span class=\"ds-stat-label\">Component adoption · <span class=\"ds-stat-case\">Auxin, Branch&rsquo;s design system</span></span></a><a class=\"ds-stat\" href=\"#\"><span class=\"ds-stat-num\">$1M</span><span class=\"ds-stat-label\">ARR retained, 3-year renewal · <span class=\"ds-stat-case\">Branch repositioning</span></span></a></div>",
+      "css": ".ds-stat-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid #02101D; max-width: 560px; } .ds-stat { display: block; padding: 20px 18px 22px; border-bottom: 1px solid rgba(2,16,29,0.15); color: #02101D; text-decoration: none; } .ds-stat + .ds-stat { border-left: 1px solid rgba(2,16,29,0.15); } .ds-stat-num { display: block; font-family: 'new-spirit', Georgia, serif; font-weight: 500; font-size: 54px; line-height: 1; } .ds-stat-label { display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #62625A; margin: 8px 0 0; } .ds-stat-case { color: #02101D; text-decoration: underline; text-decoration-color: rgba(2,16,29,0.25); text-underline-offset: 0.4em; } .ds-stat:hover .ds-stat-case { color: #A8290A; text-decoration-color: currentColor; } .ds-stat:focus-visible { outline: 2px solid #E13D0F; outline-offset: -3px; }"
     },
     {
       "name": "Disclosure",
