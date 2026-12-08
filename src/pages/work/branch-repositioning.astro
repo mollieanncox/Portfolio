@@ -3,9 +3,11 @@ import Base from '../../layouts/Base.astro';
 import CaseBrief from '../../components/CaseBrief.astro';
 import CaseClose from '../../components/CaseClose.astro';
 import HeroSteps from '../../components/HeroSteps.astro';
+import { caseBySlug, tabTitle } from '../../data/cases';
+const thisCase = caseBySlug('branch-repositioning');
 ---
 <Base
-  title="Repositioning Branch · Mollie Cox"
+  title={tabTitle(thisCase)}
   description="Led the product and experience strategy behind Branch's public rebrand and website relaunch. Market narrative, voice, architecture, and digital execution."
 >
   <!-- ============================== -->
@@ -27,7 +29,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
         <div class="md:col-span-7">
           <p class="eyebrow-light mb-6">Branch · 2025 to 2026</p>
           <h1 class="font-display text-display-lg text-cream leading-[0.95] tracking-tight">
-            Repositioning a company through web and product narrative<span class="brand-period">.</span>
+            {thisCase.title}<span class="brand-period">.</span>
           </h1>
           <p class="mt-10 text-xl text-cream/80 leading-relaxed max-w-[48ch]">
             Led the product and experience strategy behind a public B2B SaaS rebrand.
@@ -731,5 +733,5 @@ import HeroSteps from '../../components/HeroSteps.astro';
     </div>
   </section>
 
-  <CaseClose slug="branch-repositioning" />
+  <CaseClose slug={thisCase.slug} />
 </Base>

@@ -4,10 +4,12 @@ import CaseBrief from '../../components/CaseBrief.astro';
 import ImageZoom from '../../components/ImageZoom.astro';
 import CaseClose from '../../components/CaseClose.astro';
 import HeroSteps from '../../components/HeroSteps.astro';
+import { caseBySlug, tabTitle } from '../../data/cases';
+const thisCase = caseBySlug('pdlc-redesign');
 ---
 
 <Base
-  title="PDLC Redesign · Mollie Cox"
+  title={tabTitle(thisCase)}
   description="Architecting a four-phase product development lifecycle adopted org-wide across product, design, engineering, and product marketing."
 >
   <!-- ============================== -->
@@ -29,7 +31,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
           <p class="eyebrow-light mb-6">Branch · 2025 to 2026</p>
 
           <h1 class="font-display text-display-lg text-cream leading-[0.95] tracking-tight">
-            Redesigning a product development lifecycle<span class="brand-period">.</span>
+            {thisCase.title}<span class="brand-period">.</span>
           </h1>
 
           <p class="mt-10 text-xl text-cream/80 leading-relaxed max-w-[48ch]">
@@ -270,9 +272,9 @@ import HeroSteps from '../../components/HeroSteps.astro';
           <!-- Stage 04: Analytics? (dashed, faded) -->
           <g>
             <rect x="370" y="100" width="100" height="70" rx="6" fill="#FFFFFF" stroke="#02101D" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
-            <text x="382" y="124" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#02101D" letter-spacing="1.5" opacity="0.7">04?</text>
-            <text x="382" y="146" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#02101D" font-weight="500" opacity="0.7">Analytics</text>
-            <text x="382" y="162" font-family="'new-spirit', Georgia, serif" font-size="12" fill="#5C6770" font-style="italic" opacity="0.5">if remembered</text>
+            <text x="382" y="124" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#62625A" letter-spacing="1.5">04?</text>
+            <text x="382" y="146" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#62625A" font-weight="500">Analytics</text>
+            <text x="382" y="162" font-family="'new-spirit', Georgia, serif" font-size="12" fill="#62625A" font-style="italic">if remembered</text>
           </g>
 
         </svg>
@@ -365,8 +367,8 @@ import HeroSteps from '../../components/HeroSteps.astro';
 
           <!-- Customer proximity standing thread (bottom) -->
           <g>
-            <rect x="10" y="190" width="460" height="20" rx="10" fill="#9B40C4" opacity="0.12" stroke="#9B40C4" stroke-width="1.2" stroke-dasharray="4 3"/>
-            <text x="20" y="204" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#9B40C4" letter-spacing="1.5">CUSTOMER PROXIMITY · STANDING THREAD</text>
+            <rect x="10" y="190" width="460" height="20" rx="10" fill="#9B40C4" opacity="0.08" stroke="#9B40C4" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="20" y="204" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#8F39B8" letter-spacing="1.5">CUSTOMER PROXIMITY · STANDING THREAD</text>
           </g>
         </svg>
 
@@ -763,7 +765,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
           <text x="899" y="258" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#5C6770" font-style="italic">Invest · Iterate · Deprecate</text>
         </g>
 
-        <text x="600" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#5C6770" letter-spacing="1.5" text-anchor="middle" opacity="0.7">LEARNINGS LOOP BACK TO DISCOVER</text>
+        <text x="600" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#62625A" letter-spacing="1.5" text-anchor="middle">LEARNINGS LOOP BACK TO DISCOVER</text>
       </svg>
 
       <!-- Caption under diagram -->
@@ -1036,5 +1038,5 @@ import HeroSteps from '../../components/HeroSteps.astro';
     </div>
   </section>
 
-  <CaseClose slug="pdlc-redesign" />
+  <CaseClose slug={thisCase.slug} />
 </Base>
