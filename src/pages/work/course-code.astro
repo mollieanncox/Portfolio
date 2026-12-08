@@ -121,12 +121,20 @@ import ImageZoom from '../../components/ImageZoom.astro';
     problem="Women face a quiet, universal golf problem: showing up at a new course without knowing the dress code."
     work="Built solo with an AI co-founder, as a deliberate experiment. No Figma. No wireframes. No mocks. Just brief, prompt, judge, ship."
     result="18K+ courses indexed, 5.2K visitors in 30 days, 100% organic growth. Growth is working. Conversion is the next problem."
+    index={[
+      { href: '#product', label: 'Product' },
+      { href: '#experiment', label: 'Experiment' },
+      { href: '#pricing', label: 'Free and Pro' },
+      { href: '#numbers', label: 'Numbers' },
+      { href: '#lessons', label: 'Lessons' },
+      { href: '#next', label: 'Next case' },
+    ]}
   />
 
   <!-- =============================== -->
   <!-- Product screenshot strip -->
   <!-- =============================== -->
-  <section class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
+  <section id="product" class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
       <div class="flex flex-wrap items-baseline justify-between gap-y-4 mb-16">
         <div>
@@ -180,7 +188,7 @@ import ImageZoom from '../../components/ImageZoom.astro';
   <!-- =============================== -->
   <!-- THE EXPERIMENT (the load-bearing thesis) -->
   <!-- =============================== -->
-  <section class="bg-ink text-cream py-24 md:py-32">
+  <section id="experiment" class="bg-ink text-cream py-24 md:py-32">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
       <p class="eyebrow-light mb-6">The experiment</p>
       <h2 class="font-display text-cream leading-[1.0] tracking-tight max-w-[24ch] mb-12" style="font-size: clamp(2rem, 6vw, 5.5rem);">
@@ -333,15 +341,11 @@ import ImageZoom from '../../components/ImageZoom.astro';
           intent directly into code. The defenses become unnecessary. The
           irreducible part of the work steps forward.
         </p>
-        <p class="text-xl text-ink-soft leading-relaxed mb-6">
+        <p class="text-xl text-ink-soft leading-relaxed">
           Every prompt landed because the brief was tight. Every output shipped
           because I rejected the ninety-nine that were not good enough. Every
           screen I kept earned its spot against three I threw out. AI gave me
           execution at the speed of one. Taste did the rest.
-        </p>
-        <p class="text-xl text-ink leading-relaxed font-display">
-          The new workflow does not make designers less important. It makes us
-          more important. The work that is left is the hardest work designers do.
         </p>
       </div>
     </div>
@@ -476,7 +480,7 @@ import ImageZoom from '../../components/ImageZoom.astro';
   <!-- =============================== -->
   <!-- Free vs Pro -->
   <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+  <section id="pricing" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <p class="eyebrow mb-3">Free + Pro</p>
     <h2 class="font-display text-display-md text-ink leading-tight max-w-[24ch] mb-16">
       Utility for everyone, intelligence for Pro.
@@ -548,35 +552,51 @@ import ImageZoom from '../../components/ImageZoom.astro';
       <h2 class="font-display text-display-md text-ink leading-tight max-w-[22ch] mb-16">
         Modern, fast, and AI-native at every layer.
       </h2>
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <dl class="ledger">
         {[
-          { name: 'Next.js 16', cat: 'frontend', desc: 'React 19, TypeScript' },
-          { name: 'Tailwind CSS 4', cat: 'frontend', desc: 'Design tokens, utilities' },
-          { name: 'Vercel', cat: 'frontend', desc: 'Auto-deploy under 2 min' },
-          { name: 'Supabase', cat: 'backend', desc: 'Postgres + Auth + RLS' },
-          { name: 'Stripe', cat: 'backend', desc: 'Pro plan, trial, webhooks' },
-          { name: 'PostHog', cat: 'backend', desc: 'Behavioral analytics' },
-          { name: 'Sentry', cat: 'backend', desc: 'Error monitoring' },
-          { name: 'Klaviyo', cat: 'backend', desc: '4-email nurture sequence' },
-          { name: 'OpenClaw + Claude', cat: 'ai', desc: 'AI co-founder runtime' },
-          { name: '@anthropic-ai/sdk', cat: 'ai', desc: 'Production dependency' },
-          { name: 'Linear', cat: 'ops', desc: 'Source of truth for work' },
-          { name: 'n8n', cat: 'ops', desc: 'Self-hosted automation' },
-        ].map((tool) => (
-          <div class="tool-card">
-            <p class="font-mono text-xs uppercase tracking-[0.15em] text-ink-muted mb-3">{{ frontend: 'Frontend', backend: 'Backend / data', ai: 'AI', ops: 'Ops' }[tool.cat]}</p>
-            <p class="font-display text-lg text-ink leading-tight mb-1">{tool.name}</p>
-            <p class="text-sm text-ink-soft">{tool.desc}</p>
+          { cat: 'Frontend', tools: [
+            { name: 'Next.js 16', desc: 'React 19, TypeScript' },
+            { name: 'Tailwind CSS 4', desc: 'Design tokens, utilities' },
+            { name: 'Vercel', desc: 'Auto-deploy under 2 min' },
+          ] },
+          { cat: 'Backend / data', tools: [
+            { name: 'Supabase', desc: 'Postgres + Auth + RLS' },
+            { name: 'Stripe', desc: 'Pro plan, trial, webhooks' },
+            { name: 'PostHog', desc: 'Behavioral analytics' },
+            { name: 'Sentry', desc: 'Error monitoring' },
+            { name: 'Klaviyo', desc: '4-email nurture sequence' },
+          ] },
+          { cat: 'AI', tools: [
+            { name: 'OpenClaw + Claude', desc: 'AI co-founder runtime' },
+            { name: '@anthropic-ai/sdk', desc: 'Production dependency' },
+          ] },
+          { cat: 'Ops', tools: [
+            { name: 'Linear', desc: 'Source of truth for work' },
+            { name: 'n8n', desc: 'Self-hosted automation' },
+          ] },
+        ].map((group) => (
+          <div class="ledger-row">
+            <dt class="ledger-label">{group.cat}</dt>
+            <dd>
+              <ul class="stack-list">
+                {group.tools.map((tool) => (
+                  <li>
+                    <span class="font-mono text-sm text-ink">{tool.name}</span>
+                    <span class="text-sm text-ink-soft">{tool.desc}</span>
+                  </li>
+                ))}
+              </ul>
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
     </div>
   </section>
 
   <!-- =============================== -->
   <!-- The numbers (Growth · Acquisition · Conversion · honest framing) -->
   <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+  <section id="numbers" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <p class="eyebrow mb-3">The numbers</p>
     <h2 class="font-display text-display-md text-ink leading-tight max-w-[24ch] mb-16">
       Growth is working. Conversion is the next problem<span class="text-orange">.</span>
@@ -728,7 +748,7 @@ import ImageZoom from '../../components/ImageZoom.astro';
   <!-- =============================== -->
   <!-- Lessons: 3 cards with unique linocut icons -->
   <!-- =============================== -->
-  <section class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
+  <section id="lessons" class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
       <p class="eyebrow mb-3">What the experiment taught</p>
       <h2 class="font-display text-display-md text-ink leading-tight max-w-[30ch] mb-16">
@@ -825,7 +845,7 @@ import ImageZoom from '../../components/ImageZoom.astro';
   <!-- =============================== -->
   <!-- Meta-point with purple integration -->
   <!-- =============================== -->
-  <section class="grid-backdrop overflow-hidden border-b border-ink/10">
+  <section id="meta" class="grid-backdrop overflow-hidden border-b border-ink/10">
     <div class="grid-backdrop-band-top"></div>
     <div class="grid-backdrop-band-bottom"></div>
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-28 md:py-36 relative z-10">

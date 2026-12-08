@@ -87,6 +87,13 @@ import HeroSteps from '../../components/HeroSteps.astro';
     problem="The function already extended well beyond traditional product design. Without a clear strategy, that breadth looked like a collection of responsibilities rather than a coherent function."
     work="Defined what the function does: its scope, its outcomes, and its place in the broader product org. Six pillars under one North Star, each with measurable targets."
     result="Operating model adopted. The team got a shared language for priorities and tradeoffs, and the company a clearer way to invest in product quality."
+    index={[
+      { href: '#problem', label: 'Problem' },
+      { href: '#framework', label: 'Framework' },
+      { href: '#targets', label: 'Targets' },
+      { href: '#required', label: 'What it required' },
+      { href: '#next', label: 'Next case' },
+    ]}
   />
 
   <!-- =============================== -->
@@ -111,7 +118,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
   <!-- =============================== -->
   <!-- The problem -->
   <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+  <section id="problem" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <div class="grid md:grid-cols-12 gap-8 md:gap-16">
       <div class="md:col-span-4">
         <p class="eyebrow mb-3">The problem</p>
@@ -176,7 +183,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
   <!-- =============================== -->
   <!-- THE SIX PILLARS - visual grid -->
   <!-- =============================== -->
-  <section class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
+  <section id="framework" class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
       <p class="eyebrow mb-3">The framework</p>
       <h2 class="font-display text-display-md text-ink leading-tight max-w-[24ch] mb-16">
@@ -322,7 +329,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
   <!-- =============================== -->
   <!-- MATURITY TARGETS BOARD (modular typographic system) -->
   <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+  <section id="targets" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <p class="eyebrow mb-3">Maturity targets board</p>
     <h2 class="font-display text-display-md text-ink leading-tight max-w-[26ch] mb-12">
       Measurable as a business function.
@@ -407,7 +414,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
   <!-- =============================== -->
   <!-- What the work required (3-pillar) -->
   <!-- =============================== -->
-  <section class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
+  <section id="required" class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
       <p class="eyebrow mb-3">What the work required</p>
       <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-16">
@@ -514,7 +521,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
   <!-- =============================== -->
   <!-- Meta-point -->
   <!-- =============================== -->
-  <section class="grid-backdrop overflow-hidden border-b border-ink/10">
+  <section id="meta" class="grid-backdrop overflow-hidden border-b border-ink/10">
     <div class="grid-backdrop-band-top"></div>
     <div class="grid-backdrop-band-bottom"></div>
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-28 md:py-36 relative z-10">

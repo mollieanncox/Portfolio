@@ -367,6 +367,113 @@
     text-wrap: pretty;
   }
 
+  /* The line under the brief: where the page goes, as jump links. */
+  .case-index {
+    @apply flex flex-wrap items-baseline gap-x-7 font-mono text-xs uppercase tracking-[0.15em];
+    margin-top: 2.5rem;
+    border-top: 1px solid rgba(2, 16, 29, 0.15);
+    padding-top: 0.5rem;
+  }
+  .case-index-label { @apply text-ink-muted py-3; }
+  .case-index ul { @apply flex flex-wrap gap-x-7; list-style: none; margin: 0; padding: 0; }
+  .case-index a {
+    @apply inline-flex items-center text-ink;
+    min-height: 44px;
+    text-decoration: underline;
+    text-decoration-color: rgba(2, 16, 29, 0.25);
+    text-underline-offset: 0.4em;
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+  .case-index a:hover {
+    color: var(--orange-text);
+    text-decoration-color: currentColor;
+  }
+
+  /* ============================================================
+     LEDGER ROWS
+     An inventory as ruled rows instead of a grid of cards: a mono
+     label in the margin, then the entry. An Ink rule opens the
+     ledger; hairlines divide the rows.
+     ============================================================ */
+
+  .ledger {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid #02101D;
+  }
+  .ledger-row {
+    @apply grid gap-x-10 gap-y-2;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid rgba(2, 16, 29, 0.15);
+  }
+  @media (min-width: 768px) {
+    .ledger-row {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      align-items: baseline;
+    }
+    /* label, a name column, then the note */
+    .ledger-row.is-three { grid-template-columns: 11rem minmax(0, 19rem) minmax(0, 1fr); }
+    /* label, the entry, then a short status at the right edge */
+    .ledger-row.is-status { grid-template-columns: 15rem minmax(0, 1fr) auto; }
+    /* a serif name in the margin, then the note */
+    .ledger-row.is-named { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); }
+  }
+  .ledger-label { @apply font-mono text-xs uppercase tracking-[0.15em] text-ink-muted; }
+  .ledger-name { @apply font-display text-xl text-ink leading-tight; }
+  .ledger-note {
+    @apply text-base text-ink-soft leading-relaxed;
+    max-width: 64ch;
+    text-wrap: pretty;
+  }
+  /* several entries under one label */
+  .ledger-items { @apply grid gap-y-4; list-style: none; margin: 0; padding: 0; }
+  .ledger-items > li { @apply grid gap-x-10 gap-y-1; }
+  @media (min-width: 1024px) {
+    .ledger-items > li { grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); align-items: baseline; }
+  }
+
+  /* ============================================================
+     DISCLOSURE
+     Detail a first reader can skip, one press away. A ledger row
+     that opens: serif title, a drawn plus that turns to a minus.
+     ============================================================ */
+
+  .disclosure {
+    border-top: 2px solid #02101D;
+    border-bottom: 1px solid rgba(2, 16, 29, 0.15);
+  }
+  .disclosure > summary {
+    @apply flex items-center justify-between gap-6 cursor-pointer;
+    list-style: none;
+    padding-block: 1.25rem;
+    min-height: 44px;
+  }
+  .disclosure > summary::-webkit-details-marker { display: none; }
+  .disclosure-title { @apply font-display text-2xl text-ink leading-tight; }
+  .disclosure > summary:hover .disclosure-title { color: var(--orange-text); }
+  .disclosure-mark {
+    position: relative;
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .disclosure-mark::before,
+  .disclosure-mark::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(50% - 1px);
+    height: 2px;
+    background: #02101D;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .disclosure-mark::after { transform: rotate(90deg); }
+  .disclosure[open] .disclosure-mark::after { transform: rotate(0deg); }
+  .disclosure > .ledger { border-top: 1px solid rgba(2, 16, 29, 0.15); }
+  .disclosure > .ledger > .ledger-row:last-child { border-bottom: 0; }
+
   /* ============================================================
      PILL BUTTONS
      Ink for the contact action, a hairline ghost for the quiet one.
@@ -625,14 +732,17 @@
   }
 
   /* ============================================================
-     TECH STACK TOOL CARDS
+     TECH STACK
      ============================================================ */
 
-  .tool-card {
-    @apply p-5;
-    border-radius: 12px;
-    border: 1px solid rgba(2, 16, 29, 0.14);
+  /* Tools under one ledger label: name in mono, what it does beside it. */
+  .stack-list {
+    @apply grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3;
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
+  .stack-list > li { @apply flex flex-col gap-0.5; }
 
 
   /* ============================================================
