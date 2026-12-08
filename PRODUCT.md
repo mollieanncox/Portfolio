@@ -46,11 +46,11 @@ The claim a neighboring portfolio could not truthfully copy is the pairing: exec
 
 **Pages**
 
-- Home: hero, Course Code feature, recognition, four showcase case studies, three operating-model case studies, AI operating model teaser, Bounce, beliefs, About preview.
+- Home: hero, four showcase case studies, three operating-model case studies, Course Code feature, Bounce with links on to speaking and teaching, About preview, contact.
 - Case studies under `/work`: Auxin design system, Course Code, Branch repositioning, Linear migration, PDLC redesign, PX org strategy, Inner Circle.
 - `/ai`: the AI operating model.
 - `/teaching`: teaching and mentoring.
-- `/about`: leadership threads, career history, testimonials.
+- `/about`: leadership threads, four convictions, career history, testimonials.
 
 **Technical**
 

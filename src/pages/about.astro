@@ -63,6 +63,25 @@ const workHistory = [
     note: 'Fintech options trading platform. Brand, growth, and product marketing.',
   },
 ];
+// Convictions, shown as ledger rows under "How I lead".
+const beliefs = [
+  {
+    title: 'Personal preference is a hypothesis',
+    body: 'Design decisions live or die on evidence. Personal taste is a starting hypothesis, never a conclusion.',
+  },
+  {
+    title: 'Test early, test often',
+    body: 'The feedback loop is the work. Get users in front of decisions before they harden. Iterate. Test again.',
+  },
+  {
+    title: 'Roadmap is a capital allocation document',
+    body: 'Every line on a roadmap is a bet on what matters most. Make those bets explicit, defensible, and measurable.',
+  },
+  {
+    title: 'Live in the now, build for the future',
+    body: 'Solve for the situation in front of you, but build with scalability in mind. Relevant today, extendable tomorrow.',
+  },
+];
 ---
 <Base title="About · Mollie Cox" description="Twenty years building, scaling, and leading design organizations across enterprise SaaS, fintech, and consumer. Career history, education, speaking, and how to get in touch.">
   <!-- ============================== -->
@@ -268,6 +287,22 @@ const workHistory = [
         </p>
       </div>
     </div>
+
+    <!-- Convictions: plain type on ruled rows -->
+    <div class="mt-24 md:mt-32">
+      <p class="eyebrow mb-3">Things I believe</p>
+      <h2 class="font-display text-display-md text-ink leading-tight max-w-[26ch] mb-12">
+        A short list of convictions about how good work gets made.
+      </h2>
+      <ul class="ledger">
+        {beliefs.map((b) => (
+          <li class="ledger-row is-named">
+            <p class="ledger-name">{b.title}.</p>
+            <p class="ledger-note">{b.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
   </section>
   <!-- ============================== -->
   <!-- Where I've been -->
@@ -323,7 +358,7 @@ const workHistory = [
         </div>
       </div>
       <div>
-        <p class="eyebrow mb-3">Speaking, teaching, writing</p>
+        <p id="speaking" class="eyebrow mb-3">Speaking, teaching, writing</p>
         <h2 class="font-display text-display-md text-ink leading-tight mb-10">
           A platform for the field.
         </h2>

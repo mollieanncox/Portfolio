@@ -9,7 +9,6 @@ colors:
   crayon-purple: "#9B40C4"
   crayon-purple-read: "#8F39B8"
   crayon-purple-light: "#C896E0"
-  crayon-wash: "#F0E5F8"
   cream: "#F4EFE5"
   cream-warm: "#EBE3D2"
   ink: "#02101D"
@@ -81,14 +80,6 @@ components:
     padding: "8px 20px"
   button-contact-hover:
     backgroundColor: "{colors.signal-orange-deep}"
-  button-voice:
-    backgroundColor: "{colors.crayon-purple}"
-    textColor: "{colors.cream}"
-    typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    padding: "12px 24px"
-  button-voice-hover:
-    backgroundColor: "{colors.signal-orange-deep}"
   button-ghost:
     textColor: "{colors.ink}"
     typography: "{typography.label}"
@@ -124,9 +115,6 @@ components:
   eyebrow-voice:
     textColor: "{colors.crayon-purple-read}"
     typography: "{typography.label}"
-  belief-card:
-    backgroundColor: "{colors.cream}"
-    rounded: "{rounded.sm}"
   lesson-card:
     backgroundColor: "{colors.cream}"
     rounded: "{rounded.lg}"
@@ -139,11 +127,6 @@ components:
     rounded: "{rounded.showcase}"
     width: "clamp(320px, 78vw, 460px)"
     height: "min(27rem, 100dvh - header - 1.5rem)"
-  voice-band:
-    backgroundColor: "{colors.crayon-wash}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.frame}"
-    padding: "clamp(28px, 5vw, 72px)"
 ---
 
 # Design System: Mollie Cox Portfolio
@@ -171,14 +154,13 @@ The feel is precise and editorial. Components read as typeset parts of a documen
 A warm paper-and-ink base carrying two annotation colors, one leading and one answering.
 
 ### Primary
-- **Signal Orange** (#E13D0F): The first pen at display size. It sets the full stop after a headline, the phrase a headline turns on, pull quotes at 24px and up, diagram fills, the nav underline and belief card borders. Against Cream it reaches 3.76:1, enough for large type and marks, not for small text. Tailwind name: `orange`.
+- **Signal Orange** (#E13D0F): The first pen at display size. It sets the full stop after a headline, the phrase a headline turns on, pull quotes at 24px and up, diagram fills and the nav underline. Against Cream it reaches 3.76:1, enough for large type and marks, not for small text. Tailwind name: `orange`.
 - **Signal Orange Deep** (#A8290A): The first pen at reading size. Every eyebrow, label and inline word in orange under 24px is set in it on paper (6.1:1 on Cream), and it is the ground of primary buttons, badges and text selection, where Cream text sits on it at the same ratio. Tailwind name: `orange-deep`.
 - **Signal Orange Soft** (#F5806A): The same pen on Ink. Eyebrows and small orange labels on dark grounds take it (7.5:1). Tailwind name: `orange-soft`.
 - **Signal Orange Press** (#8C2108): The hover ground of primary buttons. Tailwind name: `orange-press`.
 
 ### Secondary
-- **Crayon Purple** (#9B40C4): The second pen. On the homepage it is the author's voice: the italic word in the hero, the voice eyebrow, the voice band and its button. Inside case studies and inner pages it also paces a sequence: the middle label in a row of three, alternate cards in a set, the second station in a diagram. Purple text under 24px steps down to #8F39B8 on paper and up to #C896E0 on Ink.
-- **Crayon Wash** (#F0E5F8): The pale lavender ground of the voice band, the single section on the homepage that speaks in the first person about method.
+- **Crayon Purple** (#9B40C4): The second pen. On the homepage it is the author's voice: the italic word in the hero and the voice eyebrow. Inside case studies and inner pages it also paces a sequence: the middle label in a row of three, alternate cards in a set, the second station in a diagram. Purple text under 24px steps down to #8F39B8 on paper and up to #C896E0 on Ink.
 
 ### Tertiary
 - **Navy** (#062E5C), **Taupe** (#7A6A4F) and **Slate** (#5C6770): Diagram colors. They fill and stroke the hand-drawn diagrams and icons inside case studies, and color the number that keys a diagram station to its caption. They do not color running text, buttons or page grounds. Where Taupe sets a key number or label under 24px it steps to its reading value, #6B5C43. Diagram boxes may be filled white so they lift off the paper.
@@ -188,7 +170,7 @@ A warm paper-and-ink base carrying two annotation colors, one leading and one an
 - **Cream Warm** (#EBE3D2): A slightly deeper paper for comparison panels and quiet insets.
 - **Ink** (#02101D): Near-black navy. Headlines, the Contact button, the footer and every case study hero ground.
 - **Ink Soft** (#1F2A37): Body copy and resting nav links.
-- **Ink Muted** (#62625A): Monospace captions under figures and other metadata. It holds 4.5:1 on Cream, Cream Warm and Crayon Wash.
+- **Ink Muted** (#62625A): Monospace captions under figures and other metadata. It holds 4.5:1 on Cream and Cream Warm.
 
 Hairlines are Ink at low opacity, not a separate gray: 10% under the header, 10% between rows and around cards, 15% inside the stat grid.
 
@@ -254,23 +236,22 @@ The page is flat, like paper. Sections are separated by ground color and hairlin
 
 ## Shapes
 
-Three corner families, each tied to a kind of thing. Actions are full pills (999px). Artifacts and panels are softly rounded: 12px for small inset cards, 16px for lesson cards, 18px for screenshot frames and bands, 20px for showcase cards. Ledger elements stay nearly square: belief cards take a 2px corner, and the stat grid and list rows have none.
+Three corner families, each tied to a kind of thing. Actions are full pills (999px). Artifacts and panels are softly rounded: 12px for small inset cards, 16px for lesson cards, 18px for screenshot frames and bands, 20px for showcase cards. Ledger elements stay square: the stat grid, ledger rows, disclosures and list rows have no corner at all.
 
-Borders are hairlines in Ink at 10%. Two things break that on purpose: the stat grid opens with a solid 2px Ink rule, and belief cards carry a 2px Signal Orange border at half strength.
+Borders are hairlines in Ink at 10%. One thing breaks that on purpose: the stat grid, ledgers and disclosures open with a solid 2px Ink rule.
 
 Icons are drawn like linocuts: chunky, slightly imperfect, mixing a Signal Orange fill with a 3px Ink stroke. They stand alone at 52px with no box behind them.
 
 ## Components
 
 ### Buttons
-- **Shape:** Full pill (999px). Text is the Label style at 0.15em tracking, usually ending in an arrow. Every pill is the shared `.btn-pill` with one variant class (primary, ink, ghost, ghost on Ink, voice) and is at least 44px tall; no page sets its own pill.
+- **Shape:** Full pill (999px). Text is the Label style at 0.15em tracking, usually ending in an arrow. Every pill is the shared `.btn-pill` with one variant class (primary, ink, ghost, ghost on Ink) and is at least 44px tall; no page sets its own pill.
 - **Primary:** Signal Orange Deep ground, Cream text, 12px by 24px padding. Hover deepens to Signal Orange Press.
 - **Contact:** Ink ground, Cream text, 8px by 20px padding. It sits in the header on every page and jumps to that page's contact block, where the address is written out; it never opens a mail app itself. Its ↓ says the jump stays on the page. Hover turns it Signal Orange Deep.
-- **Voice:** Crayon Purple ground, Cream text. Used once, on the voice band. Hover turns it Signal Orange Deep.
 - **Ghost:** No ground, a 1px border at 30% of the text color. Ink on cream, Cream on ink. Hover turns both border and text orange.
 - **Text link:** Label style in Ink with a hairline underline. Hover turns it the orange reading pen: Signal Orange Deep on paper, Signal Orange Soft on Ink. Every link or button that turns orange on hover follows the same step.
 - **Contact pills:** The pair that closes every page. An Ink pill, "Write an email", beside a ghost pill, "Copy address". Both are 44px tall. Hover turns the Ink pill Signal Orange Deep and the ghost pill's border and text Signal Orange Deep.
-- **Focus:** Every control takes a 2px Signal Orange ring, set 3px off its edge, when reached by keyboard. The Voice button's ring is Crayon Purple.
+- **Focus:** Every control takes a 2px Signal Orange ring, set 3px off its edge, when reached by keyboard.
 
 All color changes take 200ms.
 
@@ -284,12 +265,10 @@ All color changes take 200ms.
 - **On ink:** Figures turn Cream and captions drop to Cream at 60% or 70%.
 
 ### Cards / Containers
-- **Belief card:** Cream ground, 2px corner, 2px Signal Orange border at 50%. Hover strengthens the border to 90% and lifts the card 2px. Holds a linocut icon, a numbered title and a short body.
 - **Lesson card:** Cream ground, 16px corner, hairline border, 32px padding that widens to 40px. The workhorse container inside case studies.
 - **Screenshot frame:** 18px corner, hairline border, the screenshot shadow, and a centered monospace caption beneath.
 - **Testimonial:** Someone else's words in upright body text, Ink Soft, never italic. Either a hairline opens the quote or a hairline divides it from its attribution: the name in New Spirit, the role in the orange reading pen. No colored side stripe.
 - **Pillar grid:** Three parallel columns, each a linocut icon, a label, a serif heading and a short body, closed by a hairline. From 768px the columns share their rows, so the closing hairlines sit on one line across the grid whatever the length of each body. The middle column may carry a pull quote beneath it. Used when three things really are parallel: question, method, recommendation.
-- **Voice band:** Crayon Wash ground, 18px corner, padding of clamp(28px, 5vw, 72px), with a Crayon Purple hairline dividing copy from figures.
 
 ### Navigation
 - **Header:** Fixed, opaque Cream with a 10% Ink hairline beneath, so it never greys over a dark section. Its height is one value, `--header-h` (85px on phones, 73px from 768px), and the page begins exactly beneath it, so no Cream shows between the header and a dark hero. On touch screens every header link has a tap area at least 44px tall. When the viewport is under 500px tall, as on a phone held sideways, the header scrolls away with the page and heroes start 32px from the top. The name sits left in New Spirit with its orange full stop. A "Skip to content" pill is the first Tab stop and shows only when focused.
@@ -333,10 +312,13 @@ One full-screen Ink dialog for every "view at full size" thumbnail. The image op
 A 16:9 Ink frame with a 16px corner. It holds a still from the video under a Cream play disc with an Ink triangle; the disc turns Signal Orange Deep on hover. The player loads in place only when the still is pressed, so nothing is fetched from the video host before then. Beneath, the caption sits left and a "Watch on YouTube ↗" text link sits right. Without scripts, or when the player is blocked, the still is a plain link to the video.
 
 ### Ledger Rows
-An inventory set as ruled rows instead of a grid of cards. A 2px Ink rule opens the ledger and an Ink hairline closes each row. From 768px a row is two or three columns on one baseline: a monospace label in Ink Muted in an 11rem margin (a group, a period, a number), a serif name at 1.25rem, and a note in body copy held to 64 characters. In a three-column row the note sits under the name until 1024px, then takes its own column. Below 768px the parts stack. Variants: a row with a status pill at the right for the Linear scorecard (HIT is a Signal Orange Deep pill, PARTIAL an Ink outline, so the two differ by shape as well as color), a row whose label column holds a named entry, and a row that groups several entries under one label, as the Auxin artifacts and the Course Code stack do. Used for the career history on About, the cost rules on the AI page, and the lessons and decisions on Linear and Branch. Rows are not controls and do not respond to hover.
+An inventory set as ruled rows instead of a grid of cards. A 2px Ink rule opens the ledger and an Ink hairline closes each row. From 768px a row is two or three columns on one baseline: a monospace label in Ink Muted in an 11rem margin (a group, a period, a number), a serif name at 1.25rem, and a note in body copy held to 64 characters. In a three-column row the note sits under the name until 1024px, then takes its own column. Below 768px the parts stack. Variants: a row with a status pill at the right for the Linear scorecard (HIT is a Signal Orange Deep pill, PARTIAL an Ink outline, so the two differ by shape as well as color), a row whose label column holds a named entry, and a row that groups several entries under one label, as the Auxin artifacts and the Course Code stack do. Used for the career history and the four convictions on About, the cost rules on the AI page, and the lessons and decisions on Linear and Branch. Rows are not controls and do not respond to hover.
 
 ### Disclosure
-Supporting detail that a reader may skip sits behind a native disclosure: a 2px Ink rule, a serif title at 1.5rem, and a drawn plus at the right that closes to a minus when open. The whole summary row is the control, at least 44px tall, and it takes the standard focus ring. Used once, for the six cost rules on the AI page. The headline result stays outside it.
+Supporting detail that a reader may skip sits behind a native disclosure: a 2px Ink rule, a serif title at 1.5rem, and a drawn plus at the right that closes to a minus when open. The whole summary row is the control, at least 44px tall, and it takes the standard focus ring. A title may carry one monospace label saying what is inside; it sits at the far end of a wide row and drops under the title on a narrow one. The body is either a ledger or, for anything longer, a padded block under a hairline. Several disclosures in a row share their rules as a stack: one 2px rule on top, hairlines between. Used for the six cost rules on the AI page, and on the Auxin, Course Code, Inner Circle and Branch case studies under an "In detail" eyebrow, where method steps, tool stacks and artefact lists sit one press away. The problem, the proof, the results and the closing point always stay outside it. A link to a folded row, or to anything inside one, opens it on arrival.
+
+### Episode Rows
+A ledger row for something that plays. The serif title is a link out to the episode, and a monospace control at the right, "Show player", fetches the player into the row beneath the title; pressing it again removes it. Nothing from a third party loads or takes focus until it is asked for, and without scripting the control is absent and the title link still works. Below 480px the control sits under the title. Used for the three Bounce episodes on the homepage.
 
 ### Ledger Facts
 A definition list set as ledger rows: a monospace label in a fixed left column, the value in body copy at 1.125rem, an Ink hairline above each row. Used under the homepage statement for role, scope and founder facts.
@@ -358,7 +340,7 @@ Used for the operating model work. A full-width row opened by a hairline that tu
 - **Do** use Crayon Purple as the second pen: the author's voice on the homepage, the alternate label or mark in a sequence elsewhere.
 - **Do** open every case study with the three-column brief and its section index, and close it with the next case and the contact pills.
 - **Do** set an inventory of three or more like items as ledger rows, and say a thing on one page only: the AI page carries the operating model, the Course Code case carries the experiment.
-- **Do** ring keyboard focus in Signal Orange, 2px wide and 3px off the element. The voice button takes a Crayon Purple ring.
+- **Do** ring keyboard focus in Signal Orange, 2px wide and 3px off the element.
 - **Do** gate every movement behind the visitor's motion preference.
 
 ### Don't:

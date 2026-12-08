@@ -65,23 +65,11 @@ const operatingWork = [
   },
 ];
 
-const beliefs = [
-  {
-    title: 'Personal preference is a hypothesis',
-    body: 'Design decisions live or die on evidence. Personal taste is a starting hypothesis, never a conclusion.',
-  },
-  {
-    title: 'Test early, test often',
-    body: 'The feedback loop is the work. Get users in front of decisions before they harden. Iterate. Test again.',
-  },
-  {
-    title: 'Roadmap is a capital allocation document',
-    body: 'Every line on a roadmap is a bet on what matters most. Make those bets explicit, defensible, and measurable.',
-  },
-  {
-    title: 'Live in the now, build for the future',
-    body: 'Solve for the situation in front of you, but build with scalability in mind. Relevant today, extendable tomorrow.',
-  },
+// Bounce episodes shown on Home. The player for one loads only when its row is pressed.
+const bounceEpisodes = [
+  { id: '38SgLFucJ0AXv2PCGiBWVR', title: 'Beyond Figma: Soft Skills over Software' },
+  { id: '7KegJOqD6572O2pQsBlMfC', title: 'Take Control of Your Career: Get Off the Couch' },
+  { id: '6VMhAiNHQ6uC1dY5oCaBc0', title: 'Work Self vs. Authentic Self: Finding Balance' },
 ];
 ---
 <Base title="Mollie Cox · Product & Design Leader · AI-Native Founder">
@@ -452,7 +440,6 @@ const beliefs = [
             A live consumer product, built solo with an AI co-founder<span class="brand-period">.</span>
           </h2>
           <p class="text-xl text-cream/80 leading-relaxed max-w-[48ch] mb-10">
-            By May 2026: 18K+ golf courses indexed. 5.2K visitors in 30 days. 100% organic growth.
             A deliberate experiment in what AI collapses and what taste protects.
           </p>
           <div class="flex flex-wrap gap-4">
@@ -513,89 +500,19 @@ const beliefs = [
               <p class="font-mono text-xs uppercase tracking-[0.15em] text-cream/60 mt-2 leading-tight">Growth, month over month</p>
             </div>
           </div>
-          <p class="font-mono text-xs uppercase tracking-[0.15em] text-cream/70 mt-6">Snapshot, May 2026</p>
+          <p class="font-mono text-xs uppercase tracking-[0.15em] text-cream/70 mt-6">Snapshot, May 2026&nbsp;· 100% organic growth</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===================== -->
-  <!-- Recognition row -->
+  <!-- Bounce, then speaking and teaching: the secondary audiences, in one section.
+       Episodes are named rows. A player is fetched only when a row asks for it. -->
   <!-- ===================== -->
-  <section class="border-b border-ink/10 bg-cream-warm/40">
-    <div class="max-w-7xl mx-auto px-6 md:px-10 py-20">
-      <p class="eyebrow mb-8">Also</p>
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 md:gap-12 items-start">
-        <div>
-          <a href="/work/course-code" class="font-display text-xl text-ink leading-tight border-b border-ink/25 hover:text-orange-deep hover:border-orange-deep tap-pad">Course Code</a>
-          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-[0.18em]">Founder&nbsp;· 2026 to present</p>
-        </div>
-        <div>
-          <a href="https://open.spotify.com/show/6uE0yn2odzLyV3qyo7jVAP" target="_blank" rel="noopener" class="font-display text-xl text-ink leading-tight border-b border-ink/25 hover:text-orange-deep hover:border-orange-deep tap-pad">Bounce Podcast <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
-          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-[0.18em]">Co-host&nbsp;· 2024 to present</p>
-        </div>
-        <div>
-          <p class="font-display text-xl text-ink leading-tight">Speaking</p>
-          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-[0.18em]">Convey UX&nbsp;· LWT Summit&nbsp;· NebraskaCode</p>
-        </div>
-        <div>
-          <a href="/teaching" class="font-display text-xl text-ink leading-tight border-b border-ink/25 hover:text-orange-deep hover:border-orange-deep tap-pad">UNL</a>
-          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-[0.18em]">Adjunct&nbsp;· 2013 to present</p>
-        </div>
-        <div>
-          <a href="/teaching" class="font-display text-xl text-ink leading-tight border-b border-ink/25 hover:text-orange-deep hover:border-orange-deep tap-pad">Maven</a>
-          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-[0.18em]">Instructor&nbsp;· Since 2025</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== -->
-  <!-- AI Operating Model block -->
-  <!-- ===================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-    <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center" style="background: #F0E5F8; border-radius: 18px; padding: clamp(28px, 5vw, 72px);">
-      <div class="lg:col-span-8">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] mb-5 text-purple-read">How I work · AI operating model</p>
-        <h2 class="font-display text-display-md text-ink leading-tight mb-6 max-w-[24ch]">
-          How I actually lead with AI<span class="brand-period">.</span>
-        </h2>
-        <p class="text-lg text-ink-soft leading-relaxed mb-8 max-w-reading">
-          Everyone in 2026 says they use AI. Very few have redesigned how they work
-          around what AI can actually do. This is not a page about which tools I use.
-          It's an operating model: <em class="italic text-purple-read">AI as co-founder.</em>
-          The infrastructure that made Course Code possible.
-        </p>
-        <a
-          href="/ai"
-          class="btn-pill btn-pill-voice focus-visible:outline-purple"
-        >
-          Read the operating model →
-        </a>
-      </div>
-      <div class="lg:col-span-4 voice-stats">
-        <div>
-          <p class="font-display text-ink leading-none" style="font-size: 40px;">10 wks</p>
-          <p class="font-mono text-xs uppercase tracking-[0.12em] mt-2 text-ink-muted">Idea to live product, solo</p>
-        </div>
-        <div>
-          <p class="font-display text-ink leading-none" style="font-size: 40px;">100%</p>
-          <p class="font-mono text-xs uppercase tracking-[0.12em] mt-2 text-ink-muted">Organic growth</p>
-        </div>
-        <div>
-          <p class="font-display text-ink leading-none" style="font-size: 40px;">1</p>
-          <p class="font-mono text-xs uppercase tracking-[0.12em] mt-2 text-ink-muted">Human on the team</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== -->
-  <!-- Bounce block - rich episode embeds, co-hosted -->
-  <!-- ===================== -->
-  <section class="border-y border-ink/10">
+  <section>
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-    <div class="grid md:grid-cols-12 gap-12 md:gap-12 lg:gap-16 items-center">
+    <div class="grid md:grid-cols-12 gap-12 md:gap-12 lg:gap-16 items-start">
       <div class="md:col-span-5">
         <p class="eyebrow-voice mb-5">Podcast · Co-hosted with Claire Flowers</p>
         <p class="font-display text-5xl md:text-6xl text-ink mb-4 leading-none">Bounce<span class="brand-period">.</span></p>
@@ -612,101 +529,36 @@ const beliefs = [
           <a href="https://www.youtube.com/@BouncePodcast" target="_blank" rel="noopener" class="font-mono text-xs uppercase tracking-[0.15em] text-ink hover:text-orange transition-colors border-b border-ink/30 hover:border-orange pb-0.5 tap-pad">YouTube <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
         </div>
       </div>
-      <div class="md:col-span-7 flex flex-col gap-4">
-        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/38SgLFucJ0AXv2PCGiBWVR?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Bounce episode: Beyond Figma: Soft Skills over Software"></iframe>
-        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/7KegJOqD6572O2pQsBlMfC?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Bounce episode: Take Control of Your Career: Get Off the Couch"></iframe>
-        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/6VMhAiNHQ6uC1dY5oCaBc0?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Bounce episode: Work Self vs. Authentic Self: Finding Balance"></iframe>
+      <div class="md:col-span-7">
+        <ol class="ledger" aria-label="Three Bounce episodes">
+          {bounceEpisodes.map((ep) => (
+            <li class="episode-row">
+              <a href={`https://open.spotify.com/episode/${ep.id}`} target="_blank" rel="noopener" class="ledger-name episode-title tap-pad">{ep.title} <span aria-hidden="true">↗</span><span class="sr-only">(opens Spotify in a new tab)</span></a>
+              <button type="button" class="episode-toggle" data-episode={ep.id} data-title={ep.title} aria-expanded="false" aria-controls={`episode-${ep.id}`} hidden>
+                <span data-label>Show player</span><span class="sr-only">: {ep.title}</span>
+              </button>
+              <div id={`episode-${ep.id}`} class="episode-player" hidden></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+
+    <!-- Speaking and teaching: each a way into its page -->
+    <div class="mt-16 md:mt-24 grid md:grid-cols-12 gap-x-12 lg:gap-x-16 gap-y-6 border-t border-ink/15 pt-8">
+      <p class="eyebrow md:col-span-5">Elsewhere</p>
+      <div class="md:col-span-7 grid sm:grid-cols-2 gap-8">
+        <div>
+          <a href="/about#speaking" class="font-display text-xl text-ink leading-tight border-b border-ink/25 hover:text-orange-deep hover:border-orange-deep tap-pad">Speaking</a>
+          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-[0.18em]">Convey UX&nbsp;· LWT Summit&nbsp;· NebraskaCode</p>
+        </div>
+        <div>
+          <a href="/teaching" class="font-display text-xl text-ink leading-tight border-b border-ink/25 hover:text-orange-deep hover:border-orange-deep tap-pad">Teaching</a>
+          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-[0.18em]">UNL adjunct, 2013 to present&nbsp;· Maven instructor since 2025</p>
+        </div>
       </div>
     </div>
   </div>
-  </section>
-
-  <!-- ===================== -->
-  <!-- Things I Believe -->
-  <!-- ===================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-    <div class="grid md:grid-cols-12 gap-8 mb-16">
-      <div class="md:col-span-4">
-        <p class="eyebrow mb-3">Things I believe</p>
-      </div>
-      <div class="md:col-span-8">
-        <h2 class="font-display text-display-md text-ink leading-tight max-w-[22ch]">
-          A short list of convictions about how good work gets made.
-        </h2>
-      </div>
-    </div>
-    <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
-      <div class="belief-card p-7 md:p-8">
-        <div class="linocut-icon">
-          <svg aria-hidden="true" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <path d="M32 10 L 32 32 L 18 62 C 16 66, 19 70, 24 70 L 56 70 C 61 70, 64 66, 62 62 L 48 32 L 48 10" fill="#E13D0F" stroke="#02101D" stroke-width="3" stroke-linejoin="round"/>
-            <line x1="28" y1="10" x2="52" y2="10" stroke="#02101D" stroke-width="3" stroke-linecap="round"/>
-            <path d="M24 50 L 56 50" stroke="#02101D" stroke-width="2"/>
-            <circle cx="34" cy="58" r="2" fill="#F4EFE5"/>
-            <circle cx="44" cy="62" r="1.5" fill="#F4EFE5"/>
-            <circle cx="38" cy="64" r="1" fill="#F4EFE5"/>
-          </svg>
-        </div>
-        <div class="flex items-baseline gap-3 mb-3">
-          <span class="font-mono text-xs text-orange">01</span>
-          <h3 class="font-display text-xl text-ink leading-tight">{beliefs[0].title}.</h3>
-        </div>
-        <p class="text-ink-soft leading-relaxed">{beliefs[0].body}</p>
-      </div>
-      <div class="belief-card p-7 md:p-8">
-        <div class="linocut-icon">
-          <svg aria-hidden="true" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <path d="M40 18 a22 22 0 1 1 -22 22" fill="none" stroke="#E13D0F" stroke-width="6" stroke-linecap="round"/>
-            <path d="M40 18 L 30 12 L 30 24 Z" fill="#E13D0F"/>
-            <circle cx="40" cy="40" r="6" fill="#02101D"/>
-          </svg>
-        </div>
-        <div class="flex items-baseline gap-3 mb-3">
-          <span class="font-mono text-xs text-orange">02</span>
-          <h3 class="font-display text-xl text-ink leading-tight">{beliefs[1].title}.</h3>
-        </div>
-        <p class="text-ink-soft leading-relaxed">{beliefs[1].body}</p>
-      </div>
-      <div class="belief-card p-7 md:p-8">
-        <div class="linocut-icon">
-          <svg aria-hidden="true" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <rect x="14" y="44" width="12" height="28" fill="#E13D0F" stroke="#02101D" stroke-width="2.5" stroke-linejoin="round"/>
-            <rect x="30" y="28" width="12" height="44" fill="#E13D0F" stroke="#02101D" stroke-width="2.5" stroke-linejoin="round"/>
-            <rect x="46" y="36" width="12" height="36" fill="#E13D0F" stroke="#02101D" stroke-width="2.5" stroke-linejoin="round"/>
-            <rect x="62" y="52" width="10" height="20" fill="#E13D0F" stroke="#02101D" stroke-width="2.5" stroke-linejoin="round"/>
-            <line x1="32" y1="36" x2="40" y2="36" stroke="#02101D" stroke-width="1" opacity="0.5"/>
-            <line x1="32" y1="44" x2="40" y2="44" stroke="#02101D" stroke-width="1" opacity="0.5"/>
-            <line x1="32" y1="52" x2="40" y2="52" stroke="#02101D" stroke-width="1" opacity="0.5"/>
-            <line x1="32" y1="60" x2="40" y2="60" stroke="#02101D" stroke-width="1" opacity="0.5"/>
-            <line x1="8" y1="72" x2="74" y2="72" stroke="#02101D" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="flex items-baseline gap-3 mb-3">
-          <span class="font-mono text-xs text-orange">03</span>
-          <h3 class="font-display text-xl text-ink leading-tight">{beliefs[2].title}.</h3>
-        </div>
-        <p class="text-ink-soft leading-relaxed">{beliefs[2].body}</p>
-      </div>
-      <div class="belief-card p-7 md:p-8">
-        <div class="linocut-icon">
-          <svg aria-hidden="true" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <path d="M10 50 Q 40 26, 70 50" fill="none" stroke="#E13D0F" stroke-width="6" stroke-linecap="round"/>
-            <line x1="10" y1="50" x2="10" y2="70" stroke="#02101D" stroke-width="3" stroke-linecap="round"/>
-            <line x1="70" y1="50" x2="70" y2="70" stroke="#02101D" stroke-width="3" stroke-linecap="round"/>
-            <line x1="22" y1="44" x2="22" y2="70" stroke="#02101D" stroke-width="2"/>
-            <line x1="34" y1="36" x2="34" y2="70" stroke="#02101D" stroke-width="2"/>
-            <line x1="46" y1="36" x2="46" y2="70" stroke="#02101D" stroke-width="2"/>
-            <line x1="58" y1="44" x2="58" y2="70" stroke="#02101D" stroke-width="2"/>
-            <line x1="6" y1="70" x2="74" y2="70" stroke="#02101D" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="flex items-baseline gap-3 mb-3">
-          <span class="font-mono text-xs text-orange">04</span>
-          <h3 class="font-display text-xl text-ink leading-tight">{beliefs[3].title}.</h3>
-        </div>
-        <p class="text-ink-soft leading-relaxed">{beliefs[3].body}</p>
-      </div>
-    </div>
   </section>
 
   <!-- ===================== -->
@@ -964,6 +816,37 @@ const beliefs = [
       }
     }
   </style>
+  <!-- Bounce episodes: fetch a player only when its row asks for one -->
+  <script is:inline>
+    (function() {
+      document.querySelectorAll('.episode-toggle').forEach(function(btn) {
+        var slot = document.getElementById(btn.getAttribute('aria-controls'));
+        var label = btn.querySelector('[data-label]');
+        if (!slot || !label) return;
+        btn.hidden = false;
+        btn.addEventListener('click', function() {
+          var open = btn.getAttribute('aria-expanded') === 'true';
+          if (open) {
+            slot.replaceChildren();
+            slot.hidden = true;
+          } else {
+            var frame = document.createElement('iframe');
+            frame.src = 'https://open.spotify.com/embed/episode/' + btn.dataset.episode + '?utm_source=generator&theme=0';
+            frame.title = 'Bounce episode: ' + btn.dataset.title;
+            frame.width = '100%';
+            frame.height = '152';
+            frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+            frame.setAttribute('frameborder', '0');
+            slot.appendChild(frame);
+            slot.hidden = false;
+          }
+          btn.setAttribute('aria-expanded', String(!open));
+          label.textContent = open ? 'Show player' : 'Hide player';
+        });
+      });
+    })();
+  </script>
+
   <script is:inline>
     (function() {
       const track = document.getElementById('showcase-track');

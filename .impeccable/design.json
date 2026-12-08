@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T19:08:07Z",
+  "generatedAt": "2026-12-08T19:39:55Z",
   "title": "Design System: Mollie Cox Portfolio",
   "extensions": {
     "colorMeta": {
@@ -107,21 +107,6 @@
           "#D687FE",
           "#E7BFFD",
           "#F6E9FE"
-        ]
-      },
-      "crayon-wash": {
-        "role": "secondary",
-        "displayName": "Crayon Wash",
-        "canonical": "#F0E5F8",
-        "tonalRamp": [
-          "#0C0A0E",
-          "#29242D",
-          "#49424F",
-          "#6B6272",
-          "#8F8596",
-          "#B3AABA",
-          "#D5CEDB",
-          "#F1ECF5"
         ]
       },
       "navy": {
@@ -293,7 +278,7 @@
       {
         "name": "underline-draw",
         "value": "300ms",
-        "purpose": "The nav underline drawing in from the left, and belief card hover."
+        "purpose": "The nav underline drawing in from the left."
       },
       {
         "name": "rise",
@@ -340,14 +325,6 @@
       "css": ".ds-btn-contact { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; line-height: 1.33; padding: 8px 20px; background: #02101D; color: #F4EFE5; } .ds-btn-contact:hover { background: #E13D0F; }"
     },
     {
-      "name": "Voice Button",
-      "kind": "button",
-      "refersTo": "button-voice",
-      "description": "Used once, on the voice band. Crayon Purple pill that turns Signal Orange on hover.",
-      "html": "<a class=\"ds-btn-voice\" href=\"#\">Read the operating model →</a>",
-      "css": ".ds-btn-voice { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; line-height: 1.33; padding: 12px 24px; background: #9B40C4; color: #F4EFE5; } .ds-btn-voice:hover { background: #E13D0F; }"
-    },
-    {
       "name": "Ghost Button",
       "kind": "button",
       "refersTo": "button-ghost",
@@ -378,12 +355,11 @@
       "css": ".ds-stat-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid #02101D; max-width: 560px; } .ds-stat { padding: 20px 18px 22px; border-bottom: 1px solid rgba(2,16,29,0.15); } .ds-stat + .ds-stat { border-left: 1px solid rgba(2,16,29,0.15); } .ds-stat-num { font-family: 'new-spirit', Georgia, serif; font-weight: 500; font-size: 54px; line-height: 1; color: #02101D; margin: 0; } .ds-stat-label { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(2,16,29,0.5); margin: 8px 0 0; }"
     },
     {
-      "name": "Belief Card",
-      "kind": "card",
-      "refersTo": "belief-card",
-      "description": "A conviction. Nearly square card with an orange border, a linocut icon, a numbered title and a short body.",
-      "html": "<div class=\"ds-belief\"><div class=\"ds-belief-icon\"><svg viewBox=\"0 0 80 80\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><path d=\"M32 10 L 32 32 L 18 62 C 16 66, 19 70, 24 70 L 56 70 C 61 70, 64 66, 62 62 L 48 32 L 48 10\" fill=\"#E13D0F\" stroke=\"#02101D\" stroke-width=\"3\" stroke-linejoin=\"round\"/><line x1=\"28\" y1=\"10\" x2=\"52\" y2=\"10\" stroke=\"#02101D\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M24 50 L 56 50\" stroke=\"#02101D\" stroke-width=\"2\"/><circle cx=\"34\" cy=\"58\" r=\"2\" fill=\"#F4EFE5\"/><circle cx=\"44\" cy=\"62\" r=\"1.5\" fill=\"#F4EFE5\"/><circle cx=\"38\" cy=\"64\" r=\"1\" fill=\"#F4EFE5\"/></svg></div><p class=\"ds-belief-title\"><span class=\"ds-belief-num\">01</span>Personal preference is a hypothesis</p><p class=\"ds-belief-body\">Design decisions live or die on evidence. Personal taste is a starting hypothesis, never a conclusion.</p></div>",
-      "css": ".ds-belief { max-width: 280px; padding: 28px; background: #F4EFE5; border: 2px solid rgba(225,61,15,0.5); border-radius: 2px; transition: border-color 0.3s, transform 0.3s; } .ds-belief:hover { border-color: rgba(225,61,15,0.9); transform: translateY(-2px); } .ds-belief-icon { width: 52px; height: 52px; margin-bottom: 24px; } .ds-belief-icon svg { width: 100%; height: 100%; display: block; } .ds-belief-title { font-family: 'new-spirit', Georgia, serif; font-weight: 500; font-size: 1.25rem; line-height: 1.25; color: #02101D; margin: 0 0 12px; } .ds-belief-num { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; color: #E13D0F; margin-right: 10px; } .ds-belief-body { font-family: 'Satoshi-Variable', 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 1rem; line-height: 1.625; color: #1F2A37; margin: 0; }"
+      "name": "Disclosure",
+      "kind": "custom",
+      "description": "Detail a first reader can skip, one press away. A serif title, one label saying what is inside, and a drawn plus that closes to a minus.",
+      "html": "<details class=\"ds-disc\"><summary><span class=\"ds-disc-title\">The governance flow</span><span class=\"ds-disc-note\">From request to tracked change</span><span class=\"ds-disc-mark\" aria-hidden=\"true\"></span></summary><p class=\"ds-disc-body\">How a request becomes a tracked, finished system change.</p></details>",
+      "css": ".ds-disc { border-top: 2px solid #02101D; border-bottom: 1px solid rgba(2,16,29,0.15); max-width: 560px; } .ds-disc summary { display: flex; align-items: center; gap: 24px; padding: 20px 0; min-height: 44px; cursor: pointer; list-style: none; } .ds-disc summary::-webkit-details-marker { display: none; } .ds-disc-title { font-family: 'new-spirit', Georgia, serif; font-weight: 500; font-size: 1.5rem; line-height: 1.25; color: #02101D; } .ds-disc summary:hover .ds-disc-title { color: #A8290A; } .ds-disc-note { margin-left: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: #62625A; } .ds-disc-mark { position: relative; flex: none; width: 18px; height: 18px; } .ds-disc-mark::before, .ds-disc-mark::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: #02101D; transition: transform 0.25s; } .ds-disc-mark::after { transform: rotate(90deg); } .ds-disc[open] .ds-disc-mark::after { transform: rotate(0deg); } .ds-disc-body { margin: 0; padding: 24px 0 32px; border-top: 1px solid rgba(2,16,29,0.15); font-family: 'Satoshi-Variable', 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 1rem; line-height: 1.625; color: #1F2A37; }"
     },
     {
       "name": "Lesson Card",
@@ -462,7 +438,7 @@
       "Do use Crayon Purple as the second pen: the author's voice on the homepage, the alternate label or mark in a sequence elsewhere.",
       "Do open every case study with the three-column brief and its section index, and close it with the next case and the contact pills.",
       "Do set an inventory of three or more like items as ledger rows, and say a thing on one page only: the AI page carries the operating model, the Course Code case carries the experiment.",
-      "Do ring keyboard focus in Signal Orange, 2px wide and 3px off the element. The voice button takes a Crayon Purple ring.",
+      "Do ring keyboard focus in Signal Orange, 2px wide and 3px off the element.",
       "Do gate every movement behind the visitor's motion preference."
     ],
     "donts": [
