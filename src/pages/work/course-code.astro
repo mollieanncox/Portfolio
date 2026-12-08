@@ -31,7 +31,6 @@ import ImageZoom from '../../components/ImageZoom.astro';
           <p class="mt-10 text-xl text-cream/80 leading-relaxed max-w-[40ch]">
             Built solo with an AI co-founder, as a deliberate experiment.
             No Figma. No wireframes. No mocks. Just brief, prompt, judge, ship.
-            By May 2026: 18K+ courses indexed. 5.2K visitors in 30 days. 100% organic growth.
             And one question driving all of it: what's load-bearing, and what's anxious?
           </p>
           <div class="mt-10 flex flex-wrap gap-4">
@@ -118,7 +117,7 @@ import ImageZoom from '../../components/ImageZoom.astro';
   <CaseBrief
     problem="Women face a quiet, universal golf problem: showing up at a new course without knowing the dress code."
     work="Built solo with an AI co-founder, as a deliberate experiment. No Figma. No wireframes. No mocks. Just brief, prompt, judge, ship."
-    result="As of May 2026: 18K+ courses indexed, 5.2K visitors in 30 days, 100% organic growth. Growth is working. Conversion is the next problem."
+    result="Growth is working, 100% organic as of May 2026. Conversion is the next problem."
     index={[
       { href: '#product', label: 'Product' },
       { href: '#experiment', label: 'Experiment' },
@@ -481,12 +480,19 @@ import ImageZoom from '../../components/ImageZoom.astro';
   <!-- =============================== -->
   <!-- Free vs Pro -->
   <!-- =============================== -->
-  <section id="pricing" class="border-t border-ink/10">
-    <div class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-    <p class="eyebrow mb-3">Free + Pro</p>
-    <h2 class="font-display text-display-md text-ink leading-tight max-w-[24ch] mb-16">
+  <section class="bg-cream-warm/40 border-y border-ink/10 py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <h2 class="eyebrow mb-6">In detail</h2>
+      <div class="disclosure-stack">
+        <details class="disclosure" id="pricing">
+          <summary>
+            <span class="disclosure-head"><span class="disclosure-title">Free and Pro</span><span class="disclosure-note">What each tier includes</span></span>
+            <span class="disclosure-mark" aria-hidden="true"></span>
+          </summary>
+          <div class="disclosure-body">
+    <h3 class="font-display text-3xl text-ink leading-tight max-w-[24ch] mb-10">
       Utility for everyone, intelligence for Pro.
-    </h2>
+    </h3>
     <div class="grid md:grid-cols-2 gap-6 md:gap-8">
       <div class="compare-cream">
         <p class="eyebrow mb-3">Free</p>
@@ -543,18 +549,19 @@ import ImageZoom from '../../components/ImageZoom.astro';
         </ul>
       </div>
     </div>
-  </div>
-  </section>
+          </div>
+        </details>
 
-  <!-- =============================== -->
-  <!-- Tech stack with color coding -->
-  <!-- =============================== -->
-  <section class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
-    <div class="max-w-7xl mx-auto px-6 md:px-10">
-      <p class="eyebrow mb-3">The stack</p>
-      <h2 class="font-display text-display-md text-ink leading-tight max-w-[22ch] mb-16">
+        <!-- Tech stack -->
+        <details class="disclosure" id="stack">
+          <summary>
+            <span class="disclosure-head"><span class="disclosure-title">The stack</span><span class="disclosure-note">Tools by layer</span></span>
+            <span class="disclosure-mark" aria-hidden="true"></span>
+          </summary>
+          <div class="disclosure-body">
+      <h3 class="font-display text-3xl text-ink leading-tight max-w-[22ch] mb-10">
         Modern, fast, and AI-native at every layer.
-      </h2>
+      </h3>
       <dl class="ledger">
         {[
           { cat: 'Frontend', tools: [
@@ -593,6 +600,9 @@ import ImageZoom from '../../components/ImageZoom.astro';
           </div>
         ))}
       </dl>
+          </div>
+        </details>
+      </div>
     </div>
   </section>
 

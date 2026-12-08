@@ -533,14 +533,21 @@ import CaseClose from '../../components/CaseClose.astro';
   </section>
 
   <!-- =============================== -->
-  <!-- Operational artifacts grid -->
+  <!-- IN DETAIL: artifacts, governance flow and ownership, one press away -->
   <!-- =============================== -->
-  <section class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
+  <section class="bg-cream-warm/40 border-y border-ink/10 py-16 md:py-24">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
-      <p class="eyebrow mb-3">The operational artifacts</p>
-      <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-16">
+      <h2 class="eyebrow mb-6">In detail</h2>
+      <div class="disclosure-stack">
+        <details class="disclosure" id="artifacts">
+          <summary>
+            <span class="disclosure-head"><span class="disclosure-title">The operational artifacts</span><span class="disclosure-note">Nine artifacts in three groups</span></span>
+            <span class="disclosure-mark" aria-hidden="true"></span>
+          </summary>
+          <div class="disclosure-body">
+      <h3 class="font-display text-3xl text-ink leading-tight max-w-[28ch] mb-10">
         What we built, what we shipped, what we measured.
-      </h2>
+      </h3>
       <!-- Nine artifacts, filed under the three parts of the approach above -->
       <dl class="ledger">
         {[
@@ -575,17 +582,19 @@ import CaseClose from '../../components/CaseClose.astro';
           </div>
         ))}
       </dl>
-    </div>
-  </section>
+          </div>
+        </details>
 
-  <!-- =============================== -->
-  <!-- THE GOVERNANCE FLOW (intake → triage → tracked → done) -->
-  <!-- =============================== -->
-  <section id="governance" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-    <p class="eyebrow mb-3">The governance flow</p>
-    <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-12">
+        <!-- THE GOVERNANCE FLOW (intake → triage → tracked → done) -->
+        <details class="disclosure" id="governance">
+          <summary>
+            <span class="disclosure-head"><span class="disclosure-title">The governance flow</span><span class="disclosure-note">From request to tracked change</span></span>
+            <span class="disclosure-mark" aria-hidden="true"></span>
+          </summary>
+          <div class="disclosure-body">
+    <h3 class="font-display text-3xl text-ink leading-tight max-w-[28ch] mb-8">
       How a request becomes a tracked, finished system change.
-    </h2>
+    </h3>
     <p class="text-lg text-ink-soft leading-relaxed max-w-reading mb-16">
       Before governance, every team was creating their own custom components and
       nothing was getting logged. The system was reverting to the problem the system
@@ -697,21 +706,23 @@ import CaseClose from '../../components/CaseClose.astro';
         component zoo. With it, the system gets cared for.
       </p>
     </div>
-  </section>
+          </div>
+        </details>
 
-  <!-- =============================== -->
-  <!-- The ownership model (dark) -->
-  <!-- =============================== -->
-  <section class="bg-ink text-cream py-24 md:py-32">
-    <div class="max-w-7xl mx-auto px-6 md:px-10">
-      <p class="eyebrow-light mb-3">The ownership model</p>
-      <h2 class="font-display text-display-md text-cream leading-tight max-w-[28ch] mb-16">
+        <!-- The ownership model -->
+        <details class="disclosure" id="ownership">
+          <summary>
+            <span class="disclosure-head"><span class="disclosure-title">The ownership model</span><span class="disclosure-note">Design and engineering</span></span>
+            <span class="disclosure-mark" aria-hidden="true"></span>
+          </summary>
+          <div class="disclosure-body">
+      <h3 class="font-display text-3xl text-ink leading-tight max-w-[28ch] mb-10">
         Design and engineering as co-owners<span class="brand-period">.</span>
-      </h2>
+      </h3>
       <div class="grid md:grid-cols-2 gap-12 md:gap-16">
         <div class="max-w-reading">
-          <p class="font-display text-2xl text-cream mb-6">What design owns</p>
-          <ul class="space-y-3 text-cream/80">
+          <p class="font-display text-2xl text-ink mb-6">What design owns</p>
+          <ul class="space-y-3 text-ink-soft">
             <li class="flex gap-3"><span class="dot-bullet"></span><span>Component specifications, props, and states</span></li>
             <li class="flex gap-3"><span class="dot-bullet"></span><span>Design tokens and visual language</span></li>
             <li class="flex gap-3"><span class="dot-bullet"></span><span>Accessibility standards and contrast requirements</span></li>
@@ -721,8 +732,8 @@ import CaseClose from '../../components/CaseClose.astro';
           </ul>
         </div>
         <div class="max-w-reading">
-          <p class="font-display text-2xl text-cream mb-6">What engineering owns</p>
-          <ul class="space-y-3 text-cream/80">
+          <p class="font-display text-2xl text-ink mb-6">What engineering owns</p>
+          <ul class="space-y-3 text-ink-soft">
             <li class="flex gap-3"><span class="dot-bullet"></span><span>Component implementation in code</span></li>
             <li class="flex gap-3"><span class="dot-bullet"></span><span>Storybook maintenance and updates</span></li>
             <li class="flex gap-3"><span class="dot-bullet"></span><span>Token implementation and theming infrastructure</span></li>
@@ -732,12 +743,15 @@ import CaseClose from '../../components/CaseClose.astro';
           </ul>
         </div>
         <div class="md:col-span-2 max-w-reading mt-4">
-          <p class="text-lg text-cream/80 leading-relaxed">
+          <p class="text-lg text-ink-soft leading-relaxed">
             Co-ownership isn't a slogan. It's a decision rights model. When design
             and engineering both have skin in the system, the system gets cared for.
             When neither owns it, the system rots.
           </p>
         </div>
+      </div>
+          </div>
+        </details>
       </div>
     </div>
   </section>

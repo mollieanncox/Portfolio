@@ -495,12 +495,19 @@ import HeroSteps from '../../components/HeroSteps.astro';
   <!-- =============================== -->
   <!-- THE TRIAGE MODEL (visual) -->
   <!-- =============================== -->
-  <section id="triage" class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
+  <section class="bg-cream-warm/40 border-y border-ink/10 py-16 md:py-24">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
-      <p class="eyebrow mb-3">The triage</p>
-      <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-12">
+      <h2 class="eyebrow mb-6">In detail</h2>
+      <div class="disclosure-stack">
+        <details class="disclosure" id="triage">
+          <summary>
+            <span class="disclosure-head"><span class="disclosure-title">The triage</span><span class="disclosure-note">Three tiers</span></span>
+            <span class="disclosure-mark" aria-hidden="true"></span>
+          </summary>
+          <div class="disclosure-body">
+      <h3 class="font-display text-3xl text-ink leading-tight max-w-[28ch] mb-8">
         150 pages is not a launch plan.
-      </h2>
+      </h3>
       <p class="text-lg text-ink-soft leading-relaxed max-w-reading mb-16">
         The site footprint was too large to rewrite end to end. So the work needed a
         triage model: separate the pages that needed strategic narrative work from the
@@ -534,17 +541,19 @@ import HeroSteps from '../../components/HeroSteps.astro';
           </div>
         ))}
       </div>
-    </div>
-  </section>
+          </div>
+        </details>
 
-  <!-- =============================== -->
-  <!-- THE EXECUTION DECISION: one decision in three steps, as ledger rows -->
-  <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-    <p class="eyebrow mb-3">The execution decision</p>
-    <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-16">
+        <!-- THE EXECUTION DECISION: one decision in three steps, as ledger rows -->
+        <details class="disclosure" id="execution">
+          <summary>
+            <span class="disclosure-head"><span class="disclosure-title">The execution decision</span><span class="disclosure-note">One decision, three steps</span></span>
+            <span class="disclosure-mark" aria-hidden="true"></span>
+          </summary>
+          <div class="disclosure-body">
+    <h3 class="font-display text-3xl text-ink leading-tight max-w-[28ch] mb-10">
       Where the work happens matters as much as what it is.
-    </h2>
+    </h3>
     <ol class="ledger">
       <li class="ledger-row is-three">
         <p class="ledger-label">Evaluation</p>
@@ -586,6 +595,10 @@ import HeroSteps from '../../components/HeroSteps.astro';
         </div>
       </li>
     </ol>
+          </div>
+        </details>
+      </div>
+    </div>
   </section>
 
   <!-- =============================== -->

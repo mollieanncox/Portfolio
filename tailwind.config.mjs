@@ -35,7 +35,6 @@ export default {
           deep: '#6E2A8E',
           light: '#C896E0',
           pale: '#E5D4F2',
-          wash: '#F0E5F8',
         },
         navy: {
           DEFAULT: '#062E5C',

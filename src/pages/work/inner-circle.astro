@@ -423,12 +423,19 @@ import CaseClose from '../../components/CaseClose.astro';
   <!-- =============================== -->
   <!-- The VOC loop (visual diagram) -->
   <!-- =============================== -->
-  <section class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
+  <section class="bg-cream-warm/40 border-y border-ink/10 py-16 md:py-24">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
-      <p class="eyebrow mb-3">The feedback loop</p>
-      <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-8">
+      <h2 class="eyebrow mb-6">In detail</h2>
+      <div class="disclosure-stack">
+        <details class="disclosure" id="loop">
+          <summary>
+            <span class="disclosure-head"><span class="disclosure-title">The feedback loop</span><span class="disclosure-note">Six stations</span></span>
+            <span class="disclosure-mark" aria-hidden="true"></span>
+          </summary>
+          <div class="disclosure-body">
+      <h3 class="font-display text-3xl text-ink leading-tight max-w-[28ch] mb-8">
         How a conversation becomes a product decision.
-      </h2>
+      </h3>
       <div class="max-w-reading">
         <p class="text-lg text-ink-soft leading-relaxed">
           The loop matters. Without explicit routing and a feedback-to-customer
@@ -518,17 +525,19 @@ import CaseClose from '../../components/CaseClose.astro';
           Anonymized example. The mechanism, not the exact customer or product detail.
         </p>
       </div>
-    </div>
-  </section>
+          </div>
+        </details>
 
-  <!-- =============================== -->
-  <!-- Regional rollout -->
-  <!-- =============================== -->
-  <section id="rollout" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-    <p class="eyebrow mb-3">The rollout</p>
-    <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-16">
+        <!-- Regional rollout -->
+        <details class="disclosure" id="rollout">
+          <summary>
+            <span class="disclosure-head"><span class="disclosure-title">The rollout</span><span class="disclosure-note">Three phases</span></span>
+            <span class="disclosure-mark" aria-hidden="true"></span>
+          </summary>
+          <div class="disclosure-body">
+    <h3 class="font-display text-3xl text-ink leading-tight max-w-[28ch] mb-10">
       Pilot first. Expand intentionally.
-    </h2>
+    </h3>
     <div class="space-y-6">
       <!-- Step 1: EMEA pilot -->
       <div class="lesson-card">
@@ -634,6 +643,10 @@ import CaseClose from '../../components/CaseClose.astro';
             </p>
           </div>
         </div>
+      </div>
+    </div>
+          </div>
+        </details>
       </div>
     </div>
   </section>

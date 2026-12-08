@@ -260,6 +260,41 @@ const isAbout = path === '/about';
       </div>
     </footer>
     <script is:inline>
+    // A link to something inside a closed disclosure opens it first.
+    (function () {
+      function target() {
+        var id = decodeURIComponent(location.hash.slice(1));
+        return id ? document.getElementById(id) : null;
+      }
+      function reveal(scroll) {
+        var el = target();
+        var d = el && el.closest('details');
+        if (!d || d.open) return;
+        d.open = true;
+        if (scroll) el.scrollIntoView();
+      }
+      window.addEventListener('hashchange', function () { reveal(true); });
+      reveal(false);
+      // Arriving on a link: type and images settle after the browser has
+      // placed the target, so place it once more, unless the visitor has moved.
+      var moved = false;
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) {
+        window.addEventListener(t, function () { moved = true; }, { passive: true, once: true });
+      });
+      function settle() {
+        var el = target();
+        if (el && !moved) el.scrollIntoView({ behavior: 'instant' });
+      }
+      if (target() && 'ResizeObserver' in window) {
+        var ro = new ResizeObserver(settle);
+        ro.observe(document.body);
+        window.addEventListener('load', function () {
+          setTimeout(function () { ro.disconnect(); }, 3000);
+        });
+      }
+    })();
+    </script>
+    <script is:inline>
     (function () {
       var els = Array.prototype.slice.call(document.querySelectorAll('[data-plx]'));
       if (!els.length) return;
