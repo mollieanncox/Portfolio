@@ -289,12 +289,16 @@ Ink ground, 48px square grid, one radial wash keyed to the case, grain on top. A
 
 Every label in a hero diagram is one size: JetBrains Mono at 13.5 units of a 480-unit drawing, which is 10px once the drawing is 356px wide. Below that width the drawing gives way to Flow Steps carrying the same words, so a hero label is never smaller than 10px. A drawing with only two labels, such as the migration curve, stays and its labels grow instead. The switch follows the width of the diagram's own column, not the viewport.
 
+Labels inside a diagram on paper follow the text rules: quiet labels are Ink Muted at full opacity, colored labels use the reading pens, and a washed band behind a label stays light enough for the label to hold 4.5:1. An uncertain step is shown by a dashed outline and muted labels, not by fading its text.
+
 ### Case Brief
 Three ledger columns directly under a case study hero: Problem, What I did, Result. A monospace label in Ink Muted over one or two sentences of body copy at 1.125rem, divided by Ink hairlines. The columns run side by side from 1024px; below that they stack into rows, each opened by a hairline. Every sentence comes from the case study beneath it.
 
 Under the columns sits the section index: a hairline, the label "On this page" in Ink Muted, then four to seven monospace links to the page's sections, each 44px tall, underlined in Ink at 25% and turning Signal Orange Deep on hover. The labels are the page's own eyebrows, shortened, and the last is always "Next case". The index wraps onto more lines on phones.
 
 Once the index has scrolled out of view, the same links return as a pinned rail: one 44px row on Cream directly under the header, closed by a hairline, in the Label style. The section being read is set in Ink with the 1px Signal Orange underline the header uses for the current page; the others are Ink Muted. "Top ↑" sits at the right end. When the row is wider than the screen it scrolls sideways, fades at the far edge, and keeps the current section in view. The rail is hidden, and out of the tab order, while the index under the brief is on screen, and it sits at the top of the screen where the header is not fixed. Jump targets on case pages clear the rail as well as the header.
+
+Each case has one title, kept in `src/data/cases.ts`. The page heading, the homepage card, "Next case" and the browser tab all read it from there, so the four cannot drift; Course Code's tab carries the product's own name. The address `/work` has no page of its own and sends the visitor to the work list on the homepage.
 
 A case may open on its evidence when the evidence is the story. Linear Migration puts its scorecard between the hero and the brief; Branch Repositioning puts the $1M save there. The brief and index then follow it.
 

@@ -4,10 +4,12 @@ import CaseBrief from '../../components/CaseBrief.astro';
 import CaseClose from '../../components/CaseClose.astro';
 import PxStrata from '../../components/PxStrata.astro';
 import HeroSteps from '../../components/HeroSteps.astro';
+import { caseBySlug, tabTitle } from '../../data/cases';
+const thisCase = caseBySlug('px-org-strategy');
 ---
 
 <Base
-  title="PX Org Strategy · Mollie Cox"
+  title={tabTitle(thisCase)}
   description="Evolving a product design function into a strategic Product Experience organization spanning design, content, documentation, research, education, community, and AI."
 >
   <!-- ============================== -->
@@ -29,7 +31,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
           <p class="eyebrow-light mb-6">Branch · 2025 to 2026</p>
 
           <h1 class="font-display text-display-lg text-cream leading-[0.95] tracking-tight">
-            From design function to product experience organization<span class="brand-period">.</span>
+            {thisCase.title}<span class="brand-period">.</span>
           </h1>
 
           <p class="mt-10 text-xl text-cream/80 leading-relaxed max-w-[48ch]">
@@ -542,5 +544,5 @@ import HeroSteps from '../../components/HeroSteps.astro';
     </div>
   </section>
 
-  <CaseClose slug="px-org-strategy" />
+  <CaseClose slug={thisCase.slug} />
 </Base>

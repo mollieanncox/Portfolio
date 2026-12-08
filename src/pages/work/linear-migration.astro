@@ -2,10 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import CaseBrief from '../../components/CaseBrief.astro';
 import CaseClose from '../../components/CaseClose.astro';
+import { caseBySlug, tabTitle } from '../../data/cases';
+const thisCase = caseBySlug('linear-migration');
 ---
 
 <Base
-  title="Linear Migration · Mollie Cox"
+  title={tabTitle(thisCase)}
   description="Migrating an engineering org from Jira to Linear. 2.7× the issues created per engineer each week, 87 to 100% cycle completion across the first three cycles, 5.0/5 satisfaction from five survey respondents."
 >
   <!-- ============================== -->
@@ -30,7 +32,7 @@ import CaseClose from '../../components/CaseClose.astro';
           <p class="eyebrow-light mb-6">Branch · Spring 2026</p>
 
           <h1 class="font-display text-display-lg text-cream leading-[0.95] tracking-tight">
-            Migrating an engineering org from Jira to Linear<span class="brand-period">.</span>
+            {thisCase.title}<span class="brand-period">.</span>
           </h1>
 
           <p class="mt-10 text-xl text-cream/80 leading-relaxed max-w-[48ch]">
@@ -393,5 +395,5 @@ import CaseClose from '../../components/CaseClose.astro';
     </div>
   </section>
 
-  <CaseClose slug="linear-migration" />
+  <CaseClose slug={thisCase.slug} />
 </Base>

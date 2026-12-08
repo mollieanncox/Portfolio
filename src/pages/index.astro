@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ContactBand from '../components/ContactBand.astro';
 import PxStrata from '../components/PxStrata.astro';
+import { caseBySlug } from '../data/cases';
 
 // The four lead cases. The three measured results come first; the
 // organisation case closes the set with its stated result.
@@ -9,7 +10,7 @@ const showcaseStudies = [
   {
     slug: 'auxin-design-system',
     eyebrow: 'Branch · 2024 to 2026',
-    title: 'A design system for a multi-product platform',
+    title: caseBySlug('auxin-design-system').title,
     hook: 'Component library, governance, intake, and Figma-to-code alignment across a complex enterprise SaaS surface.',
     metric: '94%',
     metricLabel: 'Component adoption',
@@ -18,7 +19,7 @@ const showcaseStudies = [
   {
     slug: 'branch-repositioning',
     eyebrow: 'Branch · 2025 to 2026',
-    title: 'Repositioning a company through web and product narrative',
+    title: caseBySlug('branch-repositioning').title,
     hook: 'Public B2B SaaS rebrand. An enterprise customer re-signed for three years on the strength of the new positioning and modernized product surface.',
     metric: '$1M',
     metricLabel: 'ARR retained · 3-year renewal',
@@ -27,7 +28,7 @@ const showcaseStudies = [
   {
     slug: 'linear-migration',
     eyebrow: 'Branch · 2026',
-    title: 'Migrating an engineering org from Jira to Linear',
+    title: caseBySlug('linear-migration').title,
     hook: 'Six-week pilot with real engineers. The data made the case for an enterprise rollout decision.',
     metric: '2.7×',
     metricLabel: 'Issues created per engineer, weekly',
@@ -36,7 +37,7 @@ const showcaseStudies = [
   {
     slug: 'px-org-strategy',
     eyebrow: 'Branch · 2025 to 2026',
-    title: 'From design function to product experience organization',
+    title: caseBySlug('px-org-strategy').title,
     hook: 'Evolved a design-centered team into a multi-disciplinary product organization spanning design, content, documentation, research, education, community, and AI.',
     metric: 'Adopted',
     metricIsWord: true,
@@ -50,7 +51,7 @@ const operatingWork = [
   {
     slug: 'pdlc-redesign',
     eyebrow: 'Branch · 2025 to 2026',
-    title: 'Redesigning the product development lifecycle',
+    title: caseBySlug('pdlc-redesign').title,
     summary: 'A four-phase operating model with named decision owners (DACI) that pulled design upstream into discovery and closed the loop on measurement.',
     metric: 'Org-wide',
     metricLabel: 'Adopted across product, design, engineering, product marketing',
@@ -58,7 +59,7 @@ const operatingWork = [
   {
     slug: 'inner-circle',
     eyebrow: 'Branch · 2025 to 2026',
-    title: 'Building a customer signal engine',
+    title: caseBySlug('inner-circle').title,
     summary: 'A structured customer program that turned ad hoc feedback into a repeatable voice-of-customer loop. EMEA pilot reached 7 enterprise accounts across 4 verticals and influenced 8 roadmap items.',
     metric: '8',
     metricLabel: 'Roadmap items influenced',

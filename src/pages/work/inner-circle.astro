@@ -2,9 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import CaseBrief from '../../components/CaseBrief.astro';
 import CaseClose from '../../components/CaseClose.astro';
+import { caseBySlug, tabTitle } from '../../data/cases';
+const thisCase = caseBySlug('inner-circle');
 ---
 <Base
-  title="Customer Signal Engine · Mollie Cox"
+  title={tabTitle(thisCase)}
   description="Building a customer engagement program that turned ad hoc feedback into a repeatable voice-of-customer loop during a major product transformation."
 >
   <!-- ============================== -->
@@ -23,7 +25,7 @@ import CaseClose from '../../components/CaseClose.astro';
         <div class="md:col-span-7">
           <p class="eyebrow-light mb-6">Branch · 2025 to 2026</p>
           <h1 class="font-display text-display-lg text-cream leading-[0.95] tracking-tight">
-            Building a customer signal engine<span class="brand-period">.</span>
+            {thisCase.title}<span class="brand-period">.</span>
           </h1>
           <p class="mt-10 text-xl text-cream/80 leading-relaxed max-w-[48ch]">
             A structured customer engagement program designed to deepen product
@@ -743,5 +745,5 @@ import CaseClose from '../../components/CaseClose.astro';
     </div>
   </section>
 
-  <CaseClose slug="inner-circle" />
+  <CaseClose slug={thisCase.slug} />
 </Base>
