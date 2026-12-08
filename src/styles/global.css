@@ -963,6 +963,17 @@
     background: #02101D;
     color: #F4EFE5;
   }
+  /* An unnumbered list keeps the drawing's marker instead: a dot on the rail. */
+  .hero-steps .flow-step-num.is-blank {
+    width: 0.625rem;
+    height: 0.625rem;
+    left: 0.66rem;
+    top: 0.5rem;
+    border: 0;
+    background: var(--step, #E13D0F);
+  }
+  .hero-steps .flow-steps > li:has(.flow-step-num.is-blank) { padding-bottom: 1rem; }
+  .hero-steps .flow-steps > li:has(.flow-step-num.is-blank)::before { top: 1.375rem; bottom: -0.25rem; }
   .hero-steps .flow-step-name { color: #F4EFE5; }
   .hero-steps .flow-step-note { color: rgba(244, 239, 229, 0.72); }
   .hero-steps .flow-steps > li { padding-bottom: 1.25rem; }
