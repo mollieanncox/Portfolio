@@ -49,12 +49,12 @@ import HeroSteps from '../../components/HeroSteps.astro';
               bottom="One North Star"
               rail="orange"
               steps={[
-                { num: '01', name: 'Design' },
-                { num: '02', name: 'Content' },
-                { num: '03', name: 'Docs' },
-                { num: '04', name: 'Research' },
-                { num: '05', name: 'Community' },
-                { num: '06', name: 'AI' },
+                { name: 'Design' },
+                { name: 'Content' },
+                { name: 'Docs' },
+                { name: 'Research' },
+                { name: 'Community' },
+                { name: 'AI' },
               ]}
             />
           </div>
@@ -265,7 +265,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
           <p class="font-mono text-xs text-orange uppercase tracking-[0.18em] mb-2">Pillar 04</p>
           <h3 class="font-display text-2xl text-ink mb-4 leading-tight">Research & Insights.</h3>
           <p class="text-ink-soft leading-relaxed">
-            UX research, usability testing, VOC synthesis, customer visits, feedback
+            UX research, usability testing, voice-of-customer synthesis, customer visits, feedback
             loops into product strategy. PX helps the company make better product
             decisions by making customer signal easier to see and act on.
           </p>
@@ -335,9 +335,9 @@ import HeroSteps from '../../components/HeroSteps.astro';
       Measurable as a business function.
     </h2>
     <p class="text-lg text-ink-soft max-w-reading mb-6">
-      Six pillars. Six headline targets. Aggregate function metrics underneath.
-      Designed so the function can be evaluated like any other strategic capability,
-      not just admired as craft.
+      The six functions inside Product Experience, one headline target each.
+      Aggregate targets underneath. Designed so the function can be evaluated like
+      any other strategic capability, not just admired as craft.
     </p>
 
     <p class="mb-10 text-ink-soft max-w-reading">
@@ -350,23 +350,22 @@ import HeroSteps from '../../components/HeroSteps.astro';
       <!-- Top rule + header strip -->
       <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t-2 border-ink pt-3 mb-1">
         <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink">PX maturity&nbsp;· 2026 targets</p>
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">06 pillars&nbsp;· 8 targets</p>
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">6 functions&nbsp;· 8 targets</p>
       </div>
 
-      <!-- Six pillar rows -->
+      <!-- Six function rows (the functions inside PX, not the six pillars above) -->
       <div class="space-y-6 md:space-y-7 mt-10">
         {[
-          { num: '01', name: 'Design', target: '90', unit: '%', cap: 'System adoption', barPct: 90, color: '#E13D0F' },
-          { num: '02', name: 'Content', target: '90', unit: '%', cap: 'Voice consistency', barPct: 90, color: '#9B40C4' },
-          { num: '03', name: 'Docs', target: '90', unit: 'days', cap: 'Review cadence', color: '#E13D0F' },
-          { num: '04', name: 'Research', target: '3', unit: '×', cap: 'Velocity vs baseline', color: '#E13D0F' },
-          { num: '05', name: 'Community', target: '90', unit: '%', cap: 'Internal certification', barPct: 90, color: '#9B40C4' },
-          { num: '06', name: 'AI', target: '40', unit: '%', cap: 'Task automation', barPct: 40, color: '#E13D0F' },
+          { name: 'Design', target: '90', unit: '%', cap: 'System adoption', barPct: 90, color: '#E13D0F' },
+          { name: 'Content', target: '90', unit: '%', cap: 'Voice consistency', barPct: 90, color: '#9B40C4' },
+          { name: 'Docs', target: '90', unit: 'days', cap: 'Review cadence', color: '#E13D0F' },
+          { name: 'Research', target: '3', unit: '×', cap: 'Velocity vs baseline', color: '#E13D0F' },
+          { name: 'Community', target: '90', unit: '%', cap: 'Internal certification', barPct: 90, color: '#9B40C4' },
+          { name: 'AI', target: '40', unit: '%', cap: 'Task automation', barPct: 40, color: '#E13D0F' },
         ].map((p) => (
           <div class="grid grid-cols-[1fr_auto] md:grid-cols-[140px_1fr_auto] gap-x-4 gap-y-2 md:gap-8 items-center">
-            <!-- Number + name on one line; above the bar on phones -->
+            <!-- Function name; above the bar on phones -->
             <div class="col-span-2 md:col-span-1 flex items-baseline gap-2 md:gap-3">
-              <p class={`font-mono text-xs md:text-sm tracking-[0.15em] font-semibold ${p.color === '#9B40C4' ? 'text-purple-read' : 'text-orange-read'}`}>{p.num}</p>
               <p class="font-mono text-xs md:text-xs tracking-[0.15em] text-ink uppercase">{p.name}</p>
             </div>
 

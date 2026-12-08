@@ -3,7 +3,8 @@
 // the drawing is too narrow for its labels to be read (see .case-hero-artifact
 // in global.css), so it carries the same words as the drawing's labels.
 interface Step {
-  num: string;
+  // Leave out for a list whose order carries no meaning: the marker stays, empty.
+  num?: string;
   name: string;
   note?: string;
   tone?: 'orange' | 'purple' | 'cream';
@@ -24,7 +25,7 @@ const stroke = { orange: '#E13D0F', purple: '#9B40C4', cream: 'rgba(244, 239, 22
   <ol class="flow-steps">
     {steps.map((s) => (
       <li style={`--step: ${stroke[s.tone ?? 'orange']};`}>
-        <span class="flow-step-num">{s.num}</span>
+        {s.num ? <span class="flow-step-num">{s.num}</span> : <span class="flow-step-num is-blank" aria-hidden="true"></span>}
         <p class="flow-step-name">{s.name}</p>
         {s.note && <p class="flow-step-note">{s.note}</p>}
       </li>
