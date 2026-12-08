@@ -21,7 +21,7 @@ Secondary audiences keep their pages and links. They do not set priorities when 
 
 ## Product Purpose
 
-molliecox.com is the personal portfolio of Mollie Cox, a product and design leader and AI-native founder. It presents twenty years of leadership through case studies with measured outcomes, an AI operating model, teaching and mentoring work, and a career history.
+molliecox.com is the personal portfolio of Mollie Cox, a product and design leader. It presents twenty years of leadership through case studies with measured outcomes, an AI operating model, teaching and mentoring work, and a career history.
 
 Success is a direct email conversation. A visit has worked when an executive hiring leader uses the Contact link to start a conversation about a role, project or opportunity.
 
@@ -30,9 +30,9 @@ Success is a direct email conversation. A visit has worked when an executive hir
 Two things are true at once, and the site holds them together:
 
 - **Operating-model leader.** Mollie Cox builds the system a product organization runs on, not only its output: product development lifecycle, design system, customer signal program, org design. Currently Sr. Director of Product Experience at Branch, leading about 15 people.
-- **AI-native founder.** Mollie Cox built and shipped Course Code, a live consumer product, solo with an AI co-founder in ten weeks, and documents the operating model that made it possible.
+- **AI in the work.** At Branch, designers ship production code and AI is named in each phase of the product development lifecycle. Course Code is an AI build experiment from 2026, a live consumer product shipped solo with AI. It supports the leadership story and never leads it. The site does not use "founder" as a title.
 
-The claim a neighboring portfolio could not truthfully copy is the pairing: executive-scale organizational leadership plus a live, self-built AI-native product with real users.
+The claim a neighboring portfolio could not truthfully copy is the pairing: executive-scale organizational leadership, with first-hand AI build experience behind it. The site reads as a VP-level leader throughout and matches the resume on every fact.
 
 ## Operating Context
 
