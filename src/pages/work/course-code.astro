@@ -22,7 +22,7 @@ import ImageZoom from '../../components/ImageZoom.astro';
       >
         ← All work
       </a>
-      <div class="grid md:grid-cols-12 gap-8 md:gap-16 items-center">
+      <div class="grid md:grid-cols-12 gap-8 md:gap-12 lg:gap-16 items-center">
         <div class="md:col-span-7">
           <p class="eyebrow-light mb-6">Course Code · 2026 to present</p>
           <h1 class="font-display text-display-lg text-cream leading-[0.95] tracking-tight">
@@ -39,15 +39,13 @@ import ImageZoom from '../../components/ImageZoom.astro';
               href="https://coursecode.golf"
               target="_blank"
               rel="noopener"
-              class="inline-flex items-center gap-2 px-6 py-3 bg-orange-deep text-cream font-mono text-xs uppercase tracking-[0.15em] hover:bg-orange-press transition-colors"
-              style="border-radius: 999px;"
+              class="btn-pill btn-pill-primary"
             >
               See it live <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
             </a>
             <a
               href="/ai"
-              class="inline-flex items-center gap-2 px-6 py-3 border border-cream/30 text-cream font-mono text-xs uppercase tracking-[0.15em] hover:border-orange hover:text-orange transition-colors"
-              style="border-radius: 999px;"
+              class="btn-pill btn-pill-ghost-light"
             >
               Read the AI operating model →
             </a>
@@ -63,7 +61,7 @@ import ImageZoom from '../../components/ImageZoom.astro';
       <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 pt-10 border-t border-cream/15 relative z-10">
         <div>
           <p class="eyebrow-light mb-2">Role</p>
-          <p class="text-cream">Founder · Product · Design</p>
+          <p class="text-cream">Founder&nbsp;· Product&nbsp;· Design</p>
         </div>
         <div>
           <p class="eyebrow-light mb-2">Duration</p>
@@ -75,7 +73,7 @@ import ImageZoom from '../../components/ImageZoom.astro';
         </div>
         <div>
           <p class="eyebrow-light mb-2">Status</p>
-          <p class="text-cream">Live · Phase 1 shipped</p>
+          <p class="text-cream">Live&nbsp;· Phase 1 shipped</p>
         </div>
       </div>
     </div>
@@ -109,9 +107,9 @@ import ImageZoom from '../../components/ImageZoom.astro';
       </div>
       <!-- The artifact-stack punchline -->
       <div class="mt-12 pt-8 border-t border-ink/10 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold">By the way</p>
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange">By the way</p>
         <p class="font-display text-lg md:text-xl text-ink leading-snug">
-          0 Figma files. 0 wireframes. 0 mocks. 0 prototypes. The artifact stack collapsed by design<span class="text-orange">.</span>
+          0 Figma files. 0 wireframes. 0 mocks. 0 prototypes. The artifact stack collapsed by design<span class="brand-period">.</span>
         </p>
       </div>
     </div>
@@ -134,7 +132,7 @@ import ImageZoom from '../../components/ImageZoom.astro';
   <!-- =============================== -->
   <!-- Product screenshot strip -->
   <!-- =============================== -->
-  <section id="product" class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
+  <section id="product" class="bg-cream-warm/40 border-b border-ink/10 py-24 md:py-32">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
       <div class="flex flex-wrap items-baseline justify-between gap-y-4 mb-16">
         <div>
@@ -147,7 +145,7 @@ import ImageZoom from '../../components/ImageZoom.astro';
           href="https://coursecode.golf"
           target="_blank"
           rel="noopener"
-          class="font-mono text-xs uppercase tracking-[0.15em] text-ink hover:text-orange transition-colors"
+          class="font-mono text-xs uppercase tracking-[0.15em] text-ink hover:text-orange-deep transition-colors tap-pad"
         >
           coursecode.golf <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
         </a>
@@ -165,14 +163,14 @@ import ImageZoom from '../../components/ImageZoom.astro';
             <img src="/coursecode/02-course-detail.png" width="3414" height="1770" alt="Course Code detail page for Sedona Golf Resort" loading="lazy" />
             <span class="zoom-badge" aria-hidden="true">View full</span>
           </button>
-          <p class="shot-caption">Course detail · The Vibe + The Code + What to Wear</p>
+          <p class="shot-caption">Course detail&nbsp;· The Vibe + The Code + What&nbsp;to&nbsp;Wear</p>
         </div>
         <div>
           <button type="button" class="shot-frame shot-frame-zoom" data-modal-trigger data-modal-src="/coursecode/03-community.png" data-modal-caption="Community. What women are wearing." aria-label="View the community page at full size">
             <img src="/coursecode/03-community.png" width="3412" height="1768" alt="Course Code community page" loading="lazy" />
             <span class="zoom-badge" aria-hidden="true">View full</span>
           </button>
-          <p class="shot-caption">Community · What women are wearing</p>
+          <p class="shot-caption">Community&nbsp;· What women are wearing</p>
         </div>
       </div>
       <div class="shot-contained">
@@ -180,7 +178,8 @@ import ImageZoom from '../../components/ImageZoom.astro';
             <img src="/coursecode/04-pricing.png" width="1790" height="1760" alt="Course Code pricing page" loading="lazy" />
             <span class="zoom-badge" aria-hidden="true">View full</span>
           </button>
-        <p class="shot-caption">Pricing · Know the rules. Own the look. · Screenshot predates the May 27, 2026 figures on this page</p>
+        <p class="shot-caption">Pricing&nbsp;· Know the rules. Own the look.</p>
+        <p class="mt-2 text-sm text-ink-muted text-center">Screenshot predates the May 27, 2026 figures on this page.</p>
       </div>
     </div>
   </section>
@@ -195,9 +194,9 @@ import ImageZoom from '../../components/ImageZoom.astro';
         What's load-bearing<span class="text-orange">?</span><br/>
         What's anxious<span class="text-orange">?</span>
       </h2>
-      <div class="grid md:grid-cols-12 gap-8 md:gap-10">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <!-- Lead copy column -->
-        <div class="md:col-span-4">
+        <div class="lg:col-span-4">
           <p class="text-lg text-cream/85 leading-relaxed mb-5">
             Course Code is a real consumer product. It is also a deliberate stress test
             on the design discipline. How far could AI take a design role if I only
@@ -206,10 +205,10 @@ import ImageZoom from '../../components/ImageZoom.astro';
 
           <!-- The hypothesis: the load-bearing claim being tested -->
           <div class="my-8 py-6 border-y border-orange/30">
-            <p class="font-mono text-xs uppercase tracking-[0.2em] text-orange font-semibold mb-3">The hypothesis</p>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange mb-3">The hypothesis</p>
             <p class="font-display text-cream leading-[1.1] tracking-tight" style="font-size: clamp(1.5rem, 2.4vw, 2rem);">
-              AI can execute<span class="text-orange">.</span><br/>
-              Taste cannot be delegated<span class="text-orange">.</span>
+              AI can execute<span class="brand-period">.</span><br/>
+              Taste cannot be delegated<span class="brand-period">.</span>
             </p>
           </div>
 
@@ -224,38 +223,39 @@ import ImageZoom from '../../components/ImageZoom.astro';
             <span class="text-orange-read font-semibold">anxious</span>,
             the ones we produced to protect against a handoff failure that hadn't happened yet?
           </p>
-          <p class="text-lg text-cream leading-relaxed font-display italic">
-            The verdict is <span class="md:hidden">below</span><span class="hidden md:inline">to the right</span>.
+          <p class="text-lg text-cream leading-relaxed font-display">
+            The verdict is <span class="lg:hidden">below</span><span class="hidden lg:inline">to the right</span>.
           </p>
         </div>
 
+        <div class="lg:col-span-8 grid md:grid-cols-2 gap-8 lg:gap-10">
         <!-- ANXIOUS column: what collapsed -->
-        <div class="md:col-span-4">
+        <div>
           <div class="border border-cream/15 p-6 md:p-8 h-full flex flex-col" style="border-radius: 16px; background: rgba(244,239,229,0.03);">
             <div class="mb-2">
-              <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold">Anxious</p>
-              <p class="text-xs text-cream/55 leading-snug mt-1.5">Produced to defend against a handoff failure. Translation insurance between stations.</p>
+              <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange">Anxious</p>
+              <p class="text-xs text-cream/70 leading-snug mt-1.5">Produced to defend against a handoff failure. Translation insurance between stations.</p>
             </div>
             <div class="mt-6 pt-6 border-t border-cream/15">
               <p class="font-mono text-xs uppercase tracking-[0.15em] text-cream/60 mb-4">What collapsed</p>
               <ul class="space-y-3">
-                <li class="flex items-baseline gap-3 text-cream/50 line-through decoration-orange/60 decoration-2">
+                <li class="flex items-baseline gap-3 text-cream/60 line-through decoration-orange/60 decoration-2">
                   <span class="font-mono text-xs text-orange not-line-through no-underline">01</span>
                   <span class="font-display text-lg">Wireframes</span>
                 </li>
-                <li class="flex items-baseline gap-3 text-cream/50 line-through decoration-orange/60 decoration-2">
+                <li class="flex items-baseline gap-3 text-cream/60 line-through decoration-orange/60 decoration-2">
                   <span class="font-mono text-xs text-orange not-line-through no-underline">02</span>
                   <span class="font-display text-lg">Hi-fi mocks</span>
                 </li>
-                <li class="flex items-baseline gap-3 text-cream/50 line-through decoration-orange/60 decoration-2">
+                <li class="flex items-baseline gap-3 text-cream/60 line-through decoration-orange/60 decoration-2">
                   <span class="font-mono text-xs text-orange not-line-through no-underline">03</span>
                   <span class="font-display text-lg">Prototypes</span>
                 </li>
-                <li class="flex items-baseline gap-3 text-cream/50 line-through decoration-orange/60 decoration-2">
+                <li class="flex items-baseline gap-3 text-cream/60 line-through decoration-orange/60 decoration-2">
                   <span class="font-mono text-xs text-orange not-line-through no-underline">04</span>
                   <span class="font-display text-lg">Handoff specs</span>
                 </li>
-                <li class="flex items-baseline gap-3 text-cream/50 line-through decoration-orange/60 decoration-2">
+                <li class="flex items-baseline gap-3 text-cream/60 line-through decoration-orange/60 decoration-2">
                   <span class="font-mono text-xs text-orange not-line-through no-underline">05</span>
                   <span class="font-display text-lg">Mock-explainer decks</span>
                 </li>
@@ -271,10 +271,10 @@ import ImageZoom from '../../components/ImageZoom.astro';
         </div>
 
         <!-- LOAD-BEARING column: what stayed -->
-        <div class="md:col-span-4">
+        <div>
           <div class="border-2 border-orange p-6 md:p-8 h-full flex flex-col" style="border-radius: 16px; background: rgba(225,61,15,0.06);">
             <div class="mb-2">
-              <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold">Load-bearing</p>
+              <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange">Load-bearing</p>
               <p class="text-xs text-cream/70 leading-snug mt-1.5">The design itself depends on these. They cannot be delegated, automated, or rushed.</p>
             </div>
             <div class="mt-6 pt-6 border-t border-orange/30">
@@ -284,31 +284,32 @@ import ImageZoom from '../../components/ImageZoom.astro';
                   <span class="font-mono text-xs text-orange font-semibold">01</span>
                   <div>
                     <p class="font-display text-lg text-cream leading-tight">Taste.</p>
-                    <p class="text-xs text-cream/65 leading-snug mt-1">Knowing which one of ninety-nine ships. The years-of-staring-at-pixels skill.</p>
+                    <p class="text-xs text-cream/70 leading-snug mt-1">Knowing which one of ninety-nine ships. The years-of-staring-at-pixels skill.</p>
                   </div>
                 </li>
                 <li class="flex items-baseline gap-3">
                   <span class="font-mono text-xs text-orange font-semibold">02</span>
                   <div>
                     <p class="font-display text-lg text-cream leading-tight">Judgment.</p>
-                    <p class="text-xs text-cream/65 leading-snug mt-1">The calls about what the product is, who it is for, and what it refuses to be.</p>
+                    <p class="text-xs text-cream/70 leading-snug mt-1">The calls about what the product is, who it is for, and what it refuses to be.</p>
                   </div>
                 </li>
                 <li class="flex items-baseline gap-3">
                   <span class="font-mono text-xs text-orange font-semibold">03</span>
                   <div>
                     <p class="font-display text-lg text-cream leading-tight">The brief.</p>
-                    <p class="text-xs text-cream/65 leading-snug mt-1">The new artifact that carries intent directly into the build. The brief IS the design.</p>
+                    <p class="text-xs text-cream/70 leading-snug mt-1">The new artifact that carries intent directly into the build. The brief IS the design.</p>
                   </div>
                 </li>
               </ul>
             </div>
             <div class="mt-auto pt-8">
-              <p class="text-xs text-cream/70 leading-relaxed italic">
+              <p class="text-sm text-cream/70 leading-relaxed">
                 Everything else compresses. These three got more important, not less.
               </p>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -324,7 +325,7 @@ import ImageZoom from '../../components/ImageZoom.astro';
       AI collapsed the stack.<br/>
       <span class="italic">It did not collapse the work.</span>
     </h2>
-    <div class="grid md:grid-cols-12 gap-8 md:gap-16">
+    <div class="grid md:grid-cols-12 gap-8 md:gap-12 lg:gap-16">
       <div class="md:col-span-7 max-w-reading">
         <p class="text-xl text-ink-soft leading-relaxed mb-6">
           Course Code is live. It is not pixel perfect. The screenshots on this
@@ -353,7 +354,7 @@ import ImageZoom from '../../components/ImageZoom.astro';
     <!-- TRANSITION: pivot from thesis to product -->
     <div class="mt-20 md:mt-24 pt-12 md:pt-16 border-t border-ink/10">
       <p class="font-display text-ink leading-tight max-w-[40ch]" style="font-size: clamp(1.75rem, 3vw, 2.5rem);">
-        That's the thesis. Course Code is the proof<span class="text-orange">.</span>
+        That's the thesis. Course Code is the proof<span class="brand-period">.</span>
       </p>
       <p class="mt-4 text-base text-ink-soft leading-relaxed max-w-reading">
         What follows is the product itself. The problem it solves, the insight that
@@ -480,7 +481,8 @@ import ImageZoom from '../../components/ImageZoom.astro';
   <!-- =============================== -->
   <!-- Free vs Pro -->
   <!-- =============================== -->
-  <section id="pricing" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+  <section id="pricing" class="border-t border-ink/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <p class="eyebrow mb-3">Free + Pro</p>
     <h2 class="font-display text-display-md text-ink leading-tight max-w-[24ch] mb-16">
       Utility for everyone, intelligence for Pro.
@@ -541,6 +543,7 @@ import ImageZoom from '../../components/ImageZoom.astro';
         </ul>
       </div>
     </div>
+  </div>
   </section>
 
   <!-- =============================== -->
@@ -599,76 +602,76 @@ import ImageZoom from '../../components/ImageZoom.astro';
   <section id="numbers" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <p class="eyebrow mb-3">The numbers</p>
     <h2 class="font-display text-display-md text-ink leading-tight max-w-[24ch] mb-16">
-      Growth is working. Conversion is the next problem<span class="text-orange">.</span>
+      Growth is working. Conversion is the next problem<span class="brand-period">.</span>
     </h2>
 
-    <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+    <div class="grid lg:grid-cols-3 gap-6 lg:gap-8">
       <!-- 01 Growth -->
       <div class="compare-cream">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-3">01 · Growth</p>
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange mb-3">01 · Growth</p>
         <h3 class="font-display text-2xl text-ink leading-tight mb-8">The organic story.</h3>
         <div class="space-y-5">
           <div class="flex items-baseline justify-between border-b border-ink/10 pb-3">
             <p class="stat-num">18K+</p>
-            <p class="font-mono text-xs uppercase tracking-wider text-ink-muted text-right">Courses indexed</p>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted text-right">Courses indexed</p>
           </div>
           <div class="flex items-baseline justify-between border-b border-ink/10 pb-3">
             <p class="stat-num">5.2K</p>
-            <p class="font-mono text-xs uppercase tracking-wider text-ink-muted text-right">Visitors · 30 days (PostHog)</p>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted text-right">Visitors · 30 days (PostHog)</p>
           </div>
           <div class="flex items-baseline justify-between border-b border-ink/10 pb-3">
             <p class="stat-num">+96%</p>
-            <p class="font-mono text-xs uppercase tracking-wider text-ink-muted text-right">MoM user growth</p>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted text-right">MoM user growth</p>
           </div>
           <div class="flex items-baseline justify-between">
             <p class="stat-num">$0</p>
-            <p class="font-mono text-xs uppercase tracking-wider text-ink-muted text-right">Paid acquisition spend</p>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted text-right">Paid acquisition spend</p>
           </div>
         </div>
       </div>
       <!-- 02 Acquisition -->
       <div class="compare-cream">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-3">02 · Acquisition</p>
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange mb-3">02 · Acquisition</p>
         <h3 class="font-display text-2xl text-ink leading-tight mb-8">The funnel is filling.</h3>
         <div class="space-y-5">
           <div class="flex items-baseline justify-between border-b border-ink/10 pb-3">
             <p class="stat-num">339</p>
-            <p class="font-mono text-xs uppercase tracking-wider text-ink-muted text-right">Total accounts</p>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted text-right">Total accounts</p>
           </div>
           <div class="flex items-baseline justify-between border-b border-ink/10 pb-3">
             <p class="stat-num">239</p>
-            <p class="font-mono text-xs uppercase tracking-wider text-ink-muted text-right">New accounts · 30 days</p>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted text-right">New accounts · 30 days</p>
           </div>
           <div class="flex items-baseline justify-between border-b border-ink/10 pb-3">
             <p class="stat-num">76</p>
-            <p class="font-mono text-xs uppercase tracking-wider text-ink-muted text-right">New accounts · 7 days</p>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted text-right">New accounts · 7 days</p>
           </div>
           <div class="flex items-baseline justify-between">
             <p class="stat-num">Up</p>
-            <p class="font-mono text-xs uppercase tracking-wider text-ink-muted text-right">Sign-up rate accelerating</p>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted text-right">Sign-up rate accelerating</p>
           </div>
         </div>
       </div>
       <!-- 03 Conversion -->
       <div class="compare-dark">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-3">03 · Conversion</p>
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange mb-3">03 · Conversion</p>
         <h3 class="font-display text-2xl text-cream leading-tight mb-8">The next problem to solve.</h3>
         <div class="space-y-5">
           <div class="flex items-baseline justify-between border-b border-cream/15 pb-3">
             <p class="stat-num-light">5</p>
-            <p class="font-mono text-xs uppercase tracking-wider text-cream/60 text-right">Pro subscribers ever</p>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-cream/60 text-right">Pro subscribers ever</p>
           </div>
           <div class="flex items-baseline justify-between border-b border-cream/15 pb-3">
             <p class="stat-num-light">0</p>
-            <p class="font-mono text-xs uppercase tracking-wider text-cream/60 text-right">Active subscribers today</p>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-cream/60 text-right">Active subscribers today</p>
           </div>
           <div class="flex items-baseline justify-between border-b border-cream/15 pb-3">
             <p class="stat-num-light">1%</p>
-            <p class="font-mono text-xs uppercase tracking-wider text-cream/60 text-right">Upgrade-prompt CTR</p>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-cream/60 text-right">Upgrade-prompt CTR</p>
           </div>
           <div class="flex items-baseline justify-between">
             <p class="stat-num-light">Next</p>
-            <p class="font-mono text-xs uppercase tracking-wider text-cream/60 text-right">Funnel rework underway</p>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-cream/60 text-right">Funnel rework underway</p>
           </div>
         </div>
       </div>
@@ -695,11 +698,11 @@ import ImageZoom from '../../components/ImageZoom.astro';
   <!-- =============================== -->
   <!-- Organic, by design (the SEO story as its own visual moment) -->
   <!-- =============================== -->
-  <section class="bg-ink text-cream py-24 md:py-32 border-y border-cream/10">
+  <section class="bg-ink text-cream py-24 md:py-32 border-t border-cream/10">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
       <p class="eyebrow-light mb-3">Organic, by design</p>
       <h2 class="font-display text-display-md text-cream leading-tight max-w-[28ch] mb-16">
-        The product is its own marketing<span class="text-orange">.</span>
+        The product is its own marketing<span class="brand-period">.</span>
       </h2>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-12 mb-16">
@@ -707,34 +710,34 @@ import ImageZoom from '../../components/ImageZoom.astro';
           <p class="font-display text-cream leading-none tracking-tight mb-4" style="font-size: clamp(3rem, 7vw, 5.5rem);">
             64.6K
           </p>
-          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-1">Impressions</p>
-          <p class="text-sm text-cream/70 leading-snug">Google search · last 28 days · up 47%</p>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange mb-1">Impressions</p>
+          <p class="text-sm text-cream/70 leading-snug">Google search&nbsp;· last 28 days&nbsp;· up 47%</p>
         </div>
         <div class="border-t-2 border-orange pt-6">
           <p class="font-display text-cream leading-none tracking-tight mb-4" style="font-size: clamp(3rem, 7vw, 5.5rem);">
             4.92K
           </p>
-          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-1">Clicks</p>
-          <p class="text-sm text-cream/70 leading-snug">Google search · last 28 days · up 50%</p>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange mb-1">Clicks</p>
+          <p class="text-sm text-cream/70 leading-snug">Google search&nbsp;· last 28 days&nbsp;· up 50%</p>
         </div>
         <div class="border-t-2 border-orange pt-6">
           <p class="font-display text-cream leading-none tracking-tight mb-4" style="font-size: clamp(3rem, 7vw, 5.5rem);">
             52K
           </p>
-          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-1">Pageviews</p>
-          <p class="text-sm text-cream/70 leading-snug">Last 7 days · 3.3K sessions</p>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange mb-1">Pageviews</p>
+          <p class="text-sm text-cream/70 leading-snug">Last 7 days&nbsp;· 3.3K sessions</p>
         </div>
         <div class="border-t-2 border-orange pt-6">
           <p class="font-display text-cream leading-none tracking-tight mb-4" style="font-size: clamp(3rem, 7vw, 5.5rem);">
             0
           </p>
-          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-1">Paid spend</p>
-          <p class="text-sm text-cream/70 leading-snug">No ads · no influencers · no PR</p>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange mb-1">Paid spend</p>
+          <p class="text-sm text-cream/70 leading-snug">No ads&nbsp;· no influencers&nbsp;· no PR</p>
         </div>
       </div>
 
-      <div class="pt-10 border-t border-cream/15 max-w-3xl">
-        <p class="text-xl text-cream/85 leading-relaxed">
+      <div class="pt-10 border-t border-cream/15">
+        <p class="text-xl text-cream/85 leading-relaxed max-w-3xl">
           18K+ indexed pages, written for women searching real golf course names with real
           dress code questions. The course directory <em>is</em> the SEO strategy. Every
           page exists because a woman is looking for that information at that moment.
@@ -752,9 +755,9 @@ import ImageZoom from '../../components/ImageZoom.astro';
     <div class="max-w-7xl mx-auto px-6 md:px-10">
       <p class="eyebrow mb-3">What the experiment taught</p>
       <h2 class="font-display text-display-md text-ink leading-tight max-w-[30ch] mb-16">
-        Taste leads. Everything else compresses<span class="text-orange">.</span>
+        Taste leads. Everything else compresses<span class="brand-period">.</span>
       </h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+      <div class="grid sm:grid-cols-2 gap-6 md:gap-8">
         <div class="lesson-card">
           <div class="linocut-icon">
             <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
@@ -878,8 +881,7 @@ import ImageZoom from '../../components/ImageZoom.astro';
         <div class="flex flex-wrap gap-4">
           <a
             href="/ai"
-            class="inline-flex items-center gap-2 px-6 py-3 bg-orange-deep text-cream font-mono text-xs uppercase tracking-[0.15em] hover:bg-orange-press transition-colors"
-            style="border-radius: 999px;"
+            class="btn-pill btn-pill-primary"
           >
             Read the AI operating model →
           </a>
@@ -887,8 +889,7 @@ import ImageZoom from '../../components/ImageZoom.astro';
             href="https://coursecode.golf"
             target="_blank"
             rel="noopener"
-            class="inline-flex items-center gap-2 px-6 py-3 border border-ink/30 text-ink font-mono text-xs uppercase tracking-[0.15em] hover:border-orange hover:text-orange transition-colors"
-            style="border-radius: 999px;"
+            class="btn-pill btn-pill-ghost"
           >
             See Course Code live <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
           </a>

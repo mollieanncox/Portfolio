@@ -76,7 +76,7 @@ const workHistory = [
       >
         ← Home
       </a>
-      <div class="grid md:grid-cols-12 gap-8 md:gap-16 items-center">
+      <div class="grid md:grid-cols-12 gap-8 md:gap-12 lg:gap-16 items-center">
         <div class="md:col-span-7">
           <p class="eyebrow-light mb-6 rise-1">About</p>
           <h1 class="font-display text-display-lg text-cream leading-[0.95] tracking-tight max-w-[22ch] rise-2">
@@ -179,7 +179,7 @@ const workHistory = [
             <circle cx="54" cy="56" r="2" fill="#F4EFE5"/>
           </svg>
         </div>
-        <p class="font-mono text-xs text-orange uppercase tracking-wider mb-2">Thread 01</p>
+        <p class="font-mono text-xs text-orange uppercase tracking-[0.18em] mb-2">Thread 01</p>
         <h3 class="font-display text-2xl text-ink mb-4 leading-tight">Operating model. Architecture, not just output.</h3>
         <p class="text-ink-soft leading-relaxed">
           I architect operating models that move design upstream into product strategy
@@ -202,7 +202,7 @@ const workHistory = [
             <circle cx="40" cy="56" r="3" fill="#F4EFE5"/>
           </svg>
         </div>
-        <p class="font-mono text-xs uppercase tracking-wider mb-2" style="color: #9B40C4;">Thread 02</p>
+        <p class="font-mono text-xs uppercase tracking-[0.18em] mb-2 text-purple-read">Thread 02</p>
         <h3 class="font-display text-2xl text-ink mb-4 leading-tight">Systems at scale. Build for the platform.</h3>
         <p class="text-ink-soft leading-relaxed">
           I build design systems that scale across complex platforms. Auxin at Branch
@@ -227,7 +227,7 @@ const workHistory = [
             <circle cx="60" cy="24" r="3" fill="#02101D"/>
           </svg>
         </div>
-        <p class="font-mono text-xs text-orange uppercase tracking-wider mb-2">Thread 03</p>
+        <p class="font-mono text-xs text-orange uppercase tracking-[0.18em] mb-2">Thread 03</p>
         <h3 class="font-display text-2xl text-ink mb-4 leading-tight">Business case. Tested methodologies, real data.</h3>
         <p class="text-ink-soft leading-relaxed">
           I translate design decisions into executive-ready business cases grounded in
@@ -257,8 +257,8 @@ const workHistory = [
             <circle cx="50" cy="56" r="1.5" fill="#F4EFE5"/>
           </svg>
         </div>
-        <p class="font-mono text-xs uppercase tracking-wider mb-2" style="color: #9B40C4;">Thread 04</p>
-        <h3 class="font-display text-2xl text-ink mb-4 leading-tight">Discipline research. Stress-test the assumptions.</h3>
+        <p class="font-mono text-xs uppercase tracking-[0.18em] mb-2 text-purple-read">Thread 04</p>
+        <h3 class="font-display text-2xl text-ink mb-4 leading-tight">Discipline research. <span class="whitespace-nowrap">Stress-test</span> the assumptions.</h3>
         <p class="text-ink-soft leading-relaxed">
           I run real experiments on the design function and write up what I learn.
           Course Code was the most recent. I shipped a live consumer product without
@@ -284,7 +284,7 @@ const workHistory = [
             <li class="ledger-row is-three">
               <p class="ledger-label">{job.period}</p>
               <div>
-                <p class="ledger-name">{job.company}</p>
+                <h3 class="ledger-name">{job.company}</h3>
                 <p class="font-mono text-xs uppercase tracking-[0.15em] mt-2" style="color: var(--orange-text);">{job.role}</p>
               </div>
               <p class="ledger-note">{job.note}</p>
@@ -310,15 +310,15 @@ const workHistory = [
         <div class="space-y-6">
           <div class="border-b border-ink/10 pb-6">
             <p class="font-display text-xl text-ink mb-1">Kaplan University</p>
-            <p class="text-sm text-orange font-mono uppercase tracking-wider mb-2">MBA · Summa Cum Laude</p>
+            <p class="text-xs text-orange font-mono uppercase tracking-[0.18em] mb-2">MBA · Summa Cum Laude</p>
           </div>
           <div class="border-b border-ink/10 pb-6">
             <p class="font-display text-xl text-ink mb-1">CalArts</p>
-            <p class="text-sm text-orange font-mono uppercase tracking-wider mb-2">MFA · Acting</p>
+            <p class="text-xs text-orange font-mono uppercase tracking-[0.18em] mb-2">MFA · Acting</p>
           </div>
           <div>
             <p class="font-display text-xl text-ink mb-1">University of Nebraska, Lincoln</p>
-            <p class="text-sm text-orange font-mono uppercase tracking-wider mb-2">BA · Theatre Performance</p>
+            <p class="text-xs text-orange font-mono uppercase tracking-[0.18em] mb-2">BA · Theatre Performance</p>
           </div>
         </div>
       </div>
@@ -330,8 +330,8 @@ const workHistory = [
         <div class="space-y-6">
           <!-- Speaking: conference list as a compact block -->
           <div class="border-b border-ink/10 pb-6">
-            <p class="font-display text-xl text-ink mb-3">Speaking</p>
-            <p class="text-sm text-orange font-mono uppercase tracking-wider mb-3">Selected conferences</p>
+            <h3 class="font-display text-xl text-ink mb-3">Speaking</h3>
+            <p class="text-xs text-orange font-mono uppercase tracking-[0.18em] mb-3">Selected conferences</p>
             <ul class="space-y-1.5 text-sm text-ink-soft">
               <li>Convey UX · Seattle</li>
               <li>LWT Summit · Lesbians Who Tech · San Francisco</li>
@@ -340,8 +340,8 @@ const workHistory = [
           </div>
           <!-- Podcast: hosting + guest appearances -->
           <div class="border-b border-ink/10 pb-6">
-            <p class="font-display text-xl text-ink mb-3">Podcast</p>
-            <p class="text-sm text-orange font-mono uppercase tracking-wider mb-3">Co-host & guest</p>
+            <h3 class="font-display text-xl text-ink mb-3">Podcast</h3>
+            <p class="text-xs text-orange font-mono uppercase tracking-[0.18em] mb-3">Co-host & guest</p>
             <div class="space-y-3 text-sm text-ink-soft">
               <p>Co-host of <em>Bounce</em> with Claire Flowers. Product team fails, flops, and the lessons that carry forward.</p>
               <p>Guest on <a href="https://www.youtube.com/watch?v=PZNxCsqVtRc" target="_blank" rel="noopener" class="text-ink hover:text-orange border-b border-ink/30 hover:border-orange transition-colors">LinkedIn Live: Finding the right mentor <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>.</p>
@@ -350,8 +350,8 @@ const workHistory = [
           </div>
           <!-- Teaching: Maven + UNL combined -->
           <div class="border-b border-ink/10 pb-6">
-            <p class="font-display text-xl text-ink mb-3">Teaching</p>
-            <p class="text-sm text-orange font-mono uppercase tracking-wider mb-3">Maven · UNL since 2013</p>
+            <h3 class="font-display text-xl text-ink mb-3">Teaching</h3>
+            <p class="text-xs text-orange font-mono uppercase tracking-[0.18em] mb-3">Maven · UNL since 2013</p>
             <div class="space-y-3 text-sm text-ink-soft">
               <p><strong class="text-ink">Design Career Catalyst on Maven.</strong> 3-week cohort course for senior designers ready to lead.</p>
               <p><strong class="text-ink">UNL Adjunct Faculty.</strong> Teaching UX/UI design, design systems, and atomic design at the University of Nebraska, Lincoln since 2013.</p>
@@ -373,15 +373,15 @@ const workHistory = [
       <div class="grid md:grid-cols-2 gap-6 md:gap-8">
         {
           leadershipTestimonials.map((t) => (
-            <figure class="p-8 md:p-10 bg-cream border border-ink/10" style="border-radius: 18px;">
+            <figure class="p-8 md:p-10 bg-cream border border-ink/10 flex flex-col" style="border-radius: 16px;">
               <!-- Quote mark glyph -->
               <p class="font-display text-5xl text-orange leading-none mb-4">"</p>
               <blockquote class="text-lg text-ink-soft leading-relaxed mb-8">
                 {t.quote}
               </blockquote>
-              <figcaption class="pt-6 border-t border-ink/10">
+              <figcaption class="mt-auto pt-6 border-t border-ink/10">
                 <p class="font-display text-lg text-ink">{t.name}</p>
-                <p class="font-mono text-xs text-orange mt-1 uppercase tracking-wider">{t.role}</p>
+                <p class="font-mono text-xs text-orange mt-1 uppercase tracking-[0.18em]">{t.role}</p>
               </figcaption>
             </figure>
           ))
