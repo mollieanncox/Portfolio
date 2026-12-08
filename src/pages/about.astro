@@ -12,16 +12,6 @@ const leadershipTestimonials = [
     name: "Mandi Saeteun",
     role: "Product Design Manager",
   },
-  {
-    quote: "One of the standout qualities of Mollie is her commitment to mentorship. She invests time in developing her team's skills, encouraging them to push boundaries and explore new ideas.",
-    name: "Dani Weidner",
-    role: "Senior Product Designer",
-  },
-  {
-    quote: "Mollie's mentorship was transformative for my career. She consistently set clear goals, provided actionable feedback, and created opportunities for me to stretch and develop new skills.",
-    name: "Jeff Nissen",
-    role: "Senior Product Designer",
-  },
 ];
 const workHistory = [
   {
@@ -288,20 +278,20 @@ const workHistory = [
       <h2 class="font-display text-display-md text-ink leading-tight max-w-[24ch] mb-16">
         Twenty years across the work.
       </h2>
-      <div class="grid md:grid-cols-2 gap-4 md:gap-6">
+      <ol class="ledger">
         {
           workHistory.map((job) => (
-            <div class="p-6 md:p-7 bg-cream border border-ink/10 h-full flex flex-col" style="border-radius: 12px;">
-              <div class="flex items-baseline justify-between mb-3 gap-4">
-                <p class="font-display text-xl text-ink leading-tight">{job.company}</p>
-                <p class="font-mono text-xs text-ink-muted uppercase tracking-wider shrink-0">{job.period}</p>
+            <li class="ledger-row is-three">
+              <p class="ledger-label">{job.period}</p>
+              <div>
+                <p class="ledger-name">{job.company}</p>
+                <p class="font-mono text-xs uppercase tracking-[0.15em] mt-2" style="color: var(--orange-text);">{job.role}</p>
               </div>
-              <p class="text-sm text-orange font-mono uppercase tracking-wider mb-3">{job.role}</p>
-              <p class="text-sm text-ink-soft leading-relaxed">{job.note}</p>
-            </div>
+              <p class="ledger-note">{job.note}</p>
+            </li>
           ))
         }
-      </div>
+      </ol>
       <p class="mt-10 text-sm text-ink-muted leading-relaxed max-w-reading">
         Plus earlier creative leadership roles at Thought District (digital agency, $1.2M+ client budgets) and HobbyTown (national retail franchise, helped grow annual sales to $300M+).
       </p>
@@ -382,7 +372,7 @@ const workHistory = [
       </h2>
       <div class="grid md:grid-cols-2 gap-6 md:gap-8">
         {
-          leadershipTestimonials.map((t, i) => (
+          leadershipTestimonials.map((t) => (
             <figure class="p-8 md:p-10 bg-cream border border-ink/10" style="border-radius: 18px;">
               <!-- Quote mark glyph -->
               <p class="font-display text-5xl text-orange leading-none mb-4">"</p>
@@ -398,8 +388,8 @@ const workHistory = [
         }
       </div>
       <p class="mt-10 text-sm text-ink-muted">
-        <a href="/teaching" class="hover:text-orange border-b border-ink-muted/30 hover:border-orange transition-colors tap-pad">
-          Read more testimonials from designers I've taught and mentored →
+        <a href="/teaching#mentees" class="hover:text-orange border-b border-ink-muted/30 hover:border-orange transition-colors tap-pad">
+          Read more testimonials from designers I've taught and mentored <span aria-hidden="true">→</span>
         </a>
       </p>
     </div>

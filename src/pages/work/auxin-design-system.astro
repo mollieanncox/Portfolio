@@ -129,12 +129,21 @@ import CaseClose from '../../components/CaseClose.astro';
     problem="The existing design system was struggling to keep up: components had drifted, custom one-offs had multiplied, design tokens were inconsistent, and dark mode was unsupported."
     work="Rebuilt the building blocks, then set a formal governance model: a moratorium on custom components, a structured intake process, and a defined ownership model between design and engineering."
     result="94% system adoption across the modernized product surface against a 90% target, 2× throughput per product pod, and zero custom components built outside the system since governance went live."
+    index={[
+      { href: '#before-after', label: 'Before and after' },
+      { href: '#results', label: 'Results' },
+      { href: '#approach', label: 'Approach' },
+      { href: '#governance', label: 'Governance' },
+      { href: '#production', label: 'In production' },
+      { href: '#lessons', label: 'Lessons' },
+      { href: '#next', label: 'Next case' },
+    ]}
   />
 
   <!-- =============================== -->
   <!-- BEFORE AND AFTER (the product transformation) -->
   <!-- =============================== -->
-  <section class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
+  <section id="before-after" class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
       <p class="eyebrow mb-3">Before and after</p>
       <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-6">
@@ -258,7 +267,7 @@ import CaseClose from '../../components/CaseClose.astro';
   <!-- =============================== -->
   <!-- THE RESULTS (the case study's outcome) -->
   <!-- =============================== -->
-  <section class="bg-ink text-cream py-24 md:py-32 border-y border-cream/10">
+  <section id="results" class="bg-ink text-cream py-24 md:py-32 border-y border-cream/10">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
       <p class="eyebrow-light mb-3">What the system did</p>
       <h2 class="font-display text-display-md text-cream leading-tight max-w-[32ch] mb-16">
@@ -347,7 +356,7 @@ import CaseClose from '../../components/CaseClose.astro';
   <!-- =============================== -->
   <!-- THREE-PILLAR APPROACH -->
   <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+  <section id="approach" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <p class="eyebrow mb-3">The approach</p>
     <h2 class="font-display text-display-md text-ink leading-tight max-w-[26ch] mb-16">
       Foundation, governance, adoption.
@@ -531,68 +540,47 @@ import CaseClose from '../../components/CaseClose.astro';
       <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-16">
         What we built, what we shipped, what we measured.
       </h2>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+      <!-- Nine artifacts, filed under the three parts of the approach above -->
+      <dl class="ledger">
         {[
-          {
-            num: '01',
-            name: 'Component library',
-            desc: 'Reusable components across primitives, composites, and patterns. Versioned, documented, and synchronized between Figma and code.',
-          },
-          {
-            num: '02',
-            name: 'Storybook integration',
-            desc: 'Live component playground for engineers. Documentation, props, states, and accessibility specs in one place.',
-          },
-          {
-            num: '03',
-            name: 'Canonical spec repository',
-            desc: 'Single source of truth for component specifications, design tokens, and usage guidelines accessible to design and engineering.',
-          },
-          {
-            num: '04',
-            name: 'Public documentation',
-            desc: 'Public-facing system documentation for designers, engineers, and product partners. Adoption requires accessibility.',
-          },
-          {
-            num: '05',
-            name: 'Governance model',
-            desc: 'Formal governance with named owners, decision rights, and a moratorium on new custom components. Rules of the road.',
-          },
-          {
-            num: '06',
-            name: 'Intake process',
-            desc: 'Structured intake for new component requests. Triage, prioritization, and a defined path from request to release.',
-          },
-          {
-            num: '07',
-            name: 'Production audit',
-            desc: 'Full audit of live product surfaces to map system drift, inconsistency, and the cost of custom one-offs.',
-          },
-          {
-            num: '08',
-            name: 'Dark mode readiness',
-            desc: 'Feasibility assessment, token architecture, and roadmap for dark mode support across the platform.',
-          },
-          {
-            num: '09',
-            name: 'Training sessions',
-            desc: 'Structured onboarding and training for designers and engineers adopting the system. Reduces support burden.',
-          },
-        ].map((item) => (
-          <div class="p-6 md:p-7 bg-cream border border-ink/10 h-full flex flex-col" style="border-radius: 12px;">
-            <p class="font-mono text-xs text-orange uppercase tracking-wider mb-3">{item.num}</p>
-            <p class="font-display text-xl text-ink mb-3 leading-tight">{item.name}</p>
-            <p class="text-sm text-ink-soft leading-relaxed">{item.desc}</p>
+          { group: 'Foundation', items: [
+            { name: 'Component library', desc: 'Reusable components across primitives, composites, and patterns. Versioned, documented, and synchronized between Figma and code.' },
+            { name: 'Production audit', desc: 'Full audit of live product surfaces to map system drift, inconsistency, and the cost of custom one-offs.' },
+            { name: 'Dark mode readiness', desc: 'Feasibility assessment, token architecture, and roadmap for dark mode support across the platform.' },
+          ] },
+          { group: 'Governance', items: [
+            { name: 'Governance model', desc: 'Formal governance with named owners, decision rights, and a moratorium on new custom components. Rules of the road.' },
+            { name: 'Intake process', desc: 'Structured intake for new component requests. Triage, prioritization, and a defined path from request to release.' },
+          ] },
+          { group: 'Adoption', items: [
+            { name: 'Storybook integration', desc: 'Live component playground for engineers. Documentation, props, states, and accessibility specs in one place.' },
+            { name: 'Canonical spec repository', desc: 'Single source of truth for component specifications, design tokens, and usage guidelines accessible to design and engineering.' },
+            { name: 'Public documentation', desc: 'Public-facing system documentation for designers, engineers, and product partners. Adoption requires accessibility.' },
+            { name: 'Training sessions', desc: 'Structured onboarding and training for designers and engineers adopting the system. Reduces support burden.' },
+          ] },
+        ].map((row) => (
+          <div class="ledger-row">
+            <dt class="ledger-label">{row.group}</dt>
+            <dd>
+              <ul class="ledger-items">
+                {row.items.map((item) => (
+                  <li>
+                    <p class="ledger-name">{item.name}</p>
+                    <p class="ledger-note">{item.desc}</p>
+                  </li>
+                ))}
+              </ul>
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
     </div>
   </section>
 
   <!-- =============================== -->
   <!-- THE GOVERNANCE FLOW (intake → triage → tracked → done) -->
   <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+  <section id="governance" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <p class="eyebrow mb-3">The governance flow</p>
     <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-12">
       How a request becomes a tracked, finished system change.
@@ -758,7 +746,7 @@ import CaseClose from '../../components/CaseClose.astro';
   <!-- =============================== -->
   <!-- THE SYSTEM IN PRODUCTION (uniform 2x2 gallery) -->
   <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+  <section id="production" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <p class="eyebrow mb-3">The system in production</p>
     <h2 class="font-display text-display-md text-ink leading-tight max-w-[32ch] mb-6">
       One system. Many surfaces. Two themes<span class="text-orange">.</span>
@@ -886,7 +874,7 @@ import CaseClose from '../../components/CaseClose.astro';
   <!-- =============================== -->
   <!-- Lessons (3-up) -->
   <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+  <section id="lessons" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <p class="eyebrow mb-3">What I learned</p>
     <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-16">
       Three lessons for anyone scaling a system.
@@ -950,7 +938,7 @@ import CaseClose from '../../components/CaseClose.astro';
   <!-- =============================== -->
   <!-- Meta-point -->
   <!-- =============================== -->
-  <section class="grid-backdrop overflow-hidden border-b border-ink/10">
+  <section id="meta" class="grid-backdrop overflow-hidden border-b border-ink/10">
     <div class="grid-backdrop-band-top"></div>
     <div class="grid-backdrop-band-bottom"></div>
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-28 md:py-36 relative z-10">

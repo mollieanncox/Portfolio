@@ -217,7 +217,7 @@ Each showcase card and case study hero carries its own wash over the dark ground
 - **Title** (500, clamp(1.75rem, 3vw, 2.75rem), 1.1): Headings inside long-form case studies, and card titles at 1.5rem.
 - **Body** (400, 1.125rem, 1.625): Running copy in Ink Soft, held to about 70 characters per line (the `reading` measure, 48ch of Satoshi). Lead paragraphs step up to 1.25rem or 1.5rem.
 - **Label** (400, 0.75rem, 0.18em, uppercase): Eyebrows, stat captions, button text, metadata. Button text tightens to 0.15em. No label is set smaller than 0.75rem.
-- **Pull quote** (500 italic, 1.5rem): A short line in New Spirit italic, Signal Orange, set beneath the middle column of a three-column block.
+- **Pull quote** (500 italic, 1.5rem): A short line in New Spirit italic, Signal Orange, set beneath the middle column of a three-column block or beneath the ledger row it belongs to.
 
 Body copy is upright. Satoshi italic appears only for a single emphasized word, a title, or a short caption. Emphasis inside a headline is New Spirit italic.
 
@@ -312,8 +312,12 @@ Every label in a hero diagram is one size: JetBrains Mono at 13.5 units of a 480
 ### Case Brief
 Three ledger columns directly under a case study hero: Problem, What I did, Result. A monospace label in Ink Muted over one or two sentences of body copy at 1.125rem, divided by Ink hairlines. On phones the columns stack into rows. Every sentence comes from the case study beneath it.
 
+Under the columns sits the section index: a hairline, the label "On this page" in Ink Muted, then four to seven monospace links to the page's sections, each 44px tall, underlined in Ink at 25% and turning Signal Orange Deep on hover. The labels are the page's own eyebrows, shortened, and the last is always "Next case". The index wraps onto more lines on phones.
+
+A case may open on its evidence when the evidence is the story. Linear Migration puts its scorecard between the hero and the brief; Branch Repositioning puts the $1M save there. The brief and index then follow it.
+
 ### Case Close and Contact Band
-Every case study ends with the next case as a serif link, a way back to all work, and the contact pills. Every other page ends with the contact band: the ruled-paper ground, a voice eyebrow, a serif invitation and the same pills. A page may set its own eyebrow, invitation and one extra ghost pill, as Teaching does; the address and the pair of pills do not change. The address is shown as selectable text beside them. The not-found page carries the same address block under its links. Each of these blocks is the page's `#contact` target, and anchor jumps stop 20px below the header so the block clears it.
+Every case study ends with the next case as a serif link, a way back to all work, and the contact pills. Every other page ends with the contact band: the ruled-paper ground, a voice eyebrow, a serif invitation and the same pills. The band is the page's only ending; no summary band sits above it. A page may set its own eyebrow, invitation and one extra ghost pill, as Teaching does; the address and the pair of pills do not change. The address is shown as selectable text beside them. The not-found page carries the same address block under its links. The case close is also the page's `#next` target for the section index. Each of these blocks is the page's `#contact` target, and anchor jumps stop 20px below the header so the block clears it.
 
 ### Flow Steps
 The phone form of a process diagram. The same steps run top to bottom as an ordered list: a 32px outlined numeral, a serif step name, a short note, joined by an Ink hairline rail. The drawn diagram replaces it once its labels can be read (640px for the small before and after pictures, 1024px for the wide flows). A diagram label is never left to shrink below about 10px. In a case study hero the list sits on Ink: Cream names, notes in Cream at 70%, a Cream hairline rail or a Signal Orange one where the drawing's spine is orange, and the drawing's thread labels as monospace lines above and below the steps.
@@ -327,8 +331,11 @@ One full-screen Ink dialog for every "view at full size" thumbnail. The image op
 ### Video Frame
 A 16:9 Ink frame with a 16px corner. It holds a still from the video under a Cream play disc with an Ink triangle; the disc turns Signal Orange Deep on hover. The player loads in place only when the still is pressed, so nothing is fetched from the video host before then. Beneath, the caption sits left and a "Watch on YouTube ↗" text link sits right. Without scripts, or when the player is blocked, the still is a plain link to the video.
 
-### Tool Card
-A hairline cell with a 12px corner and no fill: a monospace category label, a serif name, one line of body copy. It does not lift or shadow on hover, because it is not a control.
+### Ledger Rows
+An inventory set as ruled rows instead of a grid of cards. A 2px Ink rule opens the ledger and an Ink hairline closes each row. From 768px a row is two or three columns on one baseline: a monospace label in Ink Muted in an 11rem margin (a group, a period, a number), a serif name at 1.25rem, and a note in body copy held to 64 characters. Below 768px the parts stack. Variants: a row with a status pill at the right for the Linear scorecard (HIT is a Signal Orange Deep pill, PARTIAL an Ink outline, so the two differ by shape as well as color), a row whose label column holds a named entry, and a row that groups several entries under one label, as the Auxin artifacts and the Course Code stack do. Used for the career history on About, the cost rules on the AI page, and the lessons and decisions on Linear and Branch. Rows are not controls and do not respond to hover.
+
+### Disclosure
+Supporting detail that a reader may skip sits behind a native disclosure: a 2px Ink rule, a serif title at 1.5rem, and a drawn plus at the right that closes to a minus when open. The whole summary row is the control, at least 44px tall, and it takes the standard focus ring. Used once, for the six cost rules on the AI page. The headline result stays outside it.
 
 ### Ledger Facts
 A definition list set as ledger rows: a monospace label in a fixed left column, the value in body copy at 1.125rem, an Ink hairline above each row. Used under the homepage statement for role, scope and founder facts.
@@ -348,7 +355,8 @@ Used for the operating model work. A full-width row opened by a hairline that tu
 - **Do** make every action a full pill in monospace capitals.
 - **Do** separate sections with ground color and Ink hairlines at 10%.
 - **Do** use Crayon Purple as the second pen: the author's voice on the homepage, the alternate label or mark in a sequence elsewhere.
-- **Do** open every case study with the three-column brief and close it with the next case and the contact pills.
+- **Do** open every case study with the three-column brief and its section index, and close it with the next case and the contact pills.
+- **Do** set an inventory of three or more like items as ledger rows, and say a thing on one page only: the AI page carries the operating model, the Course Code case carries the experiment.
 - **Do** ring keyboard focus in Signal Orange, 2px wide and 3px off the element. The voice button takes a Crayon Purple ring.
 - **Do** gate every movement behind the visitor's motion preference.
 

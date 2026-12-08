@@ -1,26 +1,40 @@
 ---
 // The case in three lines, directly under the hero: what was wrong, what I did,
 // what came of it. Every sentence is lifted from the case study below it.
+// `index` adds one line of jump links to the sections that follow.
 interface Props {
   problem: string;
   work: string;
   result: string;
+  index?: { href: string; label: string }[];
 }
-const { problem, work, result } = Astro.props;
+const { problem, work, result, index = [] } = Astro.props;
 ---
 <section class="border-b border-ink/10" aria-label="The case in brief">
-  <dl class="case-brief max-w-7xl mx-auto px-6 md:px-10 py-12 md:py-16">
-    <div>
-      <dt>Problem</dt>
-      <dd>{problem}</dd>
-    </div>
-    <div>
-      <dt>What I did</dt>
-      <dd>{work}</dd>
-    </div>
-    <div>
-      <dt>Result</dt>
-      <dd>{result}</dd>
-    </div>
-  </dl>
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-12 md:py-16">
+    <dl class="case-brief">
+      <div>
+        <dt>Problem</dt>
+        <dd>{problem}</dd>
+      </div>
+      <div>
+        <dt>What I did</dt>
+        <dd>{work}</dd>
+      </div>
+      <div>
+        <dt>Result</dt>
+        <dd>{result}</dd>
+      </div>
+    </dl>
+    {index.length > 0 && (
+      <nav class="case-index" aria-label="On this page">
+        <span class="case-index-label" aria-hidden="true">On this page</span>
+        <ul>
+          {index.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </div>
 </section>

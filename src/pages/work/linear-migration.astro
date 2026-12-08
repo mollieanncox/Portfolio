@@ -98,66 +98,71 @@ import CaseClose from '../../components/CaseClose.astro';
     </div>
   </section>
 
-  <CaseBrief
-    problem="Our Jira instance had years of accumulated complexity. The proposed fix was months of contractor-led cleanup."
-    work="Designed a six-week live pilot: real engineers doing real work, benchmarked in both systems, against five target metrics set before the pilot started."
-    result="Four targets hit, one partial, zero misses. The migration moved forward as a full org cut-over."
-  />
-
   <!-- =============================== -->
-  <!-- The headline result -->
+  <!-- The scorecard: this case leads with its evidence, straight under the hero -->
   <!-- =============================== -->
-  <section class="grid-backdrop border-b border-ink/10 overflow-hidden">
-    <div class="grid-backdrop-band-top"></div>
-    <div class="grid-backdrop-band-bottom"></div>
-    <div class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28 relative z-10">
-      <p class="eyebrow mb-12">The result</p>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-12">
-        <div>
-          <p class="stat-hero">2.7×</p>
-          <p class="stat-hero-label">Issues created per engineer, per week</p>
-        </div>
-        <div>
-          <p class="stat-hero">93%</p>
-          <p class="stat-hero-label">Cycle completion, third cycle (100%, 87%, 93%)</p>
-        </div>
-        <div>
-          <p class="stat-hero">5.0</p>
-          <p class="stat-hero-label">Satisfaction, out of 5</p>
-        </div>
-        <div>
-          <p class="stat-hero">6wk</p>
-          <p class="stat-hero-label">Pilot duration</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =============================== -->
-  <!-- Quote callout -->
-  <!-- =============================== -->
-  <section class="bg-ink text-cream py-24 md:py-32">
-    <div class="max-w-7xl mx-auto px-6 md:px-10">
-      <p class="eyebrow-light mb-8">Voice of the engineer</p>
-      <blockquote class="font-display text-cream leading-[1.05] tracking-tight max-w-[24ch]" style="font-size: clamp(2rem, 5vw, 4rem);">
-        "Please let us keep using Linear. I desperately do not want to go back to Jira<span class="text-orange">."</span>
-      </blockquote>
-      <p class="mt-8 font-mono text-sm text-cream/60 uppercase tracking-wider">Pilot engineer · Post-pilot survey</p>
-    </div>
-  </section>
-
-  <!-- =============================== -->
-  <!-- Metrics breakdown -->
-  <!-- =============================== -->
-  <section class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
+  <section id="scorecard" class="bg-cream-warm/40 border-b border-ink/10 py-20 md:py-28">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
       <p class="eyebrow mb-3">Five metrics, set before the pilot started</p>
       <h2 class="font-display text-display-md text-ink leading-tight max-w-[26ch] mb-16">
         Four targets hit. One partial. Zero misses.
       </h2>
 
+      <ol class="ledger">
+        {[
+          {
+            metric: 'Issue creation frequency',
+            target: 'Target: 2× increase',
+            result: '2.7× issues created per engineer, per week',
+            status: 'HIT',
+          },
+          {
+            metric: 'Engineer satisfaction',
+            target: 'Target: 4.0+ in Linear',
+            result: '5.0/5 overall. Every dimension above 4.0.',
+            status: 'HIT',
+          },
+          {
+            metric: 'Cycle completion rate',
+            target: 'Target: stable or improved',
+            result: '100%, 87%, 93% across first three cycles. Planning 4 cycles ahead.',
+            status: 'HIT',
+          },
+          {
+            metric: '% of work tracked',
+            target: 'Target: 80%+',
+            result: '4 of 5 respondents at 75 to 100%. Most issues tied to a project.',
+            status: 'HIT',
+          },
+          {
+            metric: 'Issue resolution time',
+            target: 'Target: faster',
+            result: 'Median work time under 2 days. Jira baseline unavailable in export.',
+            status: 'PARTIAL',
+          },
+        ].map((row) => (
+          <li class="ledger-row is-status">
+            <div>
+              <p class="ledger-name">{row.metric}</p>
+              <p class="font-mono text-xs text-ink-muted mt-2">{row.target}</p>
+            </div>
+            <p class="ledger-note">{row.result}</p>
+            <p class="md:text-right">
+              <span
+                class={`inline-block font-mono text-xs uppercase tracking-[0.15em] px-3 py-1 ${
+                  row.status === 'HIT' ? 'bg-orange-deep text-cream' : 'border border-ink/40 text-ink'
+                }`}
+                style="border-radius: 999px;"
+              >
+                {row.status}
+              </span>
+            </p>
+          </li>
+        ))}
+      </ol>
+
       <!-- Throughput visual: before/after bar comparison -->
-      <div class="mb-16 p-8 md:p-12 bg-cream border border-ink/10" style="border-radius: 16px;">
+      <div class="mt-16 md:mt-20">
         <div class="grid md:grid-cols-12 gap-8 md:gap-12 items-center">
           <!-- Headline + caption -->
           <div class="md:col-span-4">
@@ -196,66 +201,39 @@ import CaseClose from '../../components/CaseClose.astro';
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="space-y-4">
-        {[
-          {
-            metric: 'Issue creation frequency',
-            target: 'Target: 2× increase',
-            result: '2.7× issues created per engineer, per week',
-            status: 'HIT',
-          },
-          {
-            metric: 'Engineer satisfaction',
-            target: 'Target: 4.0+ in Linear',
-            result: '5.0/5 overall. Every dimension above 4.0.',
-            status: 'HIT',
-          },
-          {
-            metric: 'Cycle completion rate',
-            target: 'Target: stable or improved',
-            result: '100%, 87%, 93% across first three cycles. Planning 4 cycles ahead.',
-            status: 'HIT',
-          },
-          {
-            metric: '% of work tracked',
-            target: 'Target: 80%+',
-            result: '4 of 5 respondents at 75 to 100%. Most issues tied to a project.',
-            status: 'HIT',
-          },
-          {
-            metric: 'Issue resolution time',
-            target: 'Target: faster',
-            result: 'Median work time under 2 days. Jira baseline unavailable in export.',
-            status: 'PARTIAL',
-          },
-        ].map((row) => (
-          <div class="grid md:grid-cols-12 gap-4 py-6 px-6 bg-cream border border-ink/10 items-start" style="border-radius: 12px;">
-            <div class="md:col-span-3">
-              <p class="font-display text-lg text-ink">{row.metric}</p>
-              <p class="font-mono text-xs text-ink-muted mt-1">{row.target}</p>
-            </div>
-            <div class="md:col-span-7 text-ink-soft">{row.result}</div>
-            <div class="md:col-span-2 md:text-right">
-              <span
-                class={`font-mono text-xs uppercase tracking-[0.15em] px-3 py-1 ${
-                  row.status === 'HIT' ? 'bg-orange-deep text-cream' : 'bg-cream-warm text-ink'
-                }`}
-                style="border-radius: 999px;"
-              >
-                {row.status}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
+
+  <CaseBrief
+    problem="Our Jira instance had years of accumulated complexity. The proposed fix was months of contractor-led cleanup."
+    work="Designed a six-week live pilot: real engineers doing real work, benchmarked in both systems, against five target metrics set before the pilot started."
+    result="Four targets hit, one partial, zero misses. The migration moved forward as a full org cut-over."
+    index={[
+      { href: '#decision', label: 'The decision' },
+      { href: '#work', label: 'What I did' },
+      { href: '#meta', label: 'Meta-point' },
+      { href: '#next', label: 'Next case' },
+    ]}
+  />
+
+  <!-- =============================== -->
+  <!-- Quote callout -->
+  <!-- =============================== -->
+  <section class="bg-ink text-cream py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <p class="eyebrow-light mb-8">Voice of the engineer</p>
+      <blockquote class="font-display text-cream leading-[1.05] tracking-tight max-w-[24ch]" style="font-size: clamp(2rem, 5vw, 4rem);">
+        "Please let us keep using Linear. I desperately do not want to go back to Jira<span class="text-orange">."</span>
+      </blockquote>
+      <p class="mt-8 font-mono text-sm text-cream/60 uppercase tracking-wider">Pilot engineer · Post-pilot survey</p>
     </div>
   </section>
 
   <!-- =============================== -->
   <!-- THREE PILLARS: Question · Method · Recommendation -->
   <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+  <section id="decision" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <div class="pillar-grid">
 
       <!-- Question -->
@@ -356,76 +334,44 @@ import CaseClose from '../../components/CaseClose.astro';
   </section>
 
   <!-- =============================== -->
-  <!-- Lessons three-up -->
+  <!-- What I did: three rows, no cards -->
   <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-    <p class="eyebrow mb-3">What I did</p>
-    <h2 class="font-display text-display-md text-ink leading-tight max-w-[26ch] mb-16">
-      The question, the test, the dissent.
-    </h2>
-
-    <div class="grid md:grid-cols-3 gap-6 md:gap-8">
-      <div class="lesson-card">
-        <div class="linocut-icon">
-          <!-- Magnifier on doc -->
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <rect x="20" y="14" width="36" height="50" fill="#E13D0F" stroke="#02101D" stroke-width="3"/>
-            <line x1="26" y1="24" x2="48" y2="24" stroke="#F4EFE5" stroke-width="2"/>
-            <line x1="26" y1="32" x2="48" y2="32" stroke="#F4EFE5" stroke-width="2"/>
-            <line x1="26" y1="40" x2="42" y2="40" stroke="#F4EFE5" stroke-width="2"/>
-            <circle cx="52" cy="52" r="10" fill="#02101D"/>
-            <circle cx="52" cy="52" r="6" fill="#F4EFE5"/>
-            <line x1="58" y1="58" x2="68" y2="68" stroke="#02101D" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <h3 class="font-display text-xl text-ink mb-4 leading-tight">Framing the right question.</h3>
-        <p class="text-ink-soft leading-relaxed">
-          Most "tooling decision" stories are project-management fables. The leverage
+  <section id="work" class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <p class="eyebrow mb-3">What I did</p>
+      <h2 class="font-display text-display-md text-ink leading-tight max-w-[26ch] mb-16">
+        The question, the test, the dissent.
+      </h2>
+      <ol class="ledger">
+        <li class="ledger-row is-named">
+          <h3 class="ledger-name">Framing the right question.</h3>
+          <p class="ledger-note">
+            Most "tooling decision" stories are project-management fables. The leverage
           is reframing it as capability versus cost, not Jira versus Linear.
-        </p>
-      </div>
-
-      <div class="lesson-card">
-        <div class="linocut-icon">
-          <!-- Trophy / accountability -->
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <path d="M28 16 L 52 16 L 50 40 C 50 46, 46 50, 40 50 C 34 50, 30 46, 30 40 Z" fill="#E13D0F" stroke="#02101D" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M28 20 L 18 20 L 18 28 C 18 34, 24 36, 30 36" fill="none" stroke="#02101D" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M52 20 L 62 20 L 62 28 C 62 34, 56 36, 50 36" fill="none" stroke="#02101D" stroke-width="2.5" stroke-linecap="round"/>
-            <rect x="34" y="50" width="12" height="8" fill="#02101D"/>
-            <rect x="28" y="58" width="24" height="6" fill="#02101D"/>
-          </svg>
-        </div>
-        <h3 class="font-display text-xl text-ink mb-4 leading-tight">Holding the test accountable.</h3>
-        <p class="text-ink-soft leading-relaxed">
-          Five target metrics set before the pilot, not after. Methodology designed
+          </p>
+        </li>
+        <li class="ledger-row is-named">
+          <h3 class="ledger-name">Holding the test accountable.</h3>
+          <p class="ledger-note">
+            Five target metrics set before the pilot, not after. Methodology designed
           to be defensible to dissenters. Result presented as a business case.
-        </p>
-      </div>
-
-      <div class="lesson-card">
-        <div class="linocut-icon">
-          <!-- Speech bubble / persuasion -->
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <path d="M14 22 L 14 50 C 14 54, 18 58, 22 58 L 32 58 L 38 68 L 44 58 L 58 58 C 62 58, 66 54, 66 50 L 66 22 C 66 18, 62 14, 58 14 L 22 14 C 18 14, 14 18, 14 22 Z" fill="#E13D0F" stroke="#02101D" stroke-width="3" stroke-linejoin="round"/>
-            <line x1="22" y1="28" x2="58" y2="28" stroke="#F4EFE5" stroke-width="2"/>
-            <line x1="22" y1="36" x2="58" y2="36" stroke="#F4EFE5" stroke-width="2"/>
-            <line x1="22" y1="44" x2="46" y2="44" stroke="#F4EFE5" stroke-width="2"/>
-          </svg>
-        </div>
-        <h3 class="font-display text-xl text-ink mb-4 leading-tight">Managing the dissent.</h3>
-        <p class="text-ink-soft leading-relaxed">
-          When the data is too good, the dissent gets sharper. Solution engineering
+          </p>
+        </li>
+        <li class="ledger-row is-named">
+          <h3 class="ledger-name">Managing the dissent.</h3>
+          <p class="ledger-note">
+            When the data is too good, the dissent gets sharper. Solution engineering
           sessions to address concerns directly before the cutover decision.
-        </p>
-      </div>
+          </p>
+        </li>
+      </ol>
     </div>
   </section>
 
   <!-- =============================== -->
   <!-- Meta-point -->
   <!-- =============================== -->
-  <section class="grid-backdrop overflow-hidden border-b border-ink/10">
+  <section id="meta" class="grid-backdrop overflow-hidden border-b border-ink/10">
     <div class="grid-backdrop-band-top"></div>
     <div class="grid-backdrop-band-bottom"></div>
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-28 md:py-36 relative z-10">

@@ -27,15 +27,6 @@ import ContactBand from '../components/ContactBand.astro';
         treating AI like a co-founder instead of a calculator.
       </p>
 
-      <!-- The hypothesis: the thesis carried over from Course Code -->
-      <div class="mt-10 py-6 border-y border-orange/30 max-w-[48ch] rise-4">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-orange font-semibold mb-3">The hypothesis</p>
-        <p class="font-display text-cream leading-[1.1] tracking-tight" style="font-size: clamp(1.5rem, 2.4vw, 2rem);">
-          AI can execute<span class="text-orange">.</span><br/>
-          Taste cannot be delegated<span class="text-orange">.</span>
-        </p>
-      </div>
-
       <!-- 3-stat visual moment: gives the hero data weight -->
       <div class="mt-20 grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-12 pt-10 border-t border-cream/15 max-w-3xl rise-5" data-plx="-0.03" style="will-change: transform;">
         <div class="flex items-center gap-5 sm:block">
@@ -191,7 +182,7 @@ import ContactBand from '../components/ContactBand.astro';
           <p class="eyebrow mb-8">What I own. Non-delegable.</p>
           <div class="space-y-4">
             {[
-              { what: 'Taste', why: 'Cannot be delegated. The hypothesis this page tests.' },
+              { what: 'Taste', why: 'Cannot be delegated.' },
               { what: 'Judgment', why: 'The hundred small calls about what this product is, who it is for, and what it refuses to be' },
               { what: 'Brand direction and voice', why: "The product is the voice. Generic is the enemy of taste" },
               { what: 'Pricing and positioning', why: 'Requires market intuition and judgment' },
@@ -355,29 +346,12 @@ import ContactBand from '../components/ContactBand.astro';
       <h2 class="font-display text-display-md text-ink leading-tight max-w-[24ch] mb-12">
         The part most AI evangelists skip.
       </h2>
-      <div class="max-w-reading mb-16">
+      <div class="max-w-reading mb-12">
         <p class="text-xl text-ink-soft leading-relaxed">
           Running AI at production scale without cost controls is how you burn $13
           in one morning because a heartbeat cron started reading a bloated JSON
           file. I learned this the expensive way.
         </p>
-      </div>
-      <p class="eyebrow mb-6">Six rules</p>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-16">
-        {[
-          { num: '01', rule: 'No new scheduled jobs without explicit approval', why: 'Cron jobs compound. Each one adds a fixed recurring cost forever.' },
-          { num: '02', rule: 'The expensive model is for strategy only', why: 'The model split is non-negotiable. Sonnet for execution, Opus for strategy, Haiku for fallbacks.' },
-          { num: '03', rule: 'New topic, new session', why: 'Session hygiene. Long sessions compound token burn exponentially.' },
-          { num: '04', rule: 'Big work gets its own isolated context', why: 'Coding over 50 lines or deep research goes to a subagent.' },
-          { num: '05', rule: 'Keep the always-loaded files small', why: 'Root files auto-load on every session. Heartbeat files stay under 1KB.' },
-          { num: '06', rule: 'Archive aggressively', why: 'Done tasks move out of active context. Ship log lives in reference.' },
-        ].map((row) => (
-          <div class="p-6 md:p-7 bg-cream border border-ink/10 h-full flex flex-col" style="border-radius: 12px;">
-            <p class="font-mono text-xs text-orange uppercase tracking-wider mb-3">{row.num}</p>
-            <p class="font-display text-xl text-ink mb-3 leading-tight">{row.rule}</p>
-            <p class="text-sm text-ink-soft leading-relaxed">{row.why}</p>
-          </div>
-        ))}
       </div>
       <!-- The result, pulled out as a visual moment -->
       <div class="grid md:grid-cols-12 gap-8 items-center pt-12 border-t border-ink/10">
@@ -394,6 +368,29 @@ import ContactBand from '../components/ContactBand.astro';
           </p>
         </div>
       </div>
+      <!-- The six rules: detail for practitioners, one press away -->
+      <details class="disclosure mt-16">
+        <summary>
+          <span class="disclosure-title">Six rules</span>
+          <span class="disclosure-mark" aria-hidden="true"></span>
+        </summary>
+        <ol class="ledger">
+          {[
+          { num: '01', rule: 'No new scheduled jobs without explicit approval', why: 'Cron jobs compound. Each one adds a fixed recurring cost forever.' },
+          { num: '02', rule: 'The expensive model is for strategy only', why: 'The model split is non-negotiable. Sonnet for execution, Opus for strategy, Haiku for fallbacks.' },
+          { num: '03', rule: 'New topic, new session', why: 'Session hygiene. Long sessions compound token burn exponentially.' },
+          { num: '04', rule: 'Big work gets its own isolated context', why: 'Coding over 50 lines or deep research goes to a subagent.' },
+          { num: '05', rule: 'Keep the always-loaded files small', why: 'Root files auto-load on every session. Heartbeat files stay under 1KB.' },
+          { num: '06', rule: 'Archive aggressively', why: 'Done tasks move out of active context. Ship log lives in reference.' },
+          ].map((row) => (
+            <li class="ledger-row is-three">
+              <p class="ledger-label">{row.num}</p>
+              <p class="ledger-name">{row.rule}</p>
+              <p class="ledger-note">{row.why}</p>
+            </li>
+          ))}
+        </ol>
+      </details>
     </div>
   </section>
   <!-- =============================== -->
@@ -436,26 +433,21 @@ import ContactBand from '../components/ContactBand.astro';
     </div>
   </section>
   <!-- =============================== -->
-  <!-- The no-Figma experiment (bridge to Course Code) -->
+  <!-- The bridge to Course Code: the experiment itself lives on the case -->
   <!-- =============================== -->
   <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-    <p class="eyebrow mb-3">The experiment</p>
-    <h2 class="font-display text-display-md text-ink leading-tight max-w-[30ch] mb-12">
-      I shipped a real consumer product without opening Figma<span class="text-orange">.</span>
-    </h2>
-    <div class="grid md:grid-cols-12 gap-8 md:gap-12">
-      <div class="md:col-span-7 max-w-reading">
+    <div class="grid md:grid-cols-12 gap-8 md:gap-16">
+      <div class="md:col-span-6">
+        <p class="eyebrow mb-3">The experiment</p>
+        <h2 class="font-display text-display-md text-ink leading-tight max-w-[22ch]">
+          I shipped a real consumer product without opening Figma<span class="text-orange">.</span>
+        </h2>
+      </div>
+      <div class="md:col-span-6 max-w-reading">
         <p class="text-xl text-ink-soft leading-relaxed mb-6">
           Not as a stunt. As a deliberate stress test on the design discipline.
           No wireframes. No mocks. No prototypes. No spec docs translating intent
           for engineers. Brief, prompt, judge, ship.
-        </p>
-        <p class="text-xl text-ink-soft leading-relaxed mb-6">
-          The AI operating model on this page is the infrastructure that made it
-          possible. The experiment proved which artifacts in the design process
-          are load-bearing and which exist only because the assembly line was
-          anxious about handoffs. AI dissolved most of the handoffs. The defenses
-          came down. Taste and judgment stepped forward.
         </p>
         <p class="text-xl text-ink leading-relaxed font-display mb-8">
           The case study is the proof. The operating model on this page is the how.
@@ -465,74 +457,8 @@ import ContactBand from '../components/ContactBand.astro';
           class="inline-flex items-center gap-2 px-6 py-3 bg-orange-deep text-cream font-mono text-xs uppercase tracking-[0.15em] hover:bg-orange-press transition-colors"
           style="border-radius: 999px;"
         >
-          Read the Course Code case study →
+          Read the Course Code case study <span aria-hidden="true">→</span>
         </a>
-      </div>
-      <div class="md:col-span-5">
-        <div class="border-2 border-orange p-6 md:p-8 h-full flex flex-col" style="border-radius: 16px; background: rgba(225,61,15,0.04);">
-          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-6">What the experiment proved</p>
-          <ul class="space-y-5">
-            <li class="flex items-baseline gap-3">
-              <span class="font-mono text-xs text-orange font-semibold">01</span>
-              <div>
-                <p class="font-display text-lg text-ink leading-tight">The brief is the design.</p>
-                <p class="text-xs text-ink-soft leading-snug mt-1">Once the spec was right, the output was 90% right on the first try.</p>
-              </div>
-            </li>
-            <li class="flex items-baseline gap-3">
-              <span class="font-mono text-xs text-orange font-semibold">02</span>
-              <div>
-                <p class="font-display text-lg text-ink leading-tight">Taste does more work than ever.</p>
-                <p class="text-xs text-ink-soft leading-snug mt-1">100 options at the speed of one. Knowing which one ships is the job.</p>
-              </div>
-            </li>
-            <li class="flex items-baseline gap-3">
-              <span class="font-mono text-xs text-orange font-semibold">03</span>
-              <div>
-                <p class="font-display text-lg text-ink leading-tight">Authority beats access.</p>
-                <p class="text-xs text-ink-soft leading-snug mt-1">The differentiator is what you tell it to do, and what you refuse to ship.</p>
-              </div>
-            </li>
-            <li class="flex items-baseline gap-3">
-              <span class="font-mono text-xs text-orange font-semibold">04</span>
-              <div>
-                <p class="font-display text-lg text-ink leading-tight">The artifact stack collapsed.</p>
-                <p class="text-xs text-ink-soft leading-snug mt-1">Wireframe, mock, prototype, spec. All compressed into one prompt-and-judge loop.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- =============================== -->
-  <!-- Meta-point -->
-  <!-- =============================== -->
-  <section class="grid-backdrop overflow-hidden border-b border-ink/10">
-    <div class="grid-backdrop-band-top"></div>
-    <div class="grid-backdrop-band-bottom"></div>
-    <div class="max-w-7xl mx-auto px-6 md:px-10 py-28 md:py-36 relative z-10">
-      <p class="eyebrow-voice mb-8">The meta-point</p>
-      <h2 class="font-display text-ink leading-[0.95] tracking-tight mb-12" style="font-size: clamp(2rem, 6vw, 5.5rem);">
-        The artifact stack collapsed.<br/>
-        <span class="italic">Taste and judgment did not.</span>
-      </h2>
-      <div class="max-w-3xl">
-        <p class="text-xl text-ink-soft leading-relaxed mb-6">
-          Most of the artifact stack we trained a generation of designers to build,
-          the wireframes, mocks, prototypes, spec docs, handoff files, existed because
-          each station didn't trust the next. AI dissolved most of those handoffs.
-          The defenses became unnecessary.
-        </p>
-        <p class="text-xl text-ink-soft leading-relaxed">
-          What didn't collapse is taste and judgment. The hundred small calls about
-          which screen ships, what the product refuses to be, which ninety-nine
-          outputs die so the right one survives. Those calls cost me hundreds of
-          hours on Course Code. AI could not make any of them for me. That is the
-          case for designers in 2026. We are not less important. We are more important.
-          The senior move is deleting the anxious artifacts and protecting the
-          irreducible ones.
-        </p>
       </div>
     </div>
   </section>

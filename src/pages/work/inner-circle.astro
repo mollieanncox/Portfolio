@@ -107,12 +107,21 @@ import CaseClose from '../../components/CaseClose.astro';
     problem="Customer feedback existed. A feedback system did not. The signals were valuable, but they weren't synthesized in a way that product teams could act on consistently."
     work="Designed a structured customer engagement program and the feedback loop inside it: capture, synthesize, route, return. Pilot first, then expand."
     result="The EMEA pilot reached 7 enterprise accounts across 4 verticals and influenced 8 roadmap items. North America launched in 2026 on an annual cadence with cross-functional ownership."
+    index={[
+      { href: '#results', label: 'Results' },
+      { href: '#customers', label: 'What customers said' },
+      { href: '#problem', label: 'Problem' },
+      { href: '#approach', label: 'Approach' },
+      { href: '#rollout', label: 'Rollout' },
+      { href: '#lessons', label: 'Lessons' },
+      { href: '#next', label: 'Next case' },
+    ]}
   />
 
   <!-- =============================== -->
   <!-- PILOT RESULTS (real EMEA outcomes) -->
   <!-- =============================== -->
-  <section class="bg-ink text-cream py-24 md:py-32 border-y border-cream/10">
+  <section id="results" class="bg-ink text-cream py-24 md:py-32 border-y border-cream/10">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
       <p class="eyebrow-light mb-3">Pilot results · EMEA</p>
       <h2 class="font-display text-display-md text-cream leading-tight max-w-[32ch] mb-16">
@@ -201,7 +210,7 @@ import CaseClose from '../../components/CaseClose.astro';
   <!-- =============================== -->
   <!-- WHAT CUSTOMERS SAID (anonymized testimonials) -->
   <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+  <section id="customers" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <p class="eyebrow mb-3">What customers said</p>
     <h2 class="font-display text-display-md text-ink leading-tight max-w-[32ch] mb-16">
       Trust scaled when customers felt heard<span class="text-orange">.</span>
@@ -280,7 +289,7 @@ import CaseClose from '../../components/CaseClose.astro';
   <!-- =============================== -->
   <!-- The problem statement -->
   <!-- =============================== -->
-  <section class="grid-backdrop border-b border-ink/10 overflow-hidden">
+  <section id="problem" class="grid-backdrop border-b border-ink/10 overflow-hidden">
     <div class="grid-backdrop-band-top"></div>
     <div class="grid-backdrop-band-bottom"></div>
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32 relative z-10">
@@ -311,7 +320,7 @@ import CaseClose from '../../components/CaseClose.astro';
   <!-- =============================== -->
   <!-- THREE-PILLAR APPROACH -->
   <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+  <section id="approach" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <p class="eyebrow mb-3">The approach</p>
     <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-16">
       From customer event to customer infrastructure.
@@ -515,7 +524,7 @@ import CaseClose from '../../components/CaseClose.astro';
   <!-- =============================== -->
   <!-- Regional rollout -->
   <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+  <section id="rollout" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <p class="eyebrow mb-3">The rollout</p>
     <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-16">
       Pilot first. Expand intentionally.
@@ -632,7 +641,7 @@ import CaseClose from '../../components/CaseClose.astro';
   <!-- =============================== -->
   <!-- Lessons three-up -->
   <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+  <section id="lessons" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <p class="eyebrow mb-3">What I learned</p>
     <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-16">
       Three lessons for anyone building a customer signal system.
@@ -695,7 +704,7 @@ import CaseClose from '../../components/CaseClose.astro';
   <!-- =============================== -->
   <!-- Meta-point -->
   <!-- =============================== -->
-  <section class="grid-backdrop overflow-hidden border-b border-ink/10">
+  <section id="meta" class="grid-backdrop overflow-hidden border-b border-ink/10">
     <div class="grid-backdrop-band-top"></div>
     <div class="grid-backdrop-band-bottom"></div>
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-28 md:py-36 relative z-10">
