@@ -218,7 +218,7 @@ Text measure is set in characters, not pixels. Running copy holds to about 70 ch
 
 The paper itself is ruled. Light sections carry vertical column lines every 96px, with a fainter line every 24px, and are closed 32px from the top and bottom by a 12px double-rule band. Dark sections carry a 48px square grid in white at 3% opacity.
 
-Page entrances rise. Hero elements fade up 34px over 0.7 seconds in a short stagger, and a few elements drift slightly against the scroll.
+Page entrances rise. Hero elements fade up 34px over 0.7 seconds in a short stagger, and a few elements drift slightly against the scroll. A drifting piece that stacks under text on narrow screens holds still there, so it cannot close the gap above it; the About portrait drifts only from 768px.
 
 Motion is optional. For a visitor who asks for reduced motion, nothing changes position: heroes appear in place, the drift stops with each piece at rest, scrolling jumps, and cards and arrows hold still on hover. Color, border and shadow changes stay, so hover and focus still answer.
 
@@ -261,7 +261,7 @@ All color changes take 200ms.
 
 ### Stats
 - **Style:** A figure in New Spirit with a monospace caption beneath in Ink Muted. Captions reserve two lines so neighboring figures stay aligned.
-- **Stat grid:** On the homepage, four figures sit in a two by two grid that opens with a 2px Ink rule and is divided by hairlines. The grid carries outcomes, each with the case it comes from; facts about role and scope belong to the ledger rows beside it.
+- **Stat grid:** On the homepage, four figures sit in a two by two grid that opens with a 2px Ink rule and is divided by hairlines. The grid carries outcomes, each with the case it comes from; facts about role and scope belong to the ledger rows beside it. Each cell is a link to that case: the whole cell is the target, and the case name in the caption carries the text-link underline, turning Signal Orange Deep on hover. The focus ring sits inside the cell so it never crosses a hairline.
 - **On ink:** Figures turn Cream and captions drop to Cream at 60% or 70%.
 
 ### Cards / Containers
@@ -293,6 +293,8 @@ Every label in a hero diagram is one size: JetBrains Mono at 13.5 units of a 480
 Three ledger columns directly under a case study hero: Problem, What I did, Result. A monospace label in Ink Muted over one or two sentences of body copy at 1.125rem, divided by Ink hairlines. The columns run side by side from 1024px; below that they stack into rows, each opened by a hairline. Every sentence comes from the case study beneath it.
 
 Under the columns sits the section index: a hairline, the label "On this page" in Ink Muted, then four to seven monospace links to the page's sections, each 44px tall, underlined in Ink at 25% and turning Signal Orange Deep on hover. The labels are the page's own eyebrows, shortened, and the last is always "Next case". The index wraps onto more lines on phones.
+
+Once the index has scrolled out of view, the same links return as a pinned rail: one 44px row on Cream directly under the header, closed by a hairline, in the Label style. The section being read is set in Ink with the 1px Signal Orange underline the header uses for the current page; the others are Ink Muted. "Top ↑" sits at the right end. When the row is wider than the screen it scrolls sideways, fades at the far edge, and keeps the current section in view. The rail is hidden, and out of the tab order, while the index under the brief is on screen, and it sits at the top of the screen where the header is not fixed. Jump targets on case pages clear the rail as well as the header.
 
 A case may open on its evidence when the evidence is the story. Linear Migration puts its scorecard between the hero and the brief; Branch Repositioning puts the $1M save there. The brief and index then follow it.
 
