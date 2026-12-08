@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T13:49:53Z",
+  "generatedAt": "2026-12-08T17:35:01Z",
   "title": "Design System: Mollie Cox Portfolio",
   "extensions": {
     "colorMeta": {
@@ -426,7 +426,7 @@
       },
       {
         "name": "The Full Stop Rule",
-        "body": "Every page title ends in a Signal Orange full stop, set at 85% of the headline size. A section headline takes the orange stop when it states an outcome or sits on Ink; a section headline that only names what follows ends in a plain Ink period. A bare figure never takes one. A figure set as a headline in its own right, such as the retained revenue on the repositioning case, may.",
+        "body": "Every page title ends in a Signal Orange full stop, set at 85% of the headline size. A section headline takes the same stop, at the same 85%, when it states an outcome or sits on Ink; a section headline that only names what follows ends in a plain Ink period. A bare figure never takes one. A figure set as a headline in its own right, such as the retained revenue on the repositioning case, may.",
         "section": "colors"
       },
       {
@@ -458,7 +458,7 @@
       "Do set orange and purple text under 24px in the reading pens, and keep every label at 12px or larger.",
       "Do keep pages flat, and give shadows only to showcase cards and screenshot frames.",
       "Do make every action a full pill in monospace capitals.",
-      "Do separate sections with ground color and Ink hairlines at 10%.",
+      "Do separate sections with ground color and Ink hairlines at 10%. Where two paper sections meet, one full-width hairline divides them: never two, and never none.",
       "Do use Crayon Purple as the second pen: the author's voice on the homepage, the alternate label or mark in a sequence elsewhere.",
       "Do open every case study with the three-column brief and its section index, and close it with the next case and the contact pills.",
       "Do set an inventory of three or more like items as ledger rows, and say a thing on one page only: the AI page carries the operating model, the Course Code case carries the experiment.",

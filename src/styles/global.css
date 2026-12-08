@@ -103,8 +103,13 @@
   .text-purple-read {
     color: var(--purple-text);
   }
+  /* A link or control that turns orange on hover turns to the reading pen. */
+  :is(a, button, summary).hover\:text-orange:hover {
+    color: var(--orange-text);
+  }
 
-  /* Brand period: H1 only. Floats off the word, slightly smaller. */
+  /* Brand period: the orange full stop after a headline. Floats off the
+     word, slightly smaller. */
   .brand-period {
     @apply text-orange;
     /* Inline, not inline-block: the stop can never wrap away from its word. */
@@ -135,7 +140,7 @@
     @apply font-display text-2xl text-ink mt-10 mb-3;
   }
   .prose-mc blockquote {
-    @apply border-l-2 border-orange pl-6 italic text-ink my-8 font-display text-xl;
+    @apply border-t border-ink/15 pt-6 text-ink my-8 font-display text-xl;
   }
 
   /* ============================================================
@@ -206,9 +211,10 @@
 
   /* Footer links: stacked rows, a full 44px tall on touch screens. */
   .footer-link {
-    @apply block text-cream hover:text-orange transition-colors;
+    @apply block text-cream transition-colors;
     padding-block: 0.375rem;
   }
+  .footer-link:hover { color: var(--orange-text); }
   /* Small standalone text links get a larger hit area on touch screens
      without moving the text or its underline. */
   .tap-pad { position: relative; }
@@ -257,6 +263,8 @@
     letter-spacing: 0.04em;
   }
   .flow-step-kicker { @apply font-mono text-xs uppercase tracking-[0.15em] text-ink-muted; }
+  .flow-step-kicker.text-orange-read { color: var(--orange-text); }
+  .flow-step-kicker.text-purple-read { color: var(--purple-text); }
   .flow-step-name { @apply font-display text-xl text-ink leading-tight; }
   .flow-step-note { @apply text-sm text-ink-soft leading-snug mt-0.5; }
   .flow-steps > li.is-uncertain .flow-step-num { border-style: dashed; }
@@ -340,14 +348,14 @@
      ============================================================ */
 
   .case-brief {
-    @apply grid gap-y-8 md:grid-cols-3 md:gap-x-10;
+    @apply grid gap-y-8 lg:grid-cols-3 lg:gap-x-10;
   }
   .case-brief > div {
-    @apply md:pl-8;
+    @apply lg:pl-8;
     border-top: 1px solid rgba(2, 16, 29, 0.15);
     padding-top: 1.25rem;
   }
-  @media (min-width: 768px) {
+  @media (min-width: 1024px) {
     .case-brief > div {
       border-top: 0;
       padding-top: 0;
@@ -412,8 +420,9 @@
       grid-template-columns: 11rem minmax(0, 1fr);
       align-items: baseline;
     }
-    /* label, a name column, then the note */
-    .ledger-row.is-three { grid-template-columns: 11rem minmax(0, 19rem) minmax(0, 1fr); }
+    /* label, a name column, then the note; the note sits under the
+       name until there is room for a third column */
+    .ledger-row.is-three > :nth-child(3) { grid-column: 2; }
     /* label, the entry, then a short status at the right edge */
     .ledger-row.is-status { grid-template-columns: 15rem minmax(0, 1fr) auto; }
     /* a serif name in the margin, then the note */
@@ -430,6 +439,8 @@
   .ledger-items { @apply grid gap-y-4; list-style: none; margin: 0; padding: 0; }
   .ledger-items > li { @apply grid gap-x-10 gap-y-1; }
   @media (min-width: 1024px) {
+    .ledger-row.is-three { grid-template-columns: 11rem minmax(0, 19rem) minmax(0, 1fr); }
+    .ledger-row.is-three > :nth-child(3) { grid-column: auto; }
     .ledger-items > li { grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); align-items: baseline; }
   }
 
@@ -491,6 +502,18 @@
   .btn-pill-ghost {
     @apply border border-ink/30 text-ink hover:border-orange-deep hover:text-orange-deep;
   }
+  .btn-pill-primary {
+    @apply bg-orange-deep text-cream hover:bg-orange-press;
+  }
+  /* Used once, on the voice band. */
+  .btn-pill-voice {
+    @apply bg-purple text-cream hover:bg-orange-deep;
+  }
+  /* The ghost pill on Ink: a Cream hairline that turns Signal Orange. */
+  .btn-pill-ghost-light {
+    @apply border border-cream/30 text-cream hover:border-orange;
+  }
+  .btn-pill-ghost-light:hover { color: var(--orange-text); }
 
   /* ============================================================
      STATS
@@ -513,12 +536,12 @@
     letter-spacing: -0.03em;
   }
   .stat-hero-label {
-    @apply font-mono text-xs uppercase tracking-[0.2em] text-ink-muted mt-4;
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-ink-muted mt-4;
     display: block;
     min-height: 2.5em;
   }
   .stat-hero-label-light {
-    @apply font-mono text-xs uppercase tracking-[0.2em] text-cream/60 mt-4;
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-cream/60 mt-4;
     display: block;
     min-height: 2.5em;
   }
@@ -727,7 +750,8 @@
     border-radius: 18px;
   }
   .compare-dark {
-    @apply bg-ink text-cream p-8 md:p-12;
+    /* an Ink border, so its rows sit level with the bordered card beside it */
+    @apply bg-ink text-cream p-8 md:p-12 border border-ink;
     border-radius: 18px;
   }
 
@@ -744,22 +768,6 @@
   }
   .stack-list > li { @apply flex flex-col gap-0.5; }
 
-
-  /* ============================================================
-     DIVIDERS
-     ============================================================ */
-
-  .divider-orange {
-    @apply relative my-16;
-    height: 4px;
-  }
-  .divider-orange::before {
-    content: '';
-    @apply absolute left-0 top-0 h-full;
-    width: 80px;
-    background: #E13D0F;
-    transform: skewX(-12deg);
-  }
 
   /* ============================================================
      GRID BACKDROP (from homepage)
@@ -814,14 +822,6 @@
     z-index: 1;
     pointer-events: none;
   }
-  .hero-grid-middle-band {
-    position: absolute;
-    top: 50%; left: 0; right: 0; height: 12px;
-    border-top: 1px solid rgba(2, 16, 29, 0.15);
-    border-bottom: 1px solid rgba(2, 16, 29, 0.15);
-    pointer-events: none;
-    z-index: 1;
-  }
 
   /* ============================================================
      CASE STUDY DARK HERO
@@ -864,16 +864,22 @@
     grid-template-columns: 1fr;
     gap: 2rem;
   }
+  .pillar {
+    display: grid;
+    grid-template-rows: auto auto auto 1fr;
+    row-gap: 1rem;
+  }
   @media (min-width: 768px) {
     .pillar-grid {
       grid-template-columns: repeat(3, 1fr);
       gap: 3rem;
     }
-  }
-  .pillar {
-    display: grid;
-    grid-template-rows: auto auto auto 1fr;
-    row-gap: 1rem;
+    /* The three columns share their rows, so a quote that wraps under
+       one column moves all three closing hairlines together. */
+    @supports (grid-template-rows: subgrid) {
+      .pillar-grid { grid-template-rows: auto auto auto 1fr; row-gap: 1rem; }
+      .pillar { grid-row: span 4; grid-template-rows: subgrid; }
+    }
   }
   .pillar-icon {
     align-self: start;
@@ -892,6 +898,16 @@
     padding-top: 1.5rem;
     border-top: 1px solid rgba(2, 16, 29, 0.1);
     min-height: 60px;
+  }
+  @media (min-width: 768px) {
+    @supports (grid-template-rows: subgrid) {
+      .pillar-tagline { align-self: stretch; }
+    }
+  }
+  /* Stacked on a phone, a column with no quote closes on its hairline alone. */
+  @media (max-width: 767px) {
+    .pillar-tagline { min-height: 0; }
+    .pillar-tagline:empty { padding-top: 0; }
   }
 
   /* ============================================================

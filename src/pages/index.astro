@@ -91,14 +91,14 @@ const beliefs = [
   <section class="hero-grid relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-6 md:px-10 pt-24 md:pt-20 pb-24 md:pb-32 relative z-10">
       <!-- Currently building indicator (discreet, no job-seeking language) -->
-            <p class="eyebrow mb-8 rise-1">Product & Design Leader · AI-Native Founder</p>
+            <p class="eyebrow mb-8 rise-1">Product & Design Leader&nbsp;· <span class="whitespace-nowrap">AI-Native Founder</span></p>
       <h1 class="font-display text-display-xl text-ink leading-[0.95] tracking-tight max-w-[18ch] rise-2">
         Great design is a<br />
         <span class="min-[360px]:whitespace-nowrap"><em class="italic text-voice">moral</em> imperative<span class="brand-period">.</span></span>
       </h1>
-      <div class="mt-12 md:mt-14 grid md:grid-cols-2 gap-x-16 gap-y-10 md:gap-y-12">
+      <div class="mt-12 md:mt-14 grid lg:grid-cols-2 gap-x-16 gap-y-10 md:gap-y-12">
       <!-- Who, where and at what scale, stated once -->
-      <dl class="hero-facts md:col-start-1 md:row-start-1 rise-3">
+      <dl class="hero-facts lg:col-start-1 lg:row-start-1 rise-3">
         <div>
           <dt>Now</dt>
           <dd>Sr. Director of Product Experience at Branch</dd>
@@ -112,7 +112,7 @@ const beliefs = [
           <dd>Founder of Course Code, a live AI-native consumer product</dd>
         </div>
       </dl>
-      <div class="order-3 md:order-none md:col-start-1 md:row-start-2 rise-4">
+      <div class="order-3 lg:order-none lg:col-start-1 lg:row-start-2 rise-4">
         <p class="text-lg md:text-xl text-ink-soft leading-relaxed" style="max-width: 52ch;">
           Twenty years building, scaling, and leading product and design organizations. I architect
           operating models that move design upstream into product strategy. I build
@@ -121,22 +121,22 @@ const beliefs = [
           ten weeks.
         </p>
       </div>
-      <div class="order-2 md:order-none grid grid-cols-2 self-start md:col-start-2 md:row-start-1 md:row-span-2 rise-5" data-plx="-0.03" style="border-top: 2px solid #02101D; will-change: transform;">
+      <div class="order-2 lg:order-none grid grid-cols-2 self-start lg:col-start-2 lg:row-start-1 lg:row-span-2 rise-5" data-plx="-0.03" style="border-top: 2px solid #02101D; will-change: transform;">
         <div style="padding: 20px 18px 22px; border-right: 1px solid rgba(2,16,29,0.15); border-bottom: 1px solid rgba(2,16,29,0.15);">
           <p class="font-display leading-none" style="font-size: 54px;">94%</p>
-          <p class="font-mono text-xs uppercase tracking-[0.12em] mt-2 text-ink-muted">Component adoption · Auxin design system</p>
+          <p class="font-mono text-xs uppercase tracking-[0.12em] mt-2 text-ink-muted">Component adoption&nbsp;· Auxin design system</p>
         </div>
         <div style="padding: 20px 18px 22px; border-bottom: 1px solid rgba(2,16,29,0.15);">
           <p class="font-display leading-none" style="font-size: 54px;">$1M</p>
-          <p class="font-mono text-xs uppercase tracking-[0.12em] mt-2 text-ink-muted">ARR retained at launch · Branch repositioning</p>
+          <p class="font-mono text-xs uppercase tracking-[0.12em] mt-2 text-ink-muted">ARR retained at launch&nbsp;· Branch repositioning</p>
         </div>
         <div style="padding: 20px 18px 0; border-right: 1px solid rgba(2,16,29,0.15);">
           <p class="font-display leading-none" style="font-size: 54px;">2.7×</p>
-          <p class="font-mono text-xs uppercase tracking-[0.12em] mt-2 text-ink-muted">Issues created per engineer, weekly · Linear pilot</p>
+          <p class="font-mono text-xs uppercase tracking-[0.12em] mt-2 text-ink-muted">Issues created per engineer, weekly&nbsp;· Linear pilot</p>
         </div>
         <div style="padding: 20px 18px 0;">
           <p class="font-display leading-none" style="font-size: 54px;">5.2K</p>
-          <p class="font-mono text-xs uppercase tracking-[0.12em] mt-2 text-ink-muted">Visitors, 30 days (PostHog) · Course Code, May 2026</p>
+          <p class="font-mono text-xs uppercase tracking-[0.12em] mt-2 text-ink-muted">Visitors, 30 days (PostHog)&nbsp;· Course Code, May 2026</p>
         </div>
       </div>
       </div>
@@ -235,7 +235,7 @@ const beliefs = [
               },
               'branch-repositioning': {
                 bg: '#1A1208',
-                wash: 'radial-gradient(ellipse at 100% 100%, rgba(212, 165, 75, 0.42) 0%, rgba(212, 165, 75, 0.12) 40%, transparent 75%)',
+                wash: 'radial-gradient(ellipse at 100% 100%, rgba(212, 165, 75, 0.36) 0%, rgba(212, 165, 75, 0.12) 40%, transparent 75%)',
                 text: '#F4EFE5',
                 textSoft: 'rgba(244, 239, 229, 0.7)',
                 metric: '#E6B566',
@@ -368,7 +368,7 @@ const beliefs = [
 
                 <!-- BODY: whose work, what it was, and the way in -->
                 <div class="showcase-body">
-                  <p class="font-mono text-xs uppercase tracking-[0.2em]" style={`color: ${t.textSoft};`}>
+                  <p class="font-mono text-xs uppercase tracking-[0.18em]" style={`color: ${t.textSoft};`}>
                     {cs.eyebrow}
                   </p>
                   <h3 class="font-display leading-[1.05] tracking-tight showcase-card-title" style={`color: ${t.text};`}>
@@ -402,7 +402,7 @@ const beliefs = [
           The infrastructure underneath<span class="brand-period">.</span>
         </h2>
       </div>
-      <p class="text-sm text-ink-muted hidden md:block">In flight · 2025 to 2026</p>
+      <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted hidden md:block">In flight&nbsp;· 2025 to 2026</p>
     </div>
     <div class="space-y-2">
       {
@@ -443,14 +443,14 @@ const beliefs = [
   <!-- ===================== -->
   <section class="bg-ink text-cream relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-36 relative z-10">
-      <div class="grid md:grid-cols-12 gap-10 md:gap-16 items-center">
+      <div class="grid md:grid-cols-12 gap-10 md:gap-12 lg:gap-16 items-center">
         <!-- Left: the founder framing -->
         <div class="md:col-span-7">
                     <p class="font-display text-cream leading-none mb-8" style="font-size: clamp(3.5rem, 8vw, 6rem);">
             Course Code<span class="brand-period">.</span>
           </p>
           <h2 class="font-display text-cream leading-[1.05] tracking-tight max-w-[24ch] mb-10" style="font-size: clamp(1.75rem, 3.5vw, 2.75rem);">
-            A live consumer product, built solo with an AI co-founder<span class="text-orange">.</span>
+            A live consumer product, built solo with an AI co-founder<span class="brand-period">.</span>
           </h2>
           <p class="text-xl text-cream/80 leading-relaxed max-w-[48ch] mb-10">
             18K+ golf courses indexed. 5.2K visitors in 30 days. 100% organic growth.
@@ -459,8 +459,7 @@ const beliefs = [
           <div class="flex flex-wrap gap-4">
             <a
               href="/work/course-code"
-              class="inline-flex items-center gap-2 px-6 py-3 bg-orange-deep text-cream font-mono text-xs uppercase tracking-[0.15em] hover:bg-orange-press transition-colors"
-              style="border-radius: 999px;"
+              class="btn-pill btn-pill-primary"
             >
               Read case study →
             </a>
@@ -468,15 +467,13 @@ const beliefs = [
               href="https://coursecode.golf"
               target="_blank"
               rel="noopener"
-              class="inline-flex items-center gap-2 px-6 py-3 border border-cream/30 text-cream font-mono text-xs uppercase tracking-[0.15em] hover:border-orange hover:text-orange transition-colors"
-              style="border-radius: 999px;"
+              class="btn-pill btn-pill-ghost-light"
             >
               See it live <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
             </a>
             <a
               href="/ai"
-              class="inline-flex items-center gap-2 px-6 py-3 border border-cream/30 text-cream font-mono text-xs uppercase tracking-[0.15em] hover:border-orange hover:text-orange transition-colors"
-              style="border-radius: 999px;"
+              class="btn-pill btn-pill-ghost-light"
             >
               Read the AI operating model →
             </a>
@@ -486,19 +483,19 @@ const beliefs = [
         <div class="md:col-span-5 flex flex-col items-center md:items-end gap-10">
           <!-- Layered product composition with scroll parallax -->
           <div class="w-full relative" style="padding: 24px 0 48px;">
-            <div data-plx="-0.04" data-rot="-1" class="relative overflow-hidden" style="border-radius: 12px; border: 1px solid rgba(244,239,229,0.18); box-shadow: 0 32px 64px -16px rgba(0,0,0,0.45); transform: rotate(-1deg); will-change: transform;">
-              <div class="flex items-center" style="gap: 6px; background: #0A1820; padding: 11px 14px; border-bottom: 1px solid rgba(244,239,229,0.1);">
+            <div data-plx="-0.04" data-rot="-1" class="relative overflow-hidden" style="border-radius: 12px; border: 1px solid rgba(244,239,229,0.18); box-shadow: 0 32px 64px -16px rgba(2,16,29,0.6); transform: rotate(-1deg); will-change: transform;">
+              <div class="flex items-center" style="gap: 6px; background: #02101D; padding: 11px 14px; border-bottom: 1px solid rgba(244,239,229,0.1);">
                 <span style="width:9px;height:9px;border-radius:50%;background:rgba(244,239,229,0.25);"></span>
                 <span style="width:9px;height:9px;border-radius:50%;background:rgba(244,239,229,0.25);"></span>
                 <span style="width:9px;height:9px;border-radius:50%;background:rgba(244,239,229,0.25);"></span>
-                <span class="flex-1 text-center font-mono" aria-hidden="true" style="font-size: 9.5px; letter-spacing: 0.08em; color: rgba(244,239,229,0.65);">coursecode.golf</span>
+                <span class="flex-1 text-center font-mono" aria-hidden="true" style="font-size: 12px; letter-spacing: 0.06em; color: rgba(244,239,229,0.7);">coursecode.golf</span>
               </div>
               <img src="/coursecode/02-course-detail.png" width="3414" height="1770" alt="Course Code, Sedona Golf Resort course detail" class="block w-full h-auto" />
             </div>
-            <div data-plx="0.07" data-rot="1.5" class="absolute overflow-hidden" style="right: -28px; bottom: -8px; width: 44%; border-radius: 12px; border: 1px solid rgba(244,239,229,0.2); box-shadow: 0 20px 48px -8px rgba(0,0,0,0.5); transform: rotate(1.5deg); will-change: transform;">
+            <div data-plx="0.07" data-rot="1.5" class="absolute overflow-hidden" style="right: -28px; bottom: -8px; width: 44%; border-radius: 12px; border: 1px solid rgba(244,239,229,0.2); box-shadow: 0 20px 48px -8px rgba(2,16,29,0.65); transform: rotate(1.5deg); will-change: transform;">
               <img src="/coursecode/03-community.png" width="3412" height="1768" alt="Course Code community" class="block w-full h-auto" />
             </div>
-            <div data-plx="0.11" data-rot="-2" class="absolute overflow-hidden" style="left: -36px; bottom: 56px; width: 38%; border-radius: 12px; border: 1px solid rgba(244,239,229,0.2); box-shadow: 0 20px 48px -8px rgba(0,0,0,0.5); transform: rotate(-2deg); will-change: transform;">
+            <div data-plx="0.11" data-rot="-2" class="absolute overflow-hidden" style="left: -36px; bottom: 56px; width: 38%; border-radius: 12px; border: 1px solid rgba(244,239,229,0.2); box-shadow: 0 20px 48px -8px rgba(2,16,29,0.65); transform: rotate(-2deg); will-change: transform;">
               <img src="/coursecode/04-pricing.png" width="1790" height="1760" alt="Course Code pricing" class="block w-full h-auto" />
             </div>
           </div>
@@ -509,7 +506,7 @@ const beliefs = [
               <p class="font-mono text-xs uppercase tracking-[0.15em] text-cream/60 mt-2 leading-tight">Courses indexed</p>
             </div>
             <div>
-              <p class="font-display text-orange leading-none" style="font-size: clamp(1.5rem, 2.5vw, 2rem);">5.2K</p>
+              <p class="font-display text-cream leading-none" style="font-size: clamp(1.5rem, 2.5vw, 2rem);">5.2K</p>
               <p class="font-mono text-xs uppercase tracking-[0.15em] text-cream/60 mt-2 leading-tight">Visitors, 30 days (PostHog)</p>
             </div>
             <div>
@@ -528,26 +525,26 @@ const beliefs = [
   <section class="border-b border-ink/10 bg-cream-warm/40">
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-20">
       <p class="eyebrow mb-8">Also</p>
-      <div class="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-12 items-start">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 md:gap-12 items-start">
         <div>
-          <a href="/work/course-code" class="font-display text-xl text-ink leading-tight border-b border-ink/25 hover:text-orange-deep hover:border-orange-deep">Course Code</a>
-          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-wider">Founder · 2026 to present</p>
+          <a href="/work/course-code" class="font-display text-xl text-ink leading-tight border-b border-ink/25 hover:text-orange-deep hover:border-orange-deep tap-pad">Course Code</a>
+          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-[0.18em]">Founder&nbsp;· 2026 to present</p>
         </div>
         <div>
-          <a href="https://open.spotify.com/show/6uE0yn2odzLyV3qyo7jVAP" target="_blank" rel="noopener" class="font-display text-xl text-ink leading-tight border-b border-ink/25 hover:text-orange-deep hover:border-orange-deep">Bounce Podcast <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
-          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-wider">Co-host · 2024 to present</p>
+          <a href="https://open.spotify.com/show/6uE0yn2odzLyV3qyo7jVAP" target="_blank" rel="noopener" class="font-display text-xl text-ink leading-tight border-b border-ink/25 hover:text-orange-deep hover:border-orange-deep tap-pad">Bounce Podcast <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-[0.18em]">Co-host&nbsp;· 2024 to present</p>
         </div>
         <div>
           <p class="font-display text-xl text-ink leading-tight">Speaking</p>
-          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-wider">Convey UX · LWT Summit · NebraskaCode</p>
+          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-[0.18em]">Convey UX&nbsp;· LWT Summit&nbsp;· NebraskaCode</p>
         </div>
         <div>
-          <a href="/teaching" class="font-display text-xl text-ink leading-tight border-b border-ink/25 hover:text-orange-deep hover:border-orange-deep">UNL</a>
-          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-wider">Adjunct · 2013 to present</p>
+          <a href="/teaching" class="font-display text-xl text-ink leading-tight border-b border-ink/25 hover:text-orange-deep hover:border-orange-deep tap-pad">UNL</a>
+          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-[0.18em]">Adjunct&nbsp;· 2013 to present</p>
         </div>
         <div>
-          <a href="/teaching" class="font-display text-xl text-ink leading-tight border-b border-ink/25 hover:text-orange-deep hover:border-orange-deep">Maven</a>
-          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-wider">Instructor · Since 2025</p>
+          <a href="/teaching" class="font-display text-xl text-ink leading-tight border-b border-ink/25 hover:text-orange-deep hover:border-orange-deep tap-pad">Maven</a>
+          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-[0.18em]">Instructor&nbsp;· Since 2025</p>
         </div>
       </div>
     </div>
@@ -571,8 +568,7 @@ const beliefs = [
         </p>
         <a
           href="/ai"
-          class="inline-flex items-center gap-2 px-6 py-3 text-cream font-mono text-xs uppercase tracking-[0.15em] hover:bg-orange-deep transition-colors focus-visible:outline-purple"
-          style="border-radius: 999px; background: #9B40C4;"
+          class="btn-pill btn-pill-voice focus-visible:outline-purple"
         >
           Read the operating model →
         </a>
@@ -597,10 +593,11 @@ const beliefs = [
   <!-- ===================== -->
   <!-- Bounce block - rich episode embeds, co-hosted -->
   <!-- ===================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32 border-b border-ink/10">
-    <div class="grid md:grid-cols-12 gap-12 md:gap-16 items-center">
+  <section class="border-y border-ink/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+    <div class="grid md:grid-cols-12 gap-12 md:gap-12 lg:gap-16 items-center">
       <div class="md:col-span-5">
-        <p class="font-mono text-xs uppercase tracking-[0.16em] mb-5" style="color: #9B40C4;">Podcast · Co-hosted with Claire Flowers</p>
+        <p class="eyebrow-voice mb-5">Podcast · Co-hosted with Claire Flowers</p>
         <p class="font-display text-5xl md:text-6xl text-ink mb-4 leading-none">Bounce<span class="brand-period">.</span></p>
         <h2 class="font-display text-2xl md:text-3xl text-ink leading-snug mb-4 max-w-[24ch]">
           Product team fails, flops, and the lessons that carry forward.
@@ -621,6 +618,7 @@ const beliefs = [
         <iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/6VMhAiNHQ6uC1dY5oCaBc0?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Bounce episode: Work Self vs. Authentic Self: Finding Balance"></iframe>
       </div>
     </div>
+  </div>
   </section>
 
   <!-- ===================== -->
@@ -637,10 +635,10 @@ const beliefs = [
         </h2>
       </div>
     </div>
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+    <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
       <div class="belief-card p-7 md:p-8">
         <div class="linocut-icon">
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <svg aria-hidden="true" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
             <path d="M32 10 L 32 32 L 18 62 C 16 66, 19 70, 24 70 L 56 70 C 61 70, 64 66, 62 62 L 48 32 L 48 10" fill="#E13D0F" stroke="#02101D" stroke-width="3" stroke-linejoin="round"/>
             <line x1="28" y1="10" x2="52" y2="10" stroke="#02101D" stroke-width="3" stroke-linecap="round"/>
             <path d="M24 50 L 56 50" stroke="#02101D" stroke-width="2"/>
@@ -657,7 +655,7 @@ const beliefs = [
       </div>
       <div class="belief-card p-7 md:p-8">
         <div class="linocut-icon">
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <svg aria-hidden="true" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
             <path d="M40 18 a22 22 0 1 1 -22 22" fill="none" stroke="#E13D0F" stroke-width="6" stroke-linecap="round"/>
             <path d="M40 18 L 30 12 L 30 24 Z" fill="#E13D0F"/>
             <circle cx="40" cy="40" r="6" fill="#02101D"/>
@@ -671,7 +669,7 @@ const beliefs = [
       </div>
       <div class="belief-card p-7 md:p-8">
         <div class="linocut-icon">
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <svg aria-hidden="true" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
             <rect x="14" y="44" width="12" height="28" fill="#E13D0F" stroke="#02101D" stroke-width="2.5" stroke-linejoin="round"/>
             <rect x="30" y="28" width="12" height="44" fill="#E13D0F" stroke="#02101D" stroke-width="2.5" stroke-linejoin="round"/>
             <rect x="46" y="36" width="12" height="36" fill="#E13D0F" stroke="#02101D" stroke-width="2.5" stroke-linejoin="round"/>
@@ -691,7 +689,7 @@ const beliefs = [
       </div>
       <div class="belief-card p-7 md:p-8">
         <div class="linocut-icon">
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <svg aria-hidden="true" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
             <path d="M10 50 Q 40 26, 70 50" fill="none" stroke="#E13D0F" stroke-width="6" stroke-linecap="round"/>
             <line x1="10" y1="50" x2="10" y2="70" stroke="#02101D" stroke-width="3" stroke-linecap="round"/>
             <line x1="70" y1="50" x2="70" y2="70" stroke="#02101D" stroke-width="3" stroke-linecap="round"/>
@@ -714,15 +712,16 @@ const beliefs = [
   <!-- ===================== -->
   <!-- About preview -->
   <!-- ===================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32 border-t border-ink/10">
+  <section class="border-t border-ink/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <div class="grid md:grid-cols-12 gap-8">
-      <div class="md:col-span-3">
+      <div class="md:col-span-4">
         <p class="eyebrow">About</p>
       </div>
-      <div class="md:col-span-9 max-w-reading">
-        <p class="font-display text-display-md text-ink leading-tight mb-8">
+      <div class="md:col-span-8 max-w-reading">
+        <h2 class="font-display text-display-md text-ink leading-tight mb-8">
           I lead by building the operating system, not just the output<span class="brand-period">.</span>
-        </p>
+        </h2>
         <p class="text-lg text-ink-soft leading-relaxed mb-6">
           Currently Sr. Director of Product Experience at Branch, where I lead a ~15-person
           product experience organization spanning product strategy, design, UX research, content,
@@ -741,13 +740,14 @@ const beliefs = [
         </p>
         <a
           href="/about"
-          class="inline-flex items-center gap-2 font-mono text-sm uppercase tracking-[0.15em] text-ink hover:text-orange transition-colors"
+          class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-ink hover:text-orange-deep transition-colors tap-pad"
         >
           More about me
-          <span>→</span>
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
+  </div>
   </section>
 
   <!-- ===================== -->

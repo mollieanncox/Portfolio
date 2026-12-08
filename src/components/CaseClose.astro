@@ -9,15 +9,18 @@ interface Props {
 const { slug } = Astro.props;
 const current = cases.find((c) => c.slug === slug);
 const next = nextCase(slug);
+// The arrow travels with the title's last word, so it never wraps alone.
+const titleWords = next.title.split(' ');
+const titleLast = titleWords.pop();
+const titleLead = titleWords.join(' ');
 ---
 <section id="next" class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28" aria-label="Next case and contact">
   <div class="grid md:grid-cols-12 gap-y-14 md:gap-x-10">
     <div class="md:col-span-7">
       <p class="eyebrow mb-5">Next case</p>
-      <a href={`/work/${next.slug}`} class="group inline-block text-ink hover:text-orange-deep">
-        <span class="font-display text-display-md" style="text-wrap: balance;">
-          {next.title}
-          <span aria-hidden="true" class="inline-block transition-transform motion-safe:group-hover:translate-x-1">→</span>
+      <a href={`/work/${next.slug}`} class="group inline-block text-ink hover:text-orange-deep tap-pad">
+        <span class="block font-display text-display-md" style="text-wrap: balance;">
+          {titleLead}{' '}<span class="whitespace-nowrap">{titleLast} <span aria-hidden="true" class="inline-block transition-transform motion-safe:group-hover:translate-x-1">→</span></span>
         </span>
       </a>
       <p class="mt-10">

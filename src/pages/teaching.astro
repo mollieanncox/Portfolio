@@ -85,8 +85,7 @@ const courseOutcomes = [
           href="https://maven.com/mollie-cox/design-career-catalyst"
           target="_blank"
           rel="noopener"
-          class="inline-flex items-center gap-2 px-6 py-3 bg-orange-deep text-cream font-mono text-xs uppercase tracking-[0.15em] hover:bg-orange-press transition-colors"
-          style="border-radius: 999px;"
+          class="btn-pill btn-pill-primary"
         >
           Join the Maven waitlist <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
         </a>
@@ -123,12 +122,12 @@ const courseOutcomes = [
   <!-- Maven course block -->
   <!-- ============================== -->
   <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-    <div class="grid md:grid-cols-12 gap-8 md:gap-16">
+    <div class="grid md:grid-cols-12 gap-8 md:gap-12 lg:gap-16">
 
       <div class="md:col-span-4">
         <p class="eyebrow mb-3">Cohort course</p>
-        <p class="font-display text-4xl text-orange mb-2 leading-none">Maven</p>
-        <p class="font-mono text-xs text-ink-muted uppercase tracking-wider mb-10">3-week cohort · $899</p>
+        <p class="font-display text-3xl text-ink mb-2 leading-none">Maven</p>
+        <p class="font-mono text-xs text-ink-muted uppercase tracking-[0.18em] mb-10">3-week cohort · $899</p>
 
         <!-- Linocut icon for the course -->
         <div class="mb-8">
@@ -148,8 +147,7 @@ const courseOutcomes = [
             href="https://maven.com/mollie-cox/design-career-catalyst"
             target="_blank"
             rel="noopener"
-            class="inline-flex items-center gap-2 px-6 py-3 bg-ink text-cream font-mono text-xs uppercase tracking-[0.15em] hover:bg-orange-deep transition-colors"
-            style="border-radius: 999px;"
+            class="btn-pill btn-pill-ink"
           >
             Join the waitlist <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
           </a>
@@ -299,7 +297,7 @@ const courseOutcomes = [
   <!-- Leadership / direct report testimonials -->
   <!-- ============================== -->
   <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-    <div class="grid md:grid-cols-12 gap-8 mb-16">
+    <div class="grid md:grid-cols-12 gap-8 md:gap-12 lg:gap-16 mb-16">
       <div class="md:col-span-4">
         <p class="eyebrow mb-3">Voices</p>
       </div>
@@ -316,14 +314,14 @@ const courseOutcomes = [
     <div class="grid md:grid-cols-2 gap-6 md:gap-8">
       {
         directReportTestimonials.map((t) => (
-          <figure class="p-8 md:p-10 bg-cream border border-ink/10" style="border-radius: 18px;">
+          <figure class="p-8 md:p-10 bg-cream border border-ink/10 flex flex-col" style="border-radius: 16px;">
             <p class="font-display text-5xl text-orange leading-none mb-4">"</p>
             <blockquote class="text-lg text-ink-soft leading-relaxed mb-8">
               {t.quote}
             </blockquote>
-            <figcaption class="pt-6 border-t border-ink/10">
+            <figcaption class="mt-auto pt-6 border-t border-ink/10">
               <p class="font-display text-lg text-ink">{t.name}</p>
-              <p class="font-mono text-xs text-orange mt-1 uppercase tracking-wider">{t.role}</p>
+              <p class="font-mono text-xs text-orange mt-1 uppercase tracking-[0.18em]">{t.role}</p>
             </figcaption>
           </figure>
         ))
@@ -336,7 +334,7 @@ const courseOutcomes = [
   <!-- ============================== -->
   <section id="mentees" class="bg-cream-warm/40 border-y border-ink/10 py-24 md:py-32">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
-      <div class="grid md:grid-cols-12 gap-8 mb-16">
+      <div class="grid md:grid-cols-12 gap-8 md:gap-12 lg:gap-16 mb-16">
         <div class="md:col-span-4">
           <p class="eyebrow mb-3">ADPList mentoring</p>
         </div>
@@ -351,16 +349,16 @@ const courseOutcomes = [
         </div>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+      <div class="grid lg:grid-cols-3 gap-6 lg:gap-8">
         {
           menteeTestimonials.map((t) => (
-            <figure class="border-l-2 border-orange pl-6">
+            <figure class="border-t border-ink/15 pt-6">
               <blockquote class="text-base text-ink-soft leading-relaxed mb-6">
                 "{t.quote}"
               </blockquote>
               <figcaption>
                 <p class="font-display text-base text-ink">{t.name}</p>
-                <p class="font-mono text-xs text-orange mt-1 uppercase tracking-wider">{t.role}</p>
+                <p class="font-mono text-xs text-orange mt-1 uppercase tracking-[0.18em]">{t.role}</p>
               </figcaption>
             </figure>
           ))
@@ -373,7 +371,7 @@ const courseOutcomes = [
   <!-- UNL teaching -->
   <!-- ============================== -->
   <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-    <div class="grid md:grid-cols-12 gap-8 md:gap-16">
+    <div class="grid md:grid-cols-12 gap-8 md:gap-12 lg:gap-16">
 
       <div class="md:col-span-4">
         <p class="eyebrow mb-3">University teaching</p>
@@ -393,8 +391,8 @@ const courseOutcomes = [
           </svg>
         </div>
 
-        <p class="font-display text-3xl text-ink mb-2 leading-none">UNL.</p>
-        <p class="font-mono text-xs text-ink-muted uppercase tracking-wider">Adjunct · 2013 to present</p>
+        <p class="font-display text-3xl text-ink mb-2 leading-none">UNL</p>
+        <p class="font-mono text-xs text-ink-muted uppercase tracking-[0.18em]">Adjunct · 2013 to present</p>
       </div>
 
       <div class="md:col-span-8 max-w-reading">

@@ -39,8 +39,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
               href="https://www.branch.io"
               target="_blank"
               rel="noopener"
-              class="inline-flex items-center gap-2 px-6 py-3 bg-orange-deep text-cream font-mono text-xs uppercase tracking-[0.15em] hover:bg-orange-press transition-colors"
-              style="border-radius: 999px;"
+              class="btn-pill btn-pill-primary"
             >
               See it live <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
             </a>
@@ -48,8 +47,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
               href="https://www.branch.io/about/"
               target="_blank"
               rel="noopener"
-              class="inline-flex items-center gap-2 px-6 py-3 border border-cream/30 text-cream font-mono text-xs uppercase tracking-[0.15em] hover:border-orange hover:text-orange transition-colors"
-              style="border-radius: 999px;"
+              class="btn-pill btn-pill-ghost-light"
             >
               Read the brand story <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
             </a>
@@ -164,7 +162,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
         </div>
         <div>
           <p class="eyebrow-light mb-2">Status</p>
-          <p class="text-cream">Live · <a href="https://www.branch.io" target="_blank" rel="noopener" class="underline decoration-orange/40 hover:decoration-orange hover:text-orange transition-colors">branch.io <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></p>
+          <p class="text-cream">Live&nbsp;· <a href="https://www.branch.io" target="_blank" rel="noopener" class="underline decoration-orange/40 hover:decoration-orange hover:text-orange transition-colors tap-pad">branch.io <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></p>
         </div>
       </div>
     </div>
@@ -177,22 +175,22 @@ import HeroSteps from '../../components/HeroSteps.astro';
     <div class="max-w-7xl mx-auto px-6 md:px-10">
       <p class="eyebrow-light mb-3">What it earned</p>
       <h2 class="font-display text-display-md text-cream leading-tight max-w-[32ch] mb-16">
-        The market told us it landed<span class="text-orange">.</span>
+        The market told us it landed<span class="brand-period">.</span>
       </h2>
 
       <!-- The headline outcome: $1M ARR save, given full weight -->
-      <div class="grid md:grid-cols-12 gap-8 md:gap-16 items-start mb-20 md:mb-24">
+      <div class="grid md:grid-cols-12 gap-8 md:gap-12 lg:gap-16 items-start mb-20 md:mb-24">
         <div class="md:col-span-5">
-          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-6">The save</p>
-          <p class="font-display text-cream leading-none tracking-tight mb-6" style="font-size: clamp(4rem, 11vw, 9rem);">
-            $1M<span class="text-orange">.</span>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange mb-6">The save</p>
+          <p class="font-display text-cream leading-none tracking-tight mb-6" style="font-size: clamp(4rem, 11vw, 8.5rem);">
+            $1M<span class="brand-period">.</span>
           </p>
           <p class="font-mono text-sm uppercase tracking-[0.15em] text-cream/60">
-            ARR retained · 3-year renewal
+            ARR retained&nbsp;· <span class="whitespace-nowrap">3-year</span> renewal
           </p>
         </div>
         <div class="md:col-span-7 max-w-reading">
-          <p class="text-xl text-cream/90 leading-relaxed mb-6">
+          <p class="text-xl text-cream/85 leading-relaxed mb-6">
             A major enterprise customer was on the edge of churn. They saw the new
             positioning, the new brand, and the new product surface working together
             and re-signed for three years.
@@ -208,7 +206,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
       <!-- Supporting signal: sales adoption -->
       <div class="grid md:grid-cols-2 gap-8 md:gap-12 pt-12 md:pt-16 border-t border-cream/15">
         <div class="max-w-reading">
-          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-4">Sales adoption</p>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange mb-4">Sales adoption</p>
           <p class="text-lg text-cream/80 leading-relaxed">
             Sales picked up the new narrative immediately. Pipeline conversations got
             sharper. Customers who had known Branch for one capability finally saw the
@@ -216,7 +214,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
           </p>
         </div>
         <div class="max-w-reading">
-          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange font-semibold mb-4">How it gets measured</p>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-orange mb-4">How it gets measured</p>
           <p class="text-lg text-cream/80 leading-relaxed">
             Repositioning isn't measured in pageviews. It's measured in whether the
             market sees the company differently than it did before. By that bar, it
@@ -247,7 +245,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
   <!-- The problem statement -->
   <!-- =============================== -->
   <section id="problem" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-    <div class="grid md:grid-cols-12 gap-8 md:gap-16">
+    <div class="grid md:grid-cols-12 gap-8 md:gap-12 lg:gap-16">
       <div class="md:col-span-4">
         <p class="eyebrow mb-3">The problem</p>
         <h2 class="font-display text-display-md text-ink leading-tight">
@@ -285,7 +283,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
       <h2 class="font-display text-ink leading-[1.0] tracking-tight max-w-[26ch]" style="font-size: clamp(2.5rem, 5.5vw, 5rem);">
         Don't apply the new brand to the site. <span class="italic">Use the site to make the new company understandable.</span>
       </h2>
-      <p class="mt-12 text-xl text-ink-soft leading-relaxed max-w-3xl">
+      <p class="mt-12 text-xl text-ink-soft leading-relaxed max-w-reading">
         That distinction changed everything downstream. Information architecture stopped
         being a map of internal teams and became a path through how buyers actually
         evaluate the product. Voice stopped being a brand asset and started doing real
@@ -313,7 +311,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
             <circle cx="40" cy="40" r="3" fill="#02101D"/>
           </svg>
         </div>
-        <p class="font-mono text-xs text-orange uppercase tracking-wider mb-2">Input 01</p>
+        <p class="font-mono text-xs text-orange uppercase tracking-[0.18em] mb-2">Input 01</p>
         <h3 class="font-display text-2xl text-ink mb-4 leading-tight">Strategy.</h3>
         <p class="text-ink-soft leading-relaxed">
           Repositioning around the platform Branch had become, not the product it
@@ -334,7 +332,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
             <line x1="20" y1="58" x2="44" y2="58" stroke="#F4EFE5" stroke-width="2.5"/>
           </svg>
         </div>
-        <p class="font-mono text-xs text-orange uppercase tracking-wider mb-2">Input 02</p>
+        <p class="font-mono text-xs text-orange uppercase tracking-[0.18em] mb-2">Input 02</p>
         <h3 class="font-display text-2xl text-ink mb-4 leading-tight">Narrative.</h3>
         <p class="text-ink-soft leading-relaxed">
           A homepage narrative built around three product pillars instead of a
@@ -353,7 +351,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
             <line x1="22" y1="44" x2="46" y2="44" stroke="#F4EFE5" stroke-width="2"/>
           </svg>
         </div>
-        <p class="font-mono text-xs uppercase tracking-wider mb-2" style="color: #9B40C4;">Input 03</p>
+        <p class="font-mono text-xs uppercase tracking-[0.18em] mb-2 text-purple-read">Input 03</p>
         <h3 class="font-display text-2xl text-ink mb-4 leading-tight">Voice.</h3>
         <p class="text-ink-soft leading-relaxed">
           Confident enough for enterprise buyers. Human enough to feel current.
@@ -377,7 +375,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
             <circle cx="54" cy="56" r="2" fill="#F4EFE5"/>
           </svg>
         </div>
-        <p class="font-mono text-xs text-orange uppercase tracking-wider mb-2">Input 04</p>
+        <p class="font-mono text-xs text-orange uppercase tracking-[0.18em] mb-2">Input 04</p>
         <h3 class="font-display text-2xl text-ink mb-4 leading-tight">Architecture.</h3>
         <p class="text-ink-soft leading-relaxed">
           Site structure rebuilt around how buyers evaluate Branch, not how internal
@@ -392,8 +390,9 @@ import HeroSteps from '../../components/HeroSteps.astro';
   <!-- =============================== -->
   <!-- THE SYSTEM, IN MOTION (Ivy video) -->
   <!-- =============================== -->
-  <section id="motion" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-    <div class="grid md:grid-cols-12 gap-8 md:gap-16 mb-12">
+  <section id="motion" class="border-t border-ink/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+    <div class="grid md:grid-cols-12 gap-8 md:gap-12 lg:gap-16 mb-12">
       <div class="md:col-span-5">
         <p class="eyebrow mb-3">The system, in motion</p>
         <h2 class="font-display text-display-md text-ink leading-tight">
@@ -464,6 +463,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
         });
       });
     </script>
+  </div>
   </section>
 
   <!-- =============================== -->
@@ -472,10 +472,10 @@ import HeroSteps from '../../components/HeroSteps.astro';
   <section class="bg-ink text-cream py-24 md:py-32">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
       <p class="eyebrow-light mb-8">What landed in market</p>
-      <div class="grid md:grid-cols-12 gap-8 md:gap-16 items-end">
+      <div class="grid md:grid-cols-12 gap-8 md:gap-12 lg:gap-16 items-start lg:items-end">
         <div class="md:col-span-7">
           <h2 class="font-display text-cream leading-[1.0] tracking-tight" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">
-            Every click accounted<span class="text-orange">.</span> Every dollar proven<span class="text-orange">.</span>
+            <span class="inline-block">Every click accounted<span class="brand-period">.</span></span> <span class="inline-block">Every dollar proven<span class="brand-period">.</span></span>
           </h2>
         </div>
         <div class="md:col-span-5 max-w-reading">
@@ -528,7 +528,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
           },
         ].map((tier) => (
           <div class="border-t border-ink/25 pt-5">
-            <p class="font-mono text-xs uppercase tracking-wider text-ink-muted mb-3">{tier.tier}</p>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted mb-3">{tier.tier}</p>
             <p class="font-display text-3xl text-ink mb-3 leading-tight">{tier.name}</p>
             <p class="text-base text-ink-soft leading-relaxed">{tier.desc}</p>
           </div>
@@ -593,9 +593,9 @@ import HeroSteps from '../../components/HeroSteps.astro';
   <!-- =============================== -->
   <section id="launch" class="bg-ink text-cream py-24 md:py-32">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
-      <p class="eyebrow-light mb-8">The launch</p>
+      <p class="eyebrow-light mb-3">The launch</p>
       <h2 class="font-display text-display-md text-cream leading-tight max-w-[28ch] mb-12">
-        Internal reveal first. External signal second<span class="text-orange">.</span>
+        Internal reveal first. External signal second<span class="brand-period">.</span>
       </h2>
       <div class="grid md:grid-cols-2 gap-12 md:gap-16">
         <div class="max-w-reading">
@@ -636,7 +636,7 @@ import HeroSteps from '../../components/HeroSteps.astro';
     <h2 class="font-display text-display-md text-ink leading-tight max-w-[28ch] mb-16">
       Three lessons from leading a public rebrand.
     </h2>
-    <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+    <div class="grid lg:grid-cols-3 gap-6 lg:gap-8">
       <div class="lesson-card">
         <div class="linocut-icon">
           <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">

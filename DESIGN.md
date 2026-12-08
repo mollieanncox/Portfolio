@@ -181,7 +181,7 @@ A warm paper-and-ink base carrying two annotation colors, one leading and one an
 - **Crayon Wash** (#F0E5F8): The pale lavender ground of the voice band, the single section on the homepage that speaks in the first person about method.
 
 ### Tertiary
-- **Navy** (#062E5C), **Taupe** (#7A6A4F) and **Slate** (#5C6770): Diagram colors. They fill and stroke the hand-drawn diagrams and icons inside case studies, and color the number that keys a diagram station to its caption. They do not color running text, buttons or page grounds. Diagram boxes may be filled white so they lift off the paper.
+- **Navy** (#062E5C), **Taupe** (#7A6A4F) and **Slate** (#5C6770): Diagram colors. They fill and stroke the hand-drawn diagrams and icons inside case studies, and color the number that keys a diagram station to its caption. They do not color running text, buttons or page grounds. Where Taupe sets a key number or label under 24px it steps to its reading value, #6B5C43. Diagram boxes may be filled white so they lift off the paper.
 
 ### Neutral
 - **Cream** (#F4EFE5): The paper. Default page ground, and the text color on every dark surface.
@@ -199,7 +199,7 @@ Each showcase card and case study hero carries its own wash over the dark ground
 
 **The Reading Pen Rule.** Brand orange and purple are display colors. Below 24px each steps to its reading value: deeper on paper, lighter on Ink. The step is set by two custom properties, `--orange-text` and `--purple-text`, which flip inside any dark ground, so a label never has to know where it sits. No text is set with reduced opacity to make it quieter; quiet text is Ink Muted on paper and Cream at 70% on Ink.
 
-**The Full Stop Rule.** Every page title ends in a Signal Orange full stop, set at 85% of the headline size. A section headline takes the orange stop when it states an outcome or sits on Ink; a section headline that only names what follows ends in a plain Ink period. A bare figure never takes one. A figure set as a headline in its own right, such as the retained revenue on the repositioning case, may.
+**The Full Stop Rule.** Every page title ends in a Signal Orange full stop, set at 85% of the headline size. A section headline takes the same stop, at the same 85%, when it states an outcome or sits on Ink; a section headline that only names what follows ends in a plain Ink period. A bare figure never takes one. A figure set as a headline in its own right, such as the retained revenue on the repositioning case, may.
 
 **The Turning Phrase Rule.** A closing statement may set the phrase it turns on in Signal Orange, up to a whole second line. This is the one place orange colors running display type. It is used once per page, in the closing statement; where a page ends in the contact band, the band's invitation is that phrase. A turn earlier on the page is set in New Spirit italic in the color of the line it belongs to, Ink on paper and Cream on Ink. Stat figures and the pull quote are roles of their own and are not counted.
 
@@ -230,7 +230,7 @@ Body copy is upright. Satoshi italic appears only for a single emphasized word, 
 
 Content sits in one centered container, 80rem wide, with 24px gutters that widen to 40px from 768px up. Sections are separated by generous vertical space: 96px on phones and 128px on larger screens, with the occasional 80px or 112px section for tighter passages.
 
-Inside the container the grid is twelve columns from 768px up, and a single column below it. Common splits are 7 and 5 for a headline beside an artifact, and 1, 7 and 4 for the numbered list rows. Almost all responsive behavior hangs on that one breakpoint.
+Inside the container the grid is twelve columns from 768px up, and a single column below it. Common splits are 7 and 5 for a headline beside an artifact, and 1, 7 and 4 for the numbered list rows. Twelve-column grids take a 48px gap from 768px and 64px from 1024px. Most responsive behavior hangs on 768px. Layouts that would squeeze a text column below about 21 characters wait for 1024px instead: three-up card grids, the case brief, the homepage hero's pairing of statement and stat grid.
 
 Text measure is set in characters, not pixels. Running copy holds to about 70 characters: the `reading` measure is 48ch, because the ch unit is the width of a zero and Satoshi sets roughly one and a half letters in that space. Paragraphs that set no measure of their own take it by default. Headlines hold to 20 to 28. This keeps the serif from running long and leaves open paper beside it.
 
@@ -263,12 +263,12 @@ Icons are drawn like linocuts: chunky, slightly imperfect, mixing a Signal Orang
 ## Components
 
 ### Buttons
-- **Shape:** Full pill (999px). Text is the Label style at 0.15em tracking, usually ending in an arrow.
+- **Shape:** Full pill (999px). Text is the Label style at 0.15em tracking, usually ending in an arrow. Every pill is the shared `.btn-pill` with one variant class (primary, ink, ghost, ghost on Ink, voice) and is at least 44px tall; no page sets its own pill.
 - **Primary:** Signal Orange Deep ground, Cream text, 12px by 24px padding. Hover deepens to Signal Orange Press.
 - **Contact:** Ink ground, Cream text, 8px by 20px padding. It sits in the header on every page and jumps to that page's contact block, where the address is written out; it never opens a mail app itself. Its ↓ says the jump stays on the page. Hover turns it Signal Orange Deep.
 - **Voice:** Crayon Purple ground, Cream text. Used once, on the voice band. Hover turns it Signal Orange Deep.
 - **Ghost:** No ground, a 1px border at 30% of the text color. Ink on cream, Cream on ink. Hover turns both border and text orange.
-- **Text link:** Label style in Ink with a hairline underline. Hover turns it Signal Orange Deep.
+- **Text link:** Label style in Ink with a hairline underline. Hover turns it the orange reading pen: Signal Orange Deep on paper, Signal Orange Soft on Ink. Every link or button that turns orange on hover follows the same step.
 - **Contact pills:** The pair that closes every page. An Ink pill, "Write an email", beside a ghost pill, "Copy address". Both are 44px tall. Hover turns the Ink pill Signal Orange Deep and the ghost pill's border and text Signal Orange Deep.
 - **Focus:** Every control takes a 2px Signal Orange ring, set 3px off its edge, when reached by keyboard. The Voice button's ring is Crayon Purple.
 
@@ -287,7 +287,8 @@ All color changes take 200ms.
 - **Belief card:** Cream ground, 2px corner, 2px Signal Orange border at 50%. Hover strengthens the border to 90% and lifts the card 2px. Holds a linocut icon, a numbered title and a short body.
 - **Lesson card:** Cream ground, 16px corner, hairline border, 32px padding that widens to 40px. The workhorse container inside case studies.
 - **Screenshot frame:** 18px corner, hairline border, the screenshot shadow, and a centered monospace caption beneath.
-- **Pillar grid:** Three parallel columns, each a linocut icon, a label, a serif heading and a short body, closed by a hairline. The middle column may carry a pull quote beneath it. Used when three things really are parallel: question, method, recommendation.
+- **Testimonial:** Someone else's words in upright body text, Ink Soft, never italic. Either a hairline opens the quote or a hairline divides it from its attribution: the name in New Spirit, the role in the orange reading pen. No colored side stripe.
+- **Pillar grid:** Three parallel columns, each a linocut icon, a label, a serif heading and a short body, closed by a hairline. From 768px the columns share their rows, so the closing hairlines sit on one line across the grid whatever the length of each body. The middle column may carry a pull quote beneath it. Used when three things really are parallel: question, method, recommendation.
 - **Voice band:** Crayon Wash ground, 18px corner, padding of clamp(28px, 5vw, 72px), with a Crayon Purple hairline dividing copy from figures.
 
 ### Navigation
@@ -310,14 +311,14 @@ Ink ground, 48px square grid, one radial wash keyed to the case, grain on top. A
 Every label in a hero diagram is one size: JetBrains Mono at 13.5 units of a 480-unit drawing, which is 10px once the drawing is 356px wide. Below that width the drawing gives way to Flow Steps carrying the same words, so a hero label is never smaller than 10px. A drawing with only two labels, such as the migration curve, stays and its labels grow instead. The switch follows the width of the diagram's own column, not the viewport.
 
 ### Case Brief
-Three ledger columns directly under a case study hero: Problem, What I did, Result. A monospace label in Ink Muted over one or two sentences of body copy at 1.125rem, divided by Ink hairlines. On phones the columns stack into rows. Every sentence comes from the case study beneath it.
+Three ledger columns directly under a case study hero: Problem, What I did, Result. A monospace label in Ink Muted over one or two sentences of body copy at 1.125rem, divided by Ink hairlines. The columns run side by side from 1024px; below that they stack into rows, each opened by a hairline. Every sentence comes from the case study beneath it.
 
 Under the columns sits the section index: a hairline, the label "On this page" in Ink Muted, then four to seven monospace links to the page's sections, each 44px tall, underlined in Ink at 25% and turning Signal Orange Deep on hover. The labels are the page's own eyebrows, shortened, and the last is always "Next case". The index wraps onto more lines on phones.
 
 A case may open on its evidence when the evidence is the story. Linear Migration puts its scorecard between the hero and the brief; Branch Repositioning puts the $1M save there. The brief and index then follow it.
 
 ### Case Close and Contact Band
-Every case study ends with the next case as a serif link, a way back to all work, and the contact pills. Every other page ends with the contact band: the ruled-paper ground, a voice eyebrow, a serif invitation and the same pills. The band is the page's only ending; no summary band sits above it. A page may set its own eyebrow, invitation and one extra ghost pill, as Teaching does; the address and the pair of pills do not change. The address is shown as selectable text beside them. The not-found page carries the same address block under its links. The case close is also the page's `#next` target for the section index. Each of these blocks is the page's `#contact` target, and anchor jumps stop 20px below the header so the block clears it.
+Every case study ends with the next case as a serif link, a way back to all work, and the contact pills. Every other page ends with the contact band: the ruled-paper ground, a voice eyebrow, a serif invitation and the same pills. The band is the page's only ending; no summary band sits above it. A page may set its own eyebrow, invitation and one extra ghost pill, as Teaching does; the address and the pair of pills do not change. The two pills share a 12rem minimum width, so they match when they stack. The address is shown as selectable text beside them. The not-found page carries the same address block under its links. The case close is also the page's `#next` target for the section index. Each of these blocks is the page's `#contact` target, and anchor jumps stop 20px below the header so the block clears it.
 
 ### Flow Steps
 The phone form of a process diagram. The same steps run top to bottom as an ordered list: a 32px outlined numeral, a serif step name, a short note, joined by an Ink hairline rail. The drawn diagram replaces it once its labels can be read (640px for the small before and after pictures, 1024px for the wide flows). A diagram label is never left to shrink below about 10px. In a case study hero the list sits on Ink: Cream names, notes in Cream at 70%, a Cream hairline rail or a Signal Orange one where the drawing's spine is orange, and the drawing's thread labels as monospace lines above and below the steps.
@@ -332,7 +333,7 @@ One full-screen Ink dialog for every "view at full size" thumbnail. The image op
 A 16:9 Ink frame with a 16px corner. It holds a still from the video under a Cream play disc with an Ink triangle; the disc turns Signal Orange Deep on hover. The player loads in place only when the still is pressed, so nothing is fetched from the video host before then. Beneath, the caption sits left and a "Watch on YouTube ↗" text link sits right. Without scripts, or when the player is blocked, the still is a plain link to the video.
 
 ### Ledger Rows
-An inventory set as ruled rows instead of a grid of cards. A 2px Ink rule opens the ledger and an Ink hairline closes each row. From 768px a row is two or three columns on one baseline: a monospace label in Ink Muted in an 11rem margin (a group, a period, a number), a serif name at 1.25rem, and a note in body copy held to 64 characters. Below 768px the parts stack. Variants: a row with a status pill at the right for the Linear scorecard (HIT is a Signal Orange Deep pill, PARTIAL an Ink outline, so the two differ by shape as well as color), a row whose label column holds a named entry, and a row that groups several entries under one label, as the Auxin artifacts and the Course Code stack do. Used for the career history on About, the cost rules on the AI page, and the lessons and decisions on Linear and Branch. Rows are not controls and do not respond to hover.
+An inventory set as ruled rows instead of a grid of cards. A 2px Ink rule opens the ledger and an Ink hairline closes each row. From 768px a row is two or three columns on one baseline: a monospace label in Ink Muted in an 11rem margin (a group, a period, a number), a serif name at 1.25rem, and a note in body copy held to 64 characters. In a three-column row the note sits under the name until 1024px, then takes its own column. Below 768px the parts stack. Variants: a row with a status pill at the right for the Linear scorecard (HIT is a Signal Orange Deep pill, PARTIAL an Ink outline, so the two differ by shape as well as color), a row whose label column holds a named entry, and a row that groups several entries under one label, as the Auxin artifacts and the Course Code stack do. Used for the career history on About, the cost rules on the AI page, and the lessons and decisions on Linear and Branch. Rows are not controls and do not respond to hover.
 
 ### Disclosure
 Supporting detail that a reader may skip sits behind a native disclosure: a 2px Ink rule, a serif title at 1.5rem, and a drawn plus at the right that closes to a minus when open. The whole summary row is the control, at least 44px tall, and it takes the standard focus ring. Used once, for the six cost rules on the AI page. The headline result stays outside it.
@@ -353,7 +354,7 @@ Used for the operating model work. A full-width row opened by a hairline that tu
 - **Do** set orange and purple text under 24px in the reading pens, and keep every label at 12px or larger.
 - **Do** keep pages flat, and give shadows only to showcase cards and screenshot frames.
 - **Do** make every action a full pill in monospace capitals.
-- **Do** separate sections with ground color and Ink hairlines at 10%.
+- **Do** separate sections with ground color and Ink hairlines at 10%. Where two paper sections meet, one full-width hairline divides them: never two, and never none.
 - **Do** use Crayon Purple as the second pen: the author's voice on the homepage, the alternate label or mark in a sequence elsewhere.
 - **Do** open every case study with the three-column brief and its section index, and close it with the next case and the contact pills.
 - **Do** set an inventory of three or more like items as ledger rows, and say a thing on one page only: the AI page carries the operating model, the Course Code case carries the experiment.

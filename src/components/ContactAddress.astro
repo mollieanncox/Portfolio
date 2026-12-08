@@ -16,8 +16,8 @@ const href = `mailto:${address}?subject=${encodeURIComponent(subject)}`;
     data-contact-address
   >{address}</p>
   <div class="flex flex-wrap items-center gap-3 mt-6">
-    <a href={href} class="btn-pill btn-pill-ink">Write an email <span aria-hidden="true">→</span></a>
-    <button type="button" class="btn-pill btn-pill-ghost" style="min-width: 11.5rem;" data-contact-copy>Copy address</button>
+    <a href={href} class="btn-pill btn-pill-ink" style="min-width: 12rem;">Write an email <span aria-hidden="true">→</span></a>
+    <button type="button" class="btn-pill btn-pill-ghost" style="min-width: 12rem;" data-contact-copy>Copy address</button>
     <slot />
   </div>
   <span class="sr-only" role="status" data-contact-status></span>
