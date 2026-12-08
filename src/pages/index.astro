@@ -72,6 +72,11 @@ const bounceEpisodes = [
   { id: '7KegJOqD6572O2pQsBlMfC', title: 'Take Control of Your Career: Get Off the Couch' },
   { id: '6VMhAiNHQ6uC1dY5oCaBc0', title: 'Work Self vs. Authentic Self: Finding Balance' },
 ];
+import { Image } from 'astro:assets';
+import { SHOT_QUALITY } from '../lib/images';
+import coursecode02CourseDetail from '../assets/coursecode/02-course-detail.png';
+import coursecode03Community from '../assets/coursecode/03-community.png';
+import coursecode04Pricing from '../assets/coursecode/04-pricing.png';
 ---
 <Base title="Mollie Cox · Product & Design Leader · AI-Native Founder">
   <!-- ===================== -->
@@ -477,13 +482,13 @@ const bounceEpisodes = [
                 <span style="width:9px;height:9px;border-radius:50%;background:rgba(244,239,229,0.25);"></span>
                 <span class="flex-1 text-center font-mono" aria-hidden="true" style="font-size: 12px; letter-spacing: 0.06em; color: rgba(244,239,229,0.7);">coursecode.golf</span>
               </div>
-              <img src="/coursecode/02-course-detail.png" width="3414" height="1770" alt="Course Code, Sedona Golf Resort course detail" class="block w-full h-auto" />
+              <Image src={coursecode02CourseDetail} widths={[480, 720, 960, 1440]} sizes="(min-width: 1280px) 465px, (min-width: 768px) 36vw, 93vw" quality={SHOT_QUALITY} alt="Course Code, Sedona Golf Resort course detail" class="block w-full h-auto" />
             </div>
             <div data-plx="0.07" data-rot="1.5" class="absolute overflow-hidden" style="right: -28px; bottom: -8px; width: 44%; border-radius: 12px; border: 1px solid rgba(244,239,229,0.2); box-shadow: 0 20px 48px -8px rgba(2,16,29,0.65); transform: rotate(1.5deg); will-change: transform;">
-              <img src="/coursecode/03-community.png" width="3412" height="1768" alt="Course Code community" class="block w-full h-auto" />
+              <Image src={coursecode03Community} widths={[240, 480, 720]} sizes="(min-width: 1280px) 204px, (min-width: 768px) 16vw, 41vw" quality={SHOT_QUALITY} alt="Course Code community" class="block w-full h-auto" />
             </div>
             <div data-plx="0.11" data-rot="-2" class="absolute overflow-hidden" style="left: -36px; bottom: 56px; width: 38%; border-radius: 12px; border: 1px solid rgba(244,239,229,0.2); box-shadow: 0 20px 48px -8px rgba(2,16,29,0.65); transform: rotate(-2deg); will-change: transform;">
-              <img src="/coursecode/04-pricing.png" width="1790" height="1760" alt="Course Code pricing" class="block w-full h-auto" />
+              <Image src={coursecode04Pricing} widths={[200, 400, 640]} sizes="(min-width: 1280px) 180px, (min-width: 768px) 14vw, 36vw" quality={SHOT_QUALITY} alt="Course Code pricing" class="block w-full h-auto" />
             </div>
           </div>
           <!-- Compact stat strip -->

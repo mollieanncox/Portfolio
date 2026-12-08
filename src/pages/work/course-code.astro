@@ -4,7 +4,20 @@ import CaseBrief from '../../components/CaseBrief.astro';
 import CaseClose from '../../components/CaseClose.astro';
 import ImageZoom from '../../components/ImageZoom.astro';
 import { caseBySlug, tabTitle } from '../../data/cases';
+import { Image } from 'astro:assets';
+import { SHOT_QUALITY, zoomSrc } from '../../lib/images';
+import coursecode01Hero from '../../assets/coursecode/01-hero.png';
+import coursecode02CourseDetail from '../../assets/coursecode/02-course-detail.png';
+import coursecode03Community from '../../assets/coursecode/03-community.png';
+import coursecode04Pricing from '../../assets/coursecode/04-pricing.png';
 const thisCase = caseBySlug('course-code');
+// Full-size versions for the image viewer.
+const zoom = {
+  coursecode01Hero: await zoomSrc(coursecode01Hero),
+  coursecode02CourseDetail: await zoomSrc(coursecode02CourseDetail),
+  coursecode03Community: await zoomSrc(coursecode03Community),
+  coursecode04Pricing: await zoomSrc(coursecode04Pricing),
+};
 ---
 <Base
   title={tabTitle(thisCase)}
@@ -152,31 +165,31 @@ const thisCase = caseBySlug('course-code');
         </a>
       </div>
       <div class="mb-16 shot-contained">
-        <button type="button" class="shot-frame shot-frame-zoom" data-modal-trigger data-modal-src="/coursecode/01-hero.png" data-modal-caption="Marketing home. Know before you go." aria-label="View the marketing home page at full size">
-            <img src="/coursecode/01-hero.png" width="2566" height="1540" alt="Course Code marketing homepage" loading="lazy" />
+        <button type="button" class="shot-frame shot-frame-zoom" data-modal-trigger data-modal-src={zoom.coursecode01Hero} data-modal-caption="Marketing home. Know before you go." aria-label="View the marketing home page at full size">
+            <Image src={coursecode01Hero} widths={[480, 720, 960, 1440, 1920]} sizes="(min-width: 1024px) 918px, 92vw" quality={SHOT_QUALITY} alt="Course Code marketing homepage" loading="lazy" />
             <span class="zoom-badge" aria-hidden="true">View full</span>
           </button>
         <p class="shot-caption">Marketing home · Know before you go</p>
       </div>
       <div class="grid md:grid-cols-2 gap-8 md:gap-10 mb-16 max-w-6xl mx-auto">
         <div>
-          <button type="button" class="shot-frame shot-frame-zoom" data-modal-trigger data-modal-src="/coursecode/02-course-detail.png" data-modal-caption="Course detail. The Vibe, The Code and What to Wear." aria-label="View the course detail page at full size">
-            <img src="/coursecode/02-course-detail.png" width="3414" height="1770" alt="Course Code detail page for Sedona Golf Resort" loading="lazy" />
+          <button type="button" class="shot-frame shot-frame-zoom" data-modal-trigger data-modal-src={zoom.coursecode02CourseDetail} data-modal-caption="Course detail. The Vibe, The Code and What to Wear." aria-label="View the course detail page at full size">
+            <Image src={coursecode02CourseDetail} widths={[480, 720, 960, 1280, 1800]} sizes="(min-width: 1280px) 554px, (min-width: 768px) 44vw, 92vw" quality={SHOT_QUALITY} alt="Course Code detail page for Sedona Golf Resort" loading="lazy" />
             <span class="zoom-badge" aria-hidden="true">View full</span>
           </button>
           <p class="shot-caption">Course detail&nbsp;· The Vibe + The Code + What&nbsp;to&nbsp;Wear</p>
         </div>
         <div>
-          <button type="button" class="shot-frame shot-frame-zoom" data-modal-trigger data-modal-src="/coursecode/03-community.png" data-modal-caption="Community. What women are wearing." aria-label="View the community page at full size">
-            <img src="/coursecode/03-community.png" width="3412" height="1768" alt="Course Code community page" loading="lazy" />
+          <button type="button" class="shot-frame shot-frame-zoom" data-modal-trigger data-modal-src={zoom.coursecode03Community} data-modal-caption="Community. What women are wearing." aria-label="View the community page at full size">
+            <Image src={coursecode03Community} widths={[480, 720, 960, 1280, 1800]} sizes="(min-width: 1280px) 554px, (min-width: 768px) 44vw, 92vw" quality={SHOT_QUALITY} alt="Course Code community page" loading="lazy" />
             <span class="zoom-badge" aria-hidden="true">View full</span>
           </button>
           <p class="shot-caption">Community&nbsp;· What women are wearing</p>
         </div>
       </div>
       <div class="shot-contained">
-        <button type="button" class="shot-frame shot-frame-zoom" data-modal-trigger data-modal-src="/coursecode/04-pricing.png" data-modal-caption="Pricing. Know the rules. Own the look. Screenshot predates the May 27, 2026 figures on this page." aria-label="View the pricing page at full size">
-            <img src="/coursecode/04-pricing.png" width="1790" height="1760" alt="Course Code pricing page" loading="lazy" />
+        <button type="button" class="shot-frame shot-frame-zoom" data-modal-trigger data-modal-src={zoom.coursecode04Pricing} data-modal-caption="Pricing. Know the rules. Own the look. Screenshot predates the May 27, 2026 figures on this page." aria-label="View the pricing page at full size">
+            <Image src={coursecode04Pricing} widths={[480, 720, 960, 1440, 1790]} sizes="(min-width: 1024px) 918px, 92vw" quality={SHOT_QUALITY} alt="Course Code pricing page" loading="lazy" />
             <span class="zoom-badge" aria-hidden="true">View full</span>
           </button>
         <p class="shot-caption">Pricing&nbsp;· Know the rules. Own the look.</p>
