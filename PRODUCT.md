@@ -73,7 +73,7 @@ The claim a neighboring portfolio could not truthfully copy is the pairing: exec
 
 - **Name:** Mollie Cox.
 - **Voice, as it exists on the site:** first person, direct, declarative, short sentences. Convictions stated plainly. Outcomes before adjectives.
-- **Stated line:** "Great design is a moral imperative."
+- **Stated line:** "Great product is how a company keeps its promises." The earlier line, "Great design is a moral imperative," now sits among the convictions on About.
 - **Existing identity in the code:** a cream, ink, orange and purple palette, New Spirit, Satoshi and JetBrains Mono, and an orange period after the name and headlines. This is recorded as what exists, not as a rule. See Open decisions.
 
 ## Evidence on Hand
