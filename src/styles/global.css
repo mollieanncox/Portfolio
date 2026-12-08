@@ -803,6 +803,78 @@
       max-width: 440px;
     }
   }
+
+  /* DIAGRAM LABELS
+     Every label in a hero drawing is one size: 13.5 units of a 480-unit
+     drawing, which is 10px once the drawing is 356px wide. Sizes here are
+     in the drawing's own units, not screen pixels. */
+  .dg-label {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 13.5px;
+    letter-spacing: 2px;
+  }
+  .dg-note { letter-spacing: 0.5px; }
+
+  /* Narrower than 356px the labels would drop under 10px, so the hero shows
+     the same content as a list and the drawing waits until it can be read. */
+  .case-hero-artifact { container-type: inline-size; }
+  .case-hero-artifact .hero-diagram { display: none; }
+  @container (min-width: 356px) {
+    .case-hero-artifact .hero-diagram { display: block; }
+    .case-hero-artifact .hero-steps { display: none; }
+  }
+  /* A drawing with only a couple of labels keeps its place and sets them
+     larger instead. */
+  @container (max-width: 355px) {
+    .case-hero-artifact .dg-label-grow { font-size: 16.5px; }
+  }
+  @container (max-width: 290px) {
+    .case-hero-artifact .dg-label-grow { font-size: 19.5px; }
+  }
+
+  /* HERO STEPS: Flow Steps on Ink, with a thread label above and below. */
+  .hero-steps .flow-step-num {
+    background: #02101D;
+    color: #F4EFE5;
+  }
+  .hero-steps .flow-step-name { color: #F4EFE5; }
+  .hero-steps .flow-step-note { color: rgba(244, 239, 229, 0.72); }
+  .hero-steps .flow-steps > li { padding-bottom: 1.25rem; }
+  .hero-steps .flow-steps > li::before { background: rgba(244, 239, 229, 0.28); }
+  .hero-steps-rail-orange .flow-steps > li::before { background: #E13D0F; }
+  /* The rail runs on to the closing thread label when there is one. */
+  .hero-steps .flow-steps:has(+ .hero-steps-thread) > li:last-child::before { display: block; }
+  .hero-steps .flow-steps:not(:has(+ .hero-steps-thread)) > li:last-child { padding-bottom: 0; }
+  .hero-steps-thread {
+    @apply font-mono text-xs uppercase tracking-[0.18em];
+    position: relative;
+    padding-left: 2.9rem;
+    line-height: 1.5;
+  }
+  .hero-steps-thread.is-orange { color: #F5806A; }
+  .hero-steps-thread.is-purple { color: #C896E0; }
+  .hero-steps-thread::before {
+    content: '';
+    position: absolute;
+    left: 0.625rem;
+    top: 0.2rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 999px;
+    border: 2px solid currentColor;
+    background: #02101D;
+  }
+  .hero-steps-thread.is-top { padding-bottom: 1.1rem; }
+  .hero-steps-thread.is-top::after {
+    content: '';
+    position: absolute;
+    left: 0.97rem;
+    top: 1.2rem;
+    bottom: 0.2rem;
+    width: 1px;
+    background: rgba(244, 239, 229, 0.28);
+  }
+  .hero-steps-rail-orange .hero-steps-thread.is-top::after { background: #E13D0F; }
 }
 
 /* ============================================================

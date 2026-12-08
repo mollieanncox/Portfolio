@@ -1,0 +1,34 @@
+---
+// The list form of a case-hero diagram. It stands in for the drawing wherever
+// the drawing is too narrow for its labels to be read (see .case-hero-artifact
+// in global.css), so it carries the same words as the drawing's labels.
+interface Step {
+  num: string;
+  name: string;
+  note?: string;
+  tone?: 'orange' | 'purple' | 'cream';
+}
+interface Props {
+  steps: Step[];
+  top?: string;
+  bottom?: string;
+  topTone?: 'orange' | 'purple';
+  bottomTone?: 'orange' | 'purple';
+  rail?: 'orange' | 'cream';
+}
+const { steps, top, bottom, topTone = 'orange', bottomTone = 'orange', rail = 'cream' } = Astro.props;
+const stroke = { orange: '#E13D0F', purple: '#9B40C4', cream: 'rgba(244, 239, 229, 0.7)' };
+---
+<div class={`hero-steps hero-steps-rail-${rail}`}>
+  {top && <p class={`hero-steps-thread is-top is-${topTone}`}>{top}</p>}
+  <ol class="flow-steps">
+    {steps.map((s) => (
+      <li style={`--step: ${stroke[s.tone ?? 'orange']};`}>
+        <span class="flow-step-num">{s.num}</span>
+        <p class="flow-step-name">{s.name}</p>
+        {s.note && <p class="flow-step-note">{s.note}</p>}
+      </li>
+    ))}
+  </ol>
+  {bottom && <p class={`hero-steps-thread is-bottom is-${bottomTone}`}>{bottom}</p>}
+</div>

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CaseBrief from '../../components/CaseBrief.astro';
 import CaseClose from '../../components/CaseClose.astro';
+import HeroSteps from '../../components/HeroSteps.astro';
 ---
 <Base
   title="Repositioning Branch · Mollie Cox"
@@ -57,7 +58,7 @@ import CaseClose from '../../components/CaseClose.astro';
         <!-- Artifact column: story spine feeding into a site wireframe -->
         <div class="md:col-span-5 flex justify-center md:justify-end items-start mt-8 md:mt-0">
           <div class="case-hero-artifact w-full max-w-sm md:max-w-none">
-            <svg viewBox="0 0 480 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four strategic inputs feeding into a central spine that flows down into a structured digital experience. Strategy, narrative, voice, and architecture converging into a website system.">
+            <svg class="hero-diagram" viewBox="0 0 480 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four strategic inputs feeding into a central spine that flows down into a structured digital experience. Strategy, narrative, voice, and architecture converging into a website system.">
               <!-- Subtle grid backdrop -->
               <g opacity="0.06">
                 <line stroke="#F4EFE5" stroke-width="0.5" x1="80" y1="40" x2="80" y2="500"/>
@@ -71,36 +72,36 @@ import CaseClose from '../../components/CaseClose.astro';
               <!-- Spine top marker -->
               <circle cx="240" cy="40" r="8" fill="#02101D" stroke="#E13D0F" stroke-width="2"/>
               <circle cx="240" cy="40" r="3" fill="#E13D0F"/>
-              <text x="240" y="22" text-anchor="middle" fill="#F5806A" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" letter-spacing="2">MARKET STORY</text>
+              <text class="dg-label" x="240" y="22" text-anchor="middle" fill="#F5806A">MARKET STORY</text>
               <!-- Input 01: Strategy (left) -->
               <g transform="translate(0, 80)">
                 <rect x="40" y="0" width="160" height="42" rx="4" fill="none" stroke="#F4EFE5" stroke-width="1.5" stroke-linecap="round"/>
-                <text x="56" y="18" fill="#F5806A" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="500" letter-spacing="2">01</text>
-                <text x="56" y="33" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="2" opacity="0.92">STRATEGY</text>
+                <text class="dg-label" x="56" y="17" fill="#F5806A" font-weight="500">01</text>
+                <text class="dg-label" x="56" y="33" fill="#F4EFE5" opacity="0.92">STRATEGY</text>
                 <line x1="200" y1="21" x2="232" y2="21" stroke="#E13D0F" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"/>
                 <circle cx="240" cy="21" r="3.5" fill="#E13D0F"/>
               </g>
               <!-- Input 02: Narrative (right) -->
               <g transform="translate(0, 140)">
                 <rect x="280" y="0" width="160" height="42" rx="4" fill="none" stroke="#F4EFE5" stroke-width="1.5" stroke-linecap="round"/>
-                <text x="296" y="18" fill="#F5806A" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="500" letter-spacing="2">02</text>
-                <text x="296" y="33" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="2" opacity="0.92">NARRATIVE</text>
+                <text class="dg-label" x="296" y="17" fill="#F5806A" font-weight="500">02</text>
+                <text class="dg-label" x="296" y="33" fill="#F4EFE5" opacity="0.92">NARRATIVE</text>
                 <line x1="280" y1="21" x2="248" y2="21" stroke="#E13D0F" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"/>
                 <circle cx="240" cy="21" r="3.5" fill="#E13D0F"/>
               </g>
               <!-- Input 03: Voice (left, purple) -->
               <g transform="translate(0, 200)">
                 <rect x="40" y="0" width="160" height="42" rx="4" fill="none" stroke="#F4EFE5" stroke-width="1.5" stroke-linecap="round"/>
-                <text x="56" y="18" fill="#C896E0" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="500" letter-spacing="2">03</text>
-                <text x="56" y="33" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="2" opacity="0.92">VOICE</text>
+                <text class="dg-label" x="56" y="17" fill="#C896E0" font-weight="500">03</text>
+                <text class="dg-label" x="56" y="33" fill="#F4EFE5" opacity="0.92">VOICE</text>
                 <line x1="200" y1="21" x2="232" y2="21" stroke="#9B40C4" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"/>
                 <circle cx="240" cy="21" r="3.5" fill="#9B40C4"/>
               </g>
               <!-- Input 04: Architecture (right) -->
               <g transform="translate(0, 260)">
                 <rect x="280" y="0" width="160" height="42" rx="4" fill="none" stroke="#F4EFE5" stroke-width="1.5" stroke-linecap="round"/>
-                <text x="296" y="18" fill="#F5806A" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="500" letter-spacing="2">04</text>
-                <text x="296" y="33" fill="#F4EFE5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="2" opacity="0.92">ARCHITECTURE</text>
+                <text class="dg-label" x="296" y="17" fill="#F5806A" font-weight="500">04</text>
+                <text class="dg-label" x="296" y="33" fill="#F4EFE5" opacity="0.92">ARCHITECTURE</text>
                 <line x1="280" y1="21" x2="248" y2="21" stroke="#E13D0F" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"/>
                 <circle cx="240" cy="21" r="3.5" fill="#E13D0F"/>
               </g>
@@ -132,8 +133,19 @@ import CaseClose from '../../components/CaseClose.astro';
                 <rect x="304" y="108" width="100" height="6" rx="1" fill="#F4EFE5" opacity="0.3"/>
               </g>
               <!-- Base caption -->
-              <text x="240" y="530" text-anchor="middle" fill="#F5806A" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" letter-spacing="2" opacity="0.9">ONE MARKET EXPRESSION</text>
+              <text class="dg-label" x="240" y="530" text-anchor="middle" fill="#F5806A" opacity="0.9">ONE MARKET EXPRESSION</text>
             </svg>
+            <HeroSteps
+              top="Market story"
+              bottom="One market expression"
+              rail="orange"
+              steps={[
+                { num: '01', name: 'Strategy' },
+                { num: '02', name: 'Narrative' },
+                { num: '03', name: 'Voice', tone: 'purple' },
+                { num: '04', name: 'Architecture' },
+              ]}
+            />
           </div>
         </div>
       </div>
@@ -261,7 +273,7 @@ import CaseClose from '../../components/CaseClose.astro';
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32 relative z-10">
       <p class="eyebrow-voice mb-8">The reframe</p>
       <h2 class="font-display text-ink leading-[1.0] tracking-tight max-w-[26ch]" style="font-size: clamp(2.5rem, 5.5vw, 5rem);">
-        Don't apply the new brand to the site. <span class="text-orange italic">Use the site to make the new company understandable.</span>
+        Don't apply the new brand to the site. <span class="italic">Use the site to make the new company understandable.</span>
       </h2>
       <p class="mt-12 text-xl text-ink-soft leading-relaxed max-w-3xl">
         That distinction changed everything downstream. Information architecture stopped
@@ -636,7 +648,7 @@ import CaseClose from '../../components/CaseClose.astro';
           </p>
         </div>
         <div class="max-w-reading">
-          <p class="font-display text-2xl text-orange mb-6">What changed at launch</p>
+          <p class="font-display text-2xl text-cream mb-6">What changed at launch</p>
           <ul class="space-y-3 text-cream/80">
             <li class="flex gap-3"><span class="dot-bullet"></span><span>Site live across full product platform narrative</span></li>
             <li class="flex gap-3"><span class="dot-bullet"></span><span>Information architecture restructured around buyer journey</span></li>
@@ -724,7 +736,7 @@ import CaseClose from '../../components/CaseClose.astro';
       <p class="eyebrow-voice mb-8">The meta-point</p>
       <h2 class="font-display text-ink leading-[0.95] tracking-tight mb-12" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">
         For a B2B SaaS company, the website is the first product experience a buyer has.<br/>
-        <span class="text-orange">If that experience is unclear, the product feels unclear before a user ever logs in.</span>
+        If that experience is unclear, the product feels unclear <span class="text-orange">before a user ever logs in.</span>
       </h2>
       <div class="max-w-3xl">
         <p class="text-xl text-ink-soft leading-relaxed">
