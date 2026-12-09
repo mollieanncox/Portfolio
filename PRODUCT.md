@@ -85,7 +85,7 @@ The claim a neighboring portfolio could not truthfully copy is the pairing: exec
 | Auxin design system (Branch) | 94% component adoption |
 | Course Code | 5.2K visitors in 30 days (PostHog, includes anonymous visitors), 18K+ courses indexed, 100% organic growth, +96% month over month |
 | Branch repositioning | ~$1M three-year renewal ($300K+ a year) |
-| Linear migration (Branch) | 2.7× throughput per engineer |
+| Linear migration (Branch) | 2.7× issues created per engineer, per week |
 | PDLC redesign (Branch) | Four-phase lifecycle |
 | PX org strategy (Branch) | Six pillars |
 | Inner Circle (Branch) | 8 roadmap items influenced, 7 enterprise accounts, 4 verticals |
