@@ -4,7 +4,40 @@ import CaseBrief from '../../components/CaseBrief.astro';
 import ImageZoom from '../../components/ImageZoom.astro';
 import CaseClose from '../../components/CaseClose.astro';
 import { caseBySlug, tabTitle } from '../../data/cases';
+import { Image } from 'astro:assets';
+import { SHOT_QUALITY, zoomSrc } from '../../lib/images';
+import auxinBeforeSummaryPair from '../../assets/auxin/before-summary-pair.png';
+import auxinAfterHomePair from '../../assets/auxin/after-home-pair.png';
+import auxinBeforePartnersPair from '../../assets/auxin/before-partners-pair.png';
+import auxinAfterDeepLinkingPair from '../../assets/auxin/after-deep-linking-pair.png';
+import auxinSystemLight from '../../assets/auxin/system-light.png';
+import auxinSystemDark from '../../assets/auxin/system-dark.png';
+import auxinAfterOrganicChannelGallery from '../../assets/auxin/after-organic-channel-gallery.png';
+import auxinAfterChannelExperimentGallery from '../../assets/auxin/after-channel-experiment-gallery.png';
+import auxinAfterChannelMapGallery from '../../assets/auxin/after-channel-map-gallery.png';
+import auxinAfterPartnersLightGallery from '../../assets/auxin/after-partners-light-gallery.png';
+import auxinBeforeSummary from '../../assets/auxin/before-summary.png';
+import auxinAfterHome from '../../assets/auxin/after-home.png';
+import auxinBeforePartners from '../../assets/auxin/before-partners.png';
+import auxinAfterDeepLinking from '../../assets/auxin/after-deep-linking.png';
+import auxinAfterOrganicChannel from '../../assets/auxin/after-organic-channel.png';
+import auxinAfterChannelExperiment from '../../assets/auxin/after-channel-experiment.png';
+import auxinAfterChannelMap from '../../assets/auxin/after-channel-map.png';
+import auxinAfterPartnersLight from '../../assets/auxin/after-partners-light.png';
 const thisCase = caseBySlug('auxin-design-system');
+// Full-size versions for the image viewer.
+const zoom = {
+  auxinBeforeSummary: await zoomSrc(auxinBeforeSummary),
+  auxinAfterHome: await zoomSrc(auxinAfterHome),
+  auxinBeforePartners: await zoomSrc(auxinBeforePartners),
+  auxinAfterDeepLinking: await zoomSrc(auxinAfterDeepLinking),
+  auxinSystemLight: await zoomSrc(auxinSystemLight),
+  auxinSystemDark: await zoomSrc(auxinSystemDark),
+  auxinAfterOrganicChannel: await zoomSrc(auxinAfterOrganicChannel),
+  auxinAfterChannelExperiment: await zoomSrc(auxinAfterChannelExperiment),
+  auxinAfterChannelMap: await zoomSrc(auxinAfterChannelMap),
+  auxinAfterPartnersLight: await zoomSrc(auxinAfterPartnersLight),
+};
 ---
 <Base
   title={tabTitle(thisCase)}
@@ -164,14 +197,13 @@ const thisCase = caseBySlug('auxin-design-system');
               <button
                 type="button"
                 data-modal-trigger
-                data-modal-src="/auxin/before-summary.png"
+                data-modal-src={zoom.auxinBeforeSummary}
                 data-modal-caption="Before. The original Summary dashboard. Marketing-blue, dense table-and-chart layout, no surface hierarchy."
                 class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
                 style="border-radius: 16px;"
                 aria-label="View before screen at full size"
               >
-                <img
-                  src="/auxin/before-summary-pair.png" width="1028" height="581"
+                <Image src={auxinBeforeSummaryPair} widths={[400, 640, 960, 1028]} sizes="(min-width: 1280px) 584px, (min-width: 768px) 45vw, 93vw" quality={SHOT_QUALITY}
                   alt="Before state. The original Branch Summary dashboard in the legacy design language, showing a dense table of metrics, an unstyled line chart, and a sidebar of navigation links in marketing blue"
                   class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
                   loading="lazy"
@@ -187,14 +219,13 @@ const thisCase = caseBySlug('auxin-design-system');
               <button
                 type="button"
                 data-modal-trigger
-                data-modal-src="/auxin/after-home.png"
+                data-modal-src={zoom.auxinAfterHome}
                 data-modal-caption="After. The new Home dashboard. AI-forward, card-based, dark surface, personalized greeting, Ivy assistant integrated as a first-class surface."
                 class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
                 style="border-radius: 16px;"
                 aria-label="View after screen at full size"
               >
-                <img
-                  src="/auxin/after-home-pair.png" width="1114" height="625"
+                <Image src={auxinAfterHomePair} widths={[400, 640, 960, 1114]} sizes="(min-width: 1280px) 584px, (min-width: 768px) 45vw, 93vw" quality={SHOT_QUALITY}
                   alt="After state. The new Branch Home dashboard built on the design system, showing a personalized greeting, the Ivy AI assistant search box, and three AI-recommended insight cards with clear typography hierarchy and a dark theme"
                   class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
                   loading="lazy"
@@ -215,14 +246,13 @@ const thisCase = caseBySlug('auxin-design-system');
               <button
                 type="button"
                 data-modal-trigger
-                data-modal-src="/auxin/before-partners.png"
+                data-modal-src={zoom.auxinBeforePartners}
                 data-modal-caption="Before. The original Partner Management screen. Sidebar list of every partner, dense settings tabs, no signal hierarchy."
                 class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
                 style="border-radius: 16px;"
                 aria-label="View before screen at full size"
               >
-                <img
-                  src="/auxin/before-partners-pair.png" width="995" height="559"
+                <Image src={auxinBeforePartnersPair} widths={[400, 640, 960, 995]} sizes="(min-width: 1280px) 584px, (min-width: 768px) 45vw, 93vw" quality={SHOT_QUALITY}
                   alt="Before state. The legacy Branch Partner Management screen showing a long sidebar list of ad partners, a tabbed settings interface, and a QR code area with no clear signal of which partners are actively delivering value"
                   class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
                   loading="lazy"
@@ -238,14 +268,13 @@ const thisCase = caseBySlug('auxin-design-system');
               <button
                 type="button"
                 data-modal-trigger
-                data-modal-src="/auxin/after-deep-linking.png"
+                data-modal-src={zoom.auxinAfterDeepLinking}
                 data-modal-caption="After. Partner Network Deep Linking. Active networks surfaced with conversion lift, Ivy recommendation banner, inactive networks moved to a secondary list."
                 class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
                 style="border-radius: 16px;"
                 aria-label="View after screen at full size"
               >
-                <img
-                  src="/auxin/after-deep-linking-pair.png" width="1299" height="729"
+                <Image src={auxinAfterDeepLinkingPair} widths={[400, 640, 960, 1299]} sizes="(min-width: 1280px) 584px, (min-width: 768px) 45vw, 93vw" quality={SHOT_QUALITY}
                   alt="After state. The new Partner Network Deep Linking screen showing active partner networks as cards with conversion rate and lift metrics, an Ivy recommendation banner at the top suggesting an action, and inactive networks in a secondary section"
                   class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
                   loading="lazy"
@@ -484,14 +513,13 @@ const thisCase = caseBySlug('auxin-design-system');
           <button
             type="button"
             data-modal-trigger
-            data-modal-src="/auxin/system-light.png"
+            data-modal-src={zoom.auxinSystemLight}
             data-modal-caption="The design system. Light theme. Components and color tokens shown together on a single canvas."
             class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-2xl"
             style="border-radius: 16px;"
             aria-label="View light theme design system at full size"
           >
-            <img
-              src="/auxin/system-light.png" width="844" height="1400"
+            <Image src={auxinSystemLight} widths={[400, 640, 844]} sizes="(min-width: 1280px) 584px, (min-width: 768px) 45vw, 93vw" quality={SHOT_QUALITY}
               alt="Branch design system overview in light theme showing the full component library: inputs, buttons, checkboxes, radio buttons, tabs, dialogs, alerts, dropdowns, pagination, empty states, progress bars, toasts, and a complete color token palette with primary, accent, border, destructive, positive, caution, magenta, purple, and orange variants"
               class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
               loading="lazy"
@@ -508,14 +536,13 @@ const thisCase = caseBySlug('auxin-design-system');
           <button
             type="button"
             data-modal-trigger
-            data-modal-src="/auxin/system-dark.png"
+            data-modal-src={zoom.auxinSystemDark}
             data-modal-caption="The design system. Dark theme. Same components, same tokens, theme-aware foreground and background pairs."
             class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-2xl"
             style="border-radius: 16px;"
             aria-label="View dark theme design system at full size"
           >
-            <img
-              src="/auxin/system-dark.png" width="842" height="1400"
+            <Image src={auxinSystemDark} widths={[400, 640, 842]} sizes="(min-width: 1280px) 584px, (min-width: 768px) 45vw, 93vw" quality={SHOT_QUALITY}
               alt="Branch design system overview in dark theme showing the same component library and color tokens applied to a dark surface, demonstrating theme-aware foreground and background pairs across the whole system"
               class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
               loading="lazy"
@@ -782,14 +809,13 @@ const thisCase = caseBySlug('auxin-design-system');
         <button
           type="button"
           data-modal-trigger
-          data-modal-src="/auxin/after-organic-channel.png"
+          data-modal-src={zoom.auxinAfterOrganicChannel}
           data-modal-caption="Organic channel performance dashboard. Email campaign analytics with click-to-install, click-to-open, and app adoption metrics, plus a six-month performance trend chart with benchmark indicators."
           class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
           style="border-radius: 16px;"
           aria-label="View organic channel performance dashboard at full size"
         >
-          <img
-            src="/auxin/after-organic-channel-gallery.png" width="1298" height="811"
+          <Image src={auxinAfterOrganicChannelGallery} widths={[400, 640, 960, 1298]} sizes="(min-width: 1280px) 584px, (min-width: 768px) 45vw, 93vw" quality={SHOT_QUALITY}
             alt="Organic channel performance dashboard in dark theme showing three metric cards for click-to-install at 2.1 percent, click-to-open at 30 percent, and app adoption rate at 30 percent, with vertical benchmark and best performance indicators, and a six-month performance trend line chart"
             class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
             loading="lazy"
@@ -807,14 +833,13 @@ const thisCase = caseBySlug('auxin-design-system');
         <button
           type="button"
           data-modal-trigger
-          data-modal-src="/auxin/after-channel-experiment.png"
+          data-modal-src={zoom.auxinAfterChannelExperiment}
           data-modal-caption="Channel performance with campaign incrementality experiment. Multi-filter setup, Branch Confidence Score, statistical significance, 50.4 percent conversion rate lift, and a test-versus-control line chart."
           class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
           style="border-radius: 16px;"
           aria-label="View channel performance experiment at full size"
         >
-          <img
-            src="/auxin/after-channel-experiment-gallery.png" width="1300" height="822"
+          <Image src={auxinAfterChannelExperimentGallery} widths={[400, 640, 960, 1300]} sizes="(min-width: 1280px) 584px, (min-width: 768px) 45vw, 93vw" quality={SHOT_QUALITY}
             alt="Channel performance dashboard showing a configured experiment with filter dropdowns for ad partner, campaign, goal event, and targeting, plus campaign incrementality results including Branch Confidence Score, statistical significance, conversion rate lift of 50.4 percent, and a test versus control line chart"
             class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
             loading="lazy"
@@ -832,14 +857,13 @@ const thisCase = caseBySlug('auxin-design-system');
         <button
           type="button"
           data-modal-trigger
-          data-modal-src="/auxin/after-channel-map.png"
+          data-modal-src={zoom.auxinAfterChannelMap}
           data-modal-caption="Channel performance with geographic heat map. Total QR scans, bill pays, conversion rate, and active employees, plus a US store performance heat map."
           class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
           style="border-radius: 16px;"
           aria-label="View channel performance heat map at full size"
         >
-          <img
-            src="/auxin/after-channel-map-gallery.png" width="1146" height="717"
+          <Image src={auxinAfterChannelMapGallery} widths={[400, 640, 960, 1146]} sizes="(min-width: 1280px) 584px, (min-width: 768px) 45vw, 93vw" quality={SHOT_QUALITY}
             alt="Channel performance dashboard with four KPI cards showing total QR scans at 102.4 thousand, bill pays at 68.9 thousand, conversion rate at 67.3 percent, and active employees at 2,847, plus a US store performance heat map visualizing QR code scan activity across retail locations"
             class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
             loading="lazy"
@@ -857,14 +881,13 @@ const thisCase = caseBySlug('auxin-design-system');
         <button
           type="button"
           data-modal-trigger
-          data-modal-src="/auxin/after-partners-light.png"
+          data-modal-src={zoom.auxinAfterPartnersLight}
           data-modal-caption="Same system. Different product. Light theme. The same component library and tokens applied to a distinct customer surface with full theme awareness."
           class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
           style="border-radius: 16px;"
           aria-label="View partner directory in light theme at full size"
         >
-          <img
-            src="/auxin/after-partners-light-gallery.png" width="1360" height="850"
+          <Image src={auxinAfterPartnersLightGallery} widths={[400, 640, 960, 1360]} sizes="(min-width: 1280px) 584px, (min-width: 768px) 45vw, 93vw" quality={SHOT_QUALITY}
             alt="Partner directory screen in light theme showing ad partner cards in a three-column grid with status badges for enabled and needs-setup states, volume and quality grades, and click-through rate metrics, demonstrating the same design system applied to a different product surface"
             class="w-full h-auto block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
             loading="lazy"

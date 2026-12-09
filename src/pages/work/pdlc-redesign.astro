@@ -5,7 +5,18 @@ import ImageZoom from '../../components/ImageZoom.astro';
 import CaseClose from '../../components/CaseClose.astro';
 import HeroSteps from '../../components/HeroSteps.astro';
 import { caseBySlug, tabTitle } from '../../data/cases';
+import { Image } from 'astro:assets';
+import { SHOT_QUALITY, zoomSrc } from '../../lib/images';
+import pdlcWorkshopStep1 from '../../assets/pdlc/workshop-step-1.png';
+import pdlcWorkshopStep2 from '../../assets/pdlc/workshop-step-2.png';
+import pdlcWorkshopStep3 from '../../assets/pdlc/workshop-step-3.png';
 const thisCase = caseBySlug('pdlc-redesign');
+// Full-size versions for the image viewer.
+const zoom = {
+  pdlcWorkshopStep1: await zoomSrc(pdlcWorkshopStep1),
+  pdlcWorkshopStep2: await zoomSrc(pdlcWorkshopStep2),
+  pdlcWorkshopStep3: await zoomSrc(pdlcWorkshopStep3),
+};
 ---
 
 <Base
@@ -589,14 +600,13 @@ const thisCase = caseBySlug('pdlc-redesign');
           <button
             type="button"
             data-modal-trigger
-            data-modal-src="/pdlc/workshop-step-1.png"
+            data-modal-src={zoom.pdlcWorkshopStep1}
             data-modal-caption="Step 01 · Setup. Role purpose, work that fills the week, and pain points. Each discipline maps its current reality first."
             class="group block relative w-full bg-cream-warm/60 border border-ink/10 overflow-hidden aspect-[12/5] flex items-center justify-center transition-all hover:border-orange/40 hover:shadow-lg cursor-zoom-in"
             style="border-radius: 12px;"
             aria-label="View Step 01 Setup workshop board at full size"
           >
-            <img
-              src="/pdlc/workshop-step-1.png" width="1328" height="553"
+            <Image src={pdlcWorkshopStep1} widths={[400, 640, 960, 1328]} sizes="(min-width: 1280px) 385px, (min-width: 768px) 30vw, 92vw" quality={SHOT_QUALITY}
               alt="Workshop intro board showing the five-phase PDLC framework, instructions for the participatory workshop, and Step 1 individual input: role purpose, work that fills your week, and pain points organized by role using color-coded stickies"
               class="w-full h-full object-contain block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
               loading="lazy"
@@ -614,14 +624,13 @@ const thisCase = caseBySlug('pdlc-redesign');
           <button
             type="button"
             data-modal-trigger
-            data-modal-src="/pdlc/workshop-step-2.png"
+            data-modal-src={zoom.pdlcWorkshopStep2}
             data-modal-caption="Step 02 · Current state. Map every sticky to the lifecycle phase where it happens. The concentration of work shows where the process actually breaks."
             class="group block relative w-full bg-cream-warm/60 border border-ink/10 overflow-hidden aspect-[12/5] flex items-center justify-center transition-all hover:border-orange/40 hover:shadow-lg cursor-zoom-in"
             style="border-radius: 12px;"
             aria-label="View Step 02 Current state workshop board at full size"
           >
-            <img
-              src="/pdlc/workshop-step-2.png" width="1512" height="630"
+            <Image src={pdlcWorkshopStep2} widths={[400, 640, 960, 1512]} sizes="(min-width: 1280px) 385px, (min-width: 768px) 30vw, 92vw" quality={SHOT_QUALITY}
               alt="Workshop board showing stickies clustered into the five PDLC phases of Discover, Define, Experiment, Deliver, and Monitor. Visible concentration of work and friction in the Define and Deliver phases"
               class="w-full h-full object-contain block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
               loading="lazy"
@@ -639,14 +648,13 @@ const thisCase = caseBySlug('pdlc-redesign');
           <button
             type="button"
             data-modal-trigger
-            data-modal-src="/pdlc/workshop-step-3.png"
+            data-modal-src={zoom.pdlcWorkshopStep3}
             data-modal-caption="Step 03 · Future state. For each phase: outcomes that must be true and artifacts that support them. Teal for outcomes. Orange for artifacts."
             class="group block relative w-full bg-cream-warm/60 border border-ink/10 overflow-hidden aspect-[12/5] flex items-center justify-center transition-all hover:border-orange/40 hover:shadow-lg cursor-zoom-in"
             style="border-radius: 12px;"
             aria-label="View Step 03 Future state workshop board at full size"
           >
-            <img
-              src="/pdlc/workshop-step-3.png" width="1572" height="655"
+            <Image src={pdlcWorkshopStep3} widths={[400, 640, 960, 1572]} sizes="(min-width: 1280px) 385px, (min-width: 768px) 30vw, 92vw" quality={SHOT_QUALITY}
               alt="Workshop board showing each PDLC phase populated with teal outcome stickies and orange artifact stickies, defining what must be true to move forward and what deliverables support that work"
               class="w-full h-full object-contain block transition-transform motion-safe:group-hover:scale-[1.02] pointer-events-none"
               loading="lazy"

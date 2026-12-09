@@ -314,6 +314,8 @@ Two labeled bars on one scale, built in HTML so the labels hold at every width. 
 ### Image Viewer
 One full-screen Ink dialog for every "view at full size" thumbnail. The image opens at up to its natural size; when it is wider than the screen an "Actual size" pill switches to a pannable view. Close pill, Escape, or a click outside the image returns to the thumbnail that opened it. The caption sits beneath in body copy at 0.875rem, sentence case. Every thumbnail that opens it carries a "View full ↗" badge in its bottom right corner: Label style, 2px corner, Ink on light images and Cream on dark ones. The badge shows at rest, so it reads on touch screens as well as under a pointer.
 
+Screenshots are kept as full-size PNG sources in `src/assets/` and resized when the site is built. On the page each one goes through Astro's `<Image>` with a short list of WebP widths and a `sizes` value that matches the slot it sits in, so a phone fetches a phone-sized file. The viewer is the only place that loads the whole screenshot, through `zoomSrc()` in `src/lib/images.ts`. A new screenshot goes in `src/assets/`, never `public/`: a file in `public/` is served untouched at its full weight.
+
 ### Video Frame
 A 16:9 Ink frame with a 16px corner. It holds a still from the video under a Cream play disc with an Ink triangle; the disc turns Signal Orange Deep on hover. The player loads in place only when the still is pressed, so nothing is fetched from the video host before then. Beneath, the caption sits left and a "Watch on YouTube ↗" text link sits right. Without scripts, or when the player is blocked, the still is a plain link to the video.
 
