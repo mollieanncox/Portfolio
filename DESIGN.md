@@ -227,6 +227,8 @@ The paper itself is ruled. Light sections carry vertical column lines every 96px
 
 Page entrances rise. Hero elements fade up 34px over 0.7 seconds in a short stagger, and a few elements drift slightly against the scroll. A drifting piece that stacks under text on narrow screens holds still there, so it cannot close the gap above it; the About portrait drifts only from 768px.
 
+Four small answers sit on top of this, each one stroke of the reading pen. The full stop of a page title lands 0.6s after the headline, dropping a third of an em into place. A copied address is underlined in Signal Orange, drawn left to right over 300ms, until the button resets. On the 404 page the address the visitor asked for is entered as a ledger row and struck through in Signal Orange. The Course Code fox tilts 3 degrees when a pointer finds it. Nothing else on the site celebrates: figures, ledger rows and the Branch cases stay still.
+
 Motion is optional. For a visitor who asks for reduced motion, nothing changes position: heroes appear in place, the drift stops with each piece at rest, scrolling jumps, and cards and arrows hold still on hover. Color, border and shadow changes stay, so hover and focus still answer.
 
 ## Elevation & Depth

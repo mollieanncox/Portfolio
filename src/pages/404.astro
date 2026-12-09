@@ -12,6 +12,18 @@ import ContactAddress from '../components/ContactAddress.astro';
       The link may be out of date, or the address may have a typo in it.
       Everything on the site is one step from here.
     </p>
+    <!-- The address that was asked for, entered in the ledger and struck
+         through. Filled in by the script below; without it the row stays
+         hidden and the page reads as before. -->
+    <div class="ledger max-w-3xl mb-10" data-missing hidden>
+      <div class="ledger-row">
+        <p class="ledger-label">You asked for</p>
+        <p class="font-mono text-base text-ink leading-relaxed" style="overflow-wrap: anywhere;">
+          <span class="missing-path" data-missing-path></span>
+          <span class="sr-only">, which is not on the site.</span>
+        </p>
+      </div>
+    </div>
     <div class="flex flex-wrap gap-3">
       <a href="/#work" class="btn-pill btn-pill-ink">See the work <span aria-hidden="true">→</span></a>
       <a href="/about" class="btn-pill btn-pill-ghost">About</a>
@@ -22,3 +34,17 @@ import ContactAddress from '../components/ContactAddress.astro';
     </div>
   </section>
 </Base>
+
+<script>
+  const row = document.querySelector<HTMLElement>('[data-missing]');
+  const slot = row?.querySelector<HTMLElement>('[data-missing-path]');
+  if (row && slot) {
+    let path = window.location.pathname;
+    try { path = decodeURIComponent(path); } catch { /* keep it as typed */ }
+    // The 404 page has an address of its own; there is nothing to strike there.
+    if (path && path !== '/404' && path !== '/404/') {
+      slot.textContent = path.length > 72 ? `${path.slice(0, 71)}…` : path;
+      row.hidden = false;
+    }
+  }
+</script>

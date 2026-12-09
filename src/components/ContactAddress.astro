@@ -14,7 +14,7 @@ const href = `mailto:${address}?subject=${encodeURIComponent(subject)}`;
     class="font-display text-ink leading-tight break-words select-all"
     style="font-size: clamp(1.5rem, 2.4vw, 2rem);"
     data-contact-address
-  >{address}</p>
+  ><span class="contact-mark">{address}</span></p>
   <div class="flex flex-wrap items-center gap-3 mt-6">
     <a href={href} class="btn-pill btn-pill-ink" style="min-width: 12rem;">Write an email <span aria-hidden="true">→</span></a>
     <button type="button" class="btn-pill btn-pill-ghost" style="min-width: 12rem;" data-contact-copy>Copy address</button>
@@ -32,11 +32,15 @@ const href = `mailto:${address}?subject=${encodeURIComponent(subject)}`;
     const idle = button.textContent || 'Copy address';
     let timer: number | undefined;
 
-    function say(label: string, announcement: string) {
+    // A successful copy is marked on the page itself: the reading pen
+    // underlines the address for as long as the button says so.
+    function say(label: string, announcement: string, marked = false) {
+      root.classList.toggle('is-marked', marked);
       button!.textContent = label;
       if (status) status.textContent = announcement;
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
+        root.classList.remove('is-marked');
         button!.textContent = idle;
         if (status) status.textContent = '';
       }, 2600);
@@ -46,7 +50,7 @@ const href = `mailto:${address}?subject=${encodeURIComponent(subject)}`;
       const text = (address.textContent || '').trim();
       try {
         await navigator.clipboard.writeText(text);
-        say('Copied', 'Address copied.');
+        say('Copied', 'Address copied.', true);
       } catch {
         // No clipboard access: select the address so one keystroke copies it.
         const range = document.createRange();
