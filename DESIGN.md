@@ -265,12 +265,12 @@ Icons are drawn like linocuts: chunky, slightly imperfect, mixing a Signal Orang
 All color changes take 200ms.
 
 ### Eyebrows
-- **Style:** Label style in the orange reading pen (Signal Orange Deep on paper, Signal Orange Soft on Ink), set above almost every headline. It names the company and dates of an entry, or the section.
+- **Style:** Label style in the orange reading pen (Signal Orange Deep on paper, Signal Orange Soft on Ink), set above almost every headline. It names the company and dates of an entry, or the section. The parts of a label are joined by a comma or a colon, as in "Branch, 2024 to 2026" or "Before: Summary dashboard".
 - **Voice variant:** The same style in Crayon Purple, above personal-tone sections and closing statements, and on the middle label of a three-column block.
 
 ### Stats
 - **Style:** A figure in New Spirit with a monospace caption beneath in Ink Muted. Captions reserve two lines so neighboring figures stay aligned.
-- **Stat grid:** On the homepage, four figures sit in a two by two grid that opens with a 2px Ink rule and is divided by hairlines. The grid carries outcomes, each with the case it comes from; facts about role and scope belong to the ledger rows beside it. Each cell is a link to that case: the whole cell is the target, and the case name in the caption carries the text-link underline, turning Signal Orange Deep on hover. The focus ring sits inside the cell so it never crosses a hairline.
+- **Stat grid:** On the homepage, four figures sit in a two by two grid that opens with a 2px Ink rule and is divided by hairlines. The grid carries outcomes, each with the case it comes from; facts about role and scope belong to the ledger rows beside it. Each cell is a link to that case: the whole cell is the target. The caption says what the figure counts; the case name sits on its own line beneath it, at the foot of the cell so the names in a row line up, and carries the text-link underline, turning Signal Orange Deep on hover. A case name is short enough to hold one line on a phone. The focus ring sits inside the cell so it never crosses a hairline.
 - **On ink:** Figures turn Cream and captions drop to Cream at 60% or 70%.
 
 ### Cards / Containers
@@ -336,8 +336,8 @@ An inventory set as ruled rows instead of a grid of cards. A 2px Ink rule opens 
 ### Disclosure
 Supporting detail that a reader may skip sits behind a native disclosure: a 2px Ink rule, a serif title at 1.5rem, and a drawn plus at the right that closes to a minus when open. The whole summary row is the control, at least 44px tall, and it takes the standard focus ring. A title may carry one monospace label saying what is inside; it sits at the far end of a wide row and drops under the title on a narrow one. The body is either a ledger or, for anything longer, a padded block under a hairline. Several disclosures in a row share their rules as a stack: one 2px rule on top, hairlines between. Used for the six cost rules on the AI page, and on the Auxin, Course Code, Inner Circle and Branch case studies under an "In detail" eyebrow, where method steps, tool stacks and artefact lists sit one press away. The problem, the proof, the results and the closing point always stay outside it. A link to a folded row, or to anything inside one, opens it on arrival.
 
-### Episode Rows
-A ledger row for something that plays. The serif title is a link out to the episode, and a monospace control at the right, "Show player", fetches the player into the row beneath the title; pressing it again removes it. Nothing from a third party loads or takes focus until it is asked for, and without scripting the control is absent and the title link still works. Below 480px the control sits under the title. Used for the three Bounce episodes on the homepage.
+### Episode Players
+Something that plays is shown as its player. The three Bounce episodes on the homepage are their Spotify players, stacked 16px apart with a 12px corner, each 152px tall. A frame holds its height on an Ink ground before it loads, so the page never shifts, and each loads only as it nears the screen. Each frame is titled with its episode's name. The links to the show sit beside the players, so the episodes are reachable when a player does not load.
 
 ### Ledger Facts
 A definition list set as ledger rows: a monospace label in a fixed left column, the value in body copy at 1.125rem, an Ink hairline above each row. Used under the homepage statement for role, scope and founder facts.
@@ -374,6 +374,7 @@ Used for the operating model work. A full-width row opened by a hairline that tu
 - **Don't** set New Spirit in bold.
 - **Don't** set passages of body copy in italic. Satoshi italic is for a single word, a title or a short caption.
 - **Don't** add a shadow to a card that holds only text.
+- **Don't** join words or phrases with a centered dot, in a label, a caption, a list, a diagram or a page title. Use a comma, a colon or a full stop, and a vertical bar in the browser tab title. A list item is marked with a small drawn square.
 - **Don't** set a full sentence in uppercase monospace. Mono capitals name, count or date; a caption that reads as a sentence is body copy.
 - **Don't** mark a category with a colored edge on a card. Name it in a label.
 - **Don't** use Navy, Taupe or Slate outside diagrams, icons and the numbers that key them.

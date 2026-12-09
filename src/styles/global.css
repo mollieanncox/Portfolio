@@ -517,43 +517,19 @@
   }
 
   /* ============================================================
-     EPISODE ROWS
-     A ledger row for something that plays: the title links out, and a
-     quiet control fetches the player into the row. Nothing third-party
-     loads, or takes focus, until it is asked for.
+     EPISODE PLAYERS
+     Something that plays is shown as its player, stacked in a column.
+     Each frame holds its height before it loads, so nothing shifts.
      ============================================================ */
 
-  .episode-row {
-    @apply grid items-center gap-x-8;
-    grid-template-columns: minmax(0, 1fr) auto;
-    padding-block: 1rem;
-    border-bottom: 1px solid rgba(2, 16, 29, 0.15);
-  }
-  .episode-title {
+  .episode-players { @apply flex flex-col gap-4; }
+  .episode-players iframe {
     display: block;
-    justify-self: start;
-    padding-block: 0.6rem;
-    text-wrap: pretty;
-    transition: color 0.2s;
-  }
-  .episode-title:hover { color: var(--orange-text); }
-  .episode-toggle {
-    @apply inline-flex items-center font-mono text-xs uppercase tracking-[0.15em] text-ink;
-    min-height: 44px;
-    text-decoration: underline;
-    text-decoration-color: rgba(2, 16, 29, 0.25);
-    text-underline-offset: 0.4em;
-    transition: color 0.2s, text-decoration-color 0.2s;
-  }
-  .episode-toggle:hover {
-    color: var(--orange-text);
-    text-decoration-color: currentColor;
-  }
-  .episode-player { grid-column: 1 / -1; padding-block: 0.5rem 0.75rem; }
-  .episode-player iframe { display: block; border-radius: 12px; }
-  @media (max-width: 479px) {
-    .episode-row { grid-template-columns: minmax(0, 1fr); }
-    .episode-toggle { justify-self: start; }
+    width: 100%;
+    height: 152px;
+    border: 0;
+    border-radius: 12px;
+    background: #02101D;
   }
 
   /* ============================================================
@@ -652,14 +628,29 @@
     min-height: 2.5em; /* Reserves space for 2 lines so single-line and two-line labels align */
   }
 
+  /* A drawn list mark: a small square on the first line of its item. */
+  .list-mark {
+    flex: none;
+    width: 4px;
+    height: 4px;
+    margin-top: 0.7em;
+    background: currentColor;
+  }
+
   /* Outcome grid: each figure is the way into the case it comes from.
      The case name carries the text-link underline; hover turns it and the
      name the orange reading pen. */
-  .outcome { @apply block text-ink; padding: 20px 18px 22px; }
+  .outcome { @apply flex flex-col text-ink; padding: 20px 18px 22px; }
   .outcome-figure { @apply font-display leading-none; font-size: 54px; }
-  .outcome-caption { @apply font-mono text-xs uppercase tracking-[0.12em] mt-2 text-ink-muted; display: block; }
+  .outcome-caption { @apply font-mono text-xs uppercase tracking-[0.12em] mt-2 text-ink-muted; display: block; text-wrap: pretty; }
+  /* The case name sits on its own line under the caption, so its underline
+     never starts mid-sentence or breaks across a wrap. */
   .outcome-case {
-    @apply text-ink;
+    @apply font-mono text-xs uppercase tracking-[0.12em] text-ink;
+    display: block;
+    width: fit-content;
+    margin-top: auto;
+    padding-top: 0.75rem; /* case names in one row share a baseline at the foot of the cell */
     text-decoration: underline;
     text-decoration-color: rgba(2, 16, 29, 0.25);
     text-underline-offset: 0.4em;

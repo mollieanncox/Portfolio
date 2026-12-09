@@ -29,7 +29,7 @@ export function caseBySlug(slug: string): CaseRef {
 
 // The text for the browser tab, bookmarks and shared links.
 export function tabTitle(c: CaseRef): string {
-  return `${c.name ?? c.title} · Mollie Cox`;
+  return `${c.name ?? c.title} | Mollie Cox`;
 }
 
 export function nextCase(slug: string): CaseRef {
