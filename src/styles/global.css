@@ -371,6 +371,17 @@
     max-width: 44ch;
     text-wrap: pretty;
   }
+  /* The call: the decision the case turns on, on its own line under the three. */
+  .case-brief > .case-brief-call dd { max-width: 64ch; }
+  @media (min-width: 1024px) {
+    .case-brief > .case-brief-call {
+      grid-column: 1 / -1;
+      border-left: 0;
+      padding-left: 0;
+      border-top: 1px solid rgba(2, 16, 29, 0.15);
+      padding-top: 1.25rem;
+    }
+  }
 
   /* The line under the brief: where the page goes, as jump links. */
   .case-index {
