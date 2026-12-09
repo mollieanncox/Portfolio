@@ -1164,6 +1164,63 @@ h1, h2, h3, h4,
 .rise-5 { animation: rise 0.7s ease 0.38s backwards; }
 
 /* ============================================================
+   SMALL ANSWERS
+   Four places where the page answers in the author's hand. Each is
+   one stroke of the reading pen, and each rests where it started.
+   ============================================================ */
+
+/* The full stop lands after its headline, the way a pen comes down
+   to close a sentence. Page titles only. The stop is inline, so it
+   moves on `top`, which an inline box honours and a transform does not. */
+@keyframes stop-land {
+  from { opacity: 0; top: -0.32em; }
+  to { opacity: 1; top: -0.02em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  h1 .brand-period {
+    animation: stop-land 420ms cubic-bezier(0.16, 1, 0.3, 1) 0.6s backwards;
+  }
+}
+
+/* A copied address is underlined in Signal Orange, drawn left to right
+   like the nav underline, and lifted again when the button resets. */
+.contact-mark {
+  background-image: linear-gradient(#E13D0F, #E13D0F);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  padding-bottom: 0.1em;
+  transition: background-size 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.is-marked .contact-mark { background-size: 100% 2px; }
+
+/* The address a visitor asked for on the 404 page, struck through. */
+@keyframes strike {
+  from { background-size: 0% 2px; }
+  to { background-size: 100% 2px; }
+}
+.missing-path {
+  background-image: linear-gradient(#E13D0F, #E13D0F);
+  background-repeat: no-repeat;
+  background-position: 0 54%;
+  background-size: 100% 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .missing-path {
+    animation: strike 520ms cubic-bezier(0.16, 1, 0.3, 1) 0.9s backwards;
+  }
+}
+
+/* The Course Code fox cocks its head when a pointer finds it. */
+.fox-mark { transform-origin: 50% 100%; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fox-mark { transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .fox-mark:hover { transform: rotate(-3deg); }
+}
+
+/* ============================================================
    SHORT SCREENS
    A phone on its side has about 390px of height. A fixed header would
    keep a fifth of it for the whole scroll, so here the header scrolls
@@ -1195,4 +1252,5 @@ h1, h2, h3, h4,
   .rise-1, .rise-2, .rise-3, .rise-4, .rise-5 { animation: none; }
   .nav-link::after { transition: none; }
   .case-rail, .case-rail.is-shown { transition: none; }
+  .contact-mark { transition: none; }
 }
