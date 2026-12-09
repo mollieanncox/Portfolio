@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T01:34:31Z",
+  "generatedAt": "2026-12-09T04:38:16Z",
   "title": "Design System: Mollie Cox Portfolio",
   "extensions": {
     "colorMeta": {
@@ -457,6 +457,7 @@
       "Don't set New Spirit in bold.",
       "Don't set passages of body copy in italic. Satoshi italic is for a single word, a title or a short caption.",
       "Don't add a shadow to a card that holds only text.",
+      "Don't join words or phrases with a centered dot, in a label, a caption, a list, a diagram or a page title. Use a comma, a colon or a full stop, and a vertical bar in the browser tab title. A list item is marked with a small drawn square.",
       "Don't set a full sentence in uppercase monospace. Mono capitals name, count or date; a caption that reads as a sentence is body copy.",
       "Don't mark a category with a colored edge on a card. Name it in a label.",
       "Don't use Navy, Taupe or Slate outside diagrams, icons and the numbers that key them.",
