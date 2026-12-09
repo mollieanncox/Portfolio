@@ -4,7 +4,7 @@ import ContactBand from '../components/ContactBand.astro';
 ---
 <Base
   title="How I Lead with AI · Mollie Cox"
-  description="How Mollie Cox leads and builds with AI: the operating model, the governance and the cost discipline behind it."
+  description="How Mollie Cox leads with AI at Branch: designers shipping production code, AI in the product development lifecycle, an agent-ready help center, and a hands-on build experiment."
 >
   <!-- ============================== -->
   <!-- HERO -->
@@ -17,154 +17,95 @@ import ContactBand from '../components/ContactBand.astro';
       >
         ← Home
       </a>
-      <p class="eyebrow-light mb-6 rise-1">AI Operating Model</p>
+      <p class="eyebrow-light mb-6 rise-1">Leading with AI</p>
       <h1 class="font-display text-display-lg text-cream leading-[0.95] tracking-tight max-w-[22ch] rise-2">
-        How I actually lead with AI<span class="brand-period">.</span>
+        How I lead with AI<span class="brand-period">.</span>
       </h1>
       <p class="mt-10 text-xl text-cream/80 leading-relaxed max-w-[48ch] rise-3">
-        Everyone in 2026 says they use AI. Very few have redesigned how they work
-        around what AI can actually do. This page is about the operating model:
-        how the work is set up, governed and paid for.
+        At Branch I've changed how a product organization works with AI: who
+        builds, how the work is reviewed, and how we're measured. I still build
+        with it myself, and the second half of this page is that experiment.
       </p>
 
       <!-- 3-stat visual moment: gives the hero data weight -->
       <div class="mt-20 grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-12 pt-10 border-t border-cream/15 max-w-3xl rise-5" data-plx="-0.03" style="will-change: transform;">
         <div class="flex items-center gap-5 sm:block">
-          <p class="font-display text-cream leading-none w-28 shrink-0 sm:w-auto" style="font-size: clamp(2.5rem, 5vw, 4rem);">3</p>
-          <p class="stat-hero-label-light">Foundational documents</p>
+          <p class="font-display text-cream leading-none w-28 shrink-0 sm:w-auto" style="font-size: clamp(2.5rem, 5vw, 4rem);">100/100</p>
+          <p class="stat-hero-label-light">Agent-readiness score, Branch help center</p>
         </div>
         <div class="flex items-center gap-5 sm:block">
-          <p class="font-display text-cream leading-none w-28 shrink-0 sm:w-auto" style="font-size: clamp(2.5rem, 5vw, 4rem);">3</p>
-          <p class="stat-hero-label-light">Layers of AI in production</p>
+          <p class="font-display text-cream leading-none w-28 shrink-0 sm:w-auto" style="font-size: clamp(2.5rem, 5vw, 4rem);">18 min</p>
+          <p class="stat-hero-label-light">AI support agent sync, down from 9.5 hours</p>
         </div>
         <div class="flex items-center gap-5 sm:block">
           <p class="font-display text-cream leading-none w-28 shrink-0 sm:w-auto" style="font-size: clamp(2.5rem, 5vw, 4rem);">~80%</p>
-          <p class="stat-hero-label-light">Reduction in AI operating cost</p>
+          <p class="stat-hero-label-light">AI cost cut in my own build experiment</p>
         </div>
       </div>
     </div>
   </section>
   <!-- =============================== -->
-  <!-- The distinction (pull quote moment) -->
+  <!-- The principle -->
   <!-- =============================== -->
   <section class="grid-backdrop border-b border-ink/10 overflow-hidden">
     <div class="grid-backdrop-band-top"></div>
     <div class="grid-backdrop-band-bottom"></div>
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32 relative z-10">
-      <p class="eyebrow-voice mb-8">The distinction</p>
+      <p class="eyebrow-voice mb-8">The principle</p>
       <h2 class="statement text-ink max-w-[24ch]">
-        AI as a faster keyboard is useful. <span class="italic">AI with real authority is something else.</span>
+        AI changes who can build. <span class="italic">It doesn't change who's accountable.</span>
       </h2>
       <div class="mt-16 grid md:grid-cols-2 gap-12 max-w-5xl">
         <p class="text-xl text-ink-soft leading-relaxed">
-          Most "AI-powered" workflows are autocomplete. Write a prompt, get a draft,
-          edit it, move on. That's AI as a faster keyboard. Useful, but not
-          transformative.
+          Almost anyone on a product team can now build. That makes judgment and
+          standards the scarce part. Product leadership means setting both for a
+          team that can build almost anything.
         </p>
         <p class="text-xl text-ink-soft leading-relaxed">
-          The operating model I built starts from a different premise: what if AI
-          had real authority, not just access? An AI with commit rights, assigned
-          work, and a persistent identity is something else.
+          So the rule on my team is simple. AI drafts, a person decides, and
+          review is the definition of done.
         </p>
       </div>
     </div>
   </section>
   <!-- =============================== -->
-  <!-- THREE DOCUMENTS (3-pillar with linocut icons) -->
+  <!-- At Branch: how the org works with AI -->
   <!-- =============================== -->
-  <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-    <p class="eyebrow mb-3">The infrastructure</p>
+  <section id="branch" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+    <p class="eyebrow mb-3">At Branch</p>
     <h2 class="font-display text-display-md text-ink leading-tight max-w-[26ch] mb-16">
-      Three documents run everything.
+      How a product organization works with AI.
     </h2>
-    <div class="pillar-grid">
-      <!-- SOUL.md -->
-      <div class="pillar">
-        <div class="pillar-icon" aria-hidden="true">
-          <!-- Heart with internal hatching = "soul" -->
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <path d="M40 66 C 20 50, 10 38, 10 26 C 10 18, 18 12, 26 14 C 32 15, 38 20, 40 26 C 42 20, 48 15, 54 14 C 62 12, 70 18, 70 26 C 70 38, 60 50, 40 66 Z" fill="#E13D0F"/>
-            <line x1="22" y1="30" x2="32" y2="40" stroke="#F4EFE5" stroke-width="1.2" opacity="0.6"/>
-            <line x1="28" y1="26" x2="40" y2="38" stroke="#F4EFE5" stroke-width="1.2" opacity="0.6"/>
-            <line x1="36" y1="28" x2="48" y2="40" stroke="#F4EFE5" stroke-width="1.2" opacity="0.6"/>
-            <path d="M40 66 C 20 50, 10 38, 10 26 C 10 18, 18 12, 26 14 C 32 15, 38 20, 40 26 C 42 20, 48 15, 54 14 C 62 12, 70 18, 70 26 C 70 38, 60 50, 40 66 Z" fill="none" stroke="#02101D" stroke-width="3" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div class="pillar-meta">
-          <p class="eyebrow mb-3">SOUL.md</p>
-          <h3 class="font-display text-3xl text-ink leading-tight">
-            The AI's personality, values and decision rights.
-          </h3>
-        </div>
-        <div class="pillar-body">
-          <p class="text-ink-soft leading-relaxed">
-            My AI co-founder has a soul document. It defines her personality and voice,
-            her values, her decision rights, and her relationship to me. Generic is the
-            enemy of taste. SOUL.md is why her Linear comments sound like a person, not
-            a status bot.
-          </p>
-        </div>
-        <div class="pillar-tagline"></div>
-      </div>
-      <!-- AGENTS.md -->
-      <div class="pillar">
-        <div class="pillar-icon" aria-hidden="true">
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="40" cy="14" rx="22" ry="6" fill="#E13D0F"/>
-            <rect x="18" y="14" width="44" height="48" fill="#E13D0F"/>
-            <ellipse cx="40" cy="62" rx="22" ry="6" fill="#02101D"/>
-            <line x1="24" y1="26" x2="56" y2="26" stroke="#F4EFE5" stroke-width="2"/>
-            <line x1="24" y1="34" x2="56" y2="34" stroke="#F4EFE5" stroke-width="2"/>
-            <line x1="24" y1="42" x2="50" y2="42" stroke="#F4EFE5" stroke-width="2"/>
-            <line x1="24" y1="50" x2="56" y2="50" stroke="#F4EFE5" stroke-width="2"/>
-            <ellipse cx="40" cy="14" rx="22" ry="6" fill="none" stroke="#02101D" stroke-width="2.5"/>
-            <line x1="18" y1="14" x2="18" y2="62" stroke="#02101D" stroke-width="2.5"/>
-            <line x1="62" y1="14" x2="62" y2="62" stroke="#02101D" stroke-width="2.5"/>
-          </svg>
-        </div>
-        <div class="pillar-meta">
-          <p class="eyebrow mb-3">AGENTS.md</p>
-          <h3 class="font-display text-3xl text-ink leading-tight">
-            The rules she works under.
-          </h3>
-        </div>
-        <div class="pillar-body">
-          <p class="text-ink-soft leading-relaxed">
-            The governance document. Hard rules (nothing deploys without QA). Workflow
-            rules (Linear is source of truth). Cost controls. Autonomy without
-            governance is reckless.
-          </p>
-        </div>
-        <div class="pillar-tagline"></div>
-      </div>
-      <!-- MEMORY.md -->
-      <div class="pillar">
-        <div class="pillar-icon" aria-hidden="true">
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <path d="M40 14 C 28 14, 20 22, 20 32 C 18 36, 18 42, 22 46 C 22 54, 28 60, 36 60 L 44 60 C 52 60, 58 54, 58 46 C 62 42, 62 36, 60 32 C 60 22, 52 14, 40 14 Z" fill="#E13D0F"/>
-            <path d="M30 24 Q 36 28, 32 34 Q 28 38, 34 44" fill="none" stroke="#02101D" stroke-width="2" stroke-linecap="round"/>
-            <path d="M48 24 Q 42 28, 46 34 Q 50 38, 44 44" fill="none" stroke="#02101D" stroke-width="2" stroke-linecap="round"/>
-            <path d="M40 18 L 40 56" stroke="#02101D" stroke-width="2.5"/>
-            <path d="M40 14 C 28 14, 20 22, 20 32 C 18 36, 18 42, 22 46 C 22 54, 28 60, 36 60 L 44 60 C 52 60, 58 54, 58 46 C 62 42, 62 36, 60 32 C 60 22, 52 14, 40 14 Z" fill="none" stroke="#02101D" stroke-width="3" stroke-linejoin="round"/>
-            <rect x="32" y="60" width="16" height="6" fill="#02101D"/>
-          </svg>
-        </div>
-        <div class="pillar-meta">
-          <p class="eyebrow-voice mb-3">MEMORY.md</p>
-          <h3 class="font-display text-3xl text-ink leading-tight">
-            What she remembers between sessions.
-          </h3>
-        </div>
-        <div class="pillar-body">
-          <p class="text-ink-soft leading-relaxed">
-            Every session, my AI wakes up fresh. MEMORY.md is how she remembers. Live
-            product facts, hard-won lessons (what burned $400 a month in unnecessary
-            API calls), team context, brand rules, the ship log. Memory architecture is
-            a product decision.
-          </p>
-        </div>
-        <div class="pillar-tagline"></div>
-      </div>
+    <ol class="ledger">
+      {[
+        { name: 'Designers ship code', note: 'Designers build with Claude against Auxin, our design system, open the pull request, and ship front-end code to production after engineering review. Design and engineering share the codebase instead of handing off files.' },
+        { name: 'AI in the product development lifecycle', note: 'I designed the lifecycle Branch ships on. Each phase names where AI fits, from synthesis in Discover to code generation in Build, and AI-built work goes through the same gates as everything else.' },
+        { name: 'AI fluency in leveling', note: 'How we level the Product Experience team now includes an AI fluency competency, and I ran calibration against it.' },
+        { name: 'The VoC Panel', note: 'A tool I built to pressure-test product ideas before they reach customers. Each persona is a Claude agent modeled on our customer personas and grounded in anonymized call and interview evidence. Every panel includes a skeptic.' },
+        { name: 'An agent-ready help center', note: 'My team rebuilt the help center so AI agents can read it. It shipped a quarter early and scores 100/100 on the open-source checker for the Agent-Friendly Documentation Spec. Our AI support agent now syncs in 18 minutes, down from 9.5 hours.' },
+        { name: 'AI in the product', note: 'I set the interaction model for Ivy, Branch\'s AI product: AI drafts, a person decides, and every field AI touched is flagged for review.' },
+      ].map((row) => (
+        <li class="ledger-row is-named">
+          <h3 class="ledger-name">{row.name}.</h3>
+          <p class="ledger-note">{row.note}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <!-- =============================== -->
+  <!-- The experiment: Course Code opens here -->
+  <!-- =============================== -->
+  <section class="max-w-7xl mx-auto px-6 md:px-10 pb-8">
+    <div class="pt-16 border-t border-ink/10 max-w-reading">
+      <p class="eyebrow-voice mb-3">The experiment</p>
+      <h2 class="font-display text-display-md text-ink leading-tight mb-8">
+        What I learned building with AI myself<span class="brand-period">.</span>
+      </h2>
+      <p class="text-xl text-ink-soft leading-relaxed">
+        In 2026 I built Course Code, a consumer app, solo with AI, to test how far
+        one person can take a product. The rest of this page is how that build was
+        set up: what I kept, what I delegated, and what it cost.
+      </p>
     </div>
   </section>
   <!-- =============================== -->
@@ -198,8 +139,8 @@ import ContactBand from '../components/ContactBand.astro';
           </div>
         </div>
         <div class="compare-dark">
-          <p class="eyebrow-light mb-2">Full execution authority</p>
-          <h3 class="font-display text-2xl text-cream leading-tight mb-8">What she owns</h3>
+          <p class="eyebrow-light mb-2">Delegated, under written rules</p>
+          <h3 class="font-display text-2xl text-cream leading-tight mb-8">What the AI does</h3>
           <div class="space-y-4">
             {[
               { what: 'Feature development', why: 'Ticket to ship, full ownership' },
@@ -207,7 +148,6 @@ import ContactBand from '../components/ContactBand.astro';
               { what: 'Database migrations', why: 'Schema changes flagged for review' },
               { what: 'Analytics setup', why: 'PostHog dashboards, Sentry, event tracking' },
               { what: 'Email sequences', why: 'Klaviyo nurture flows, trigger wiring' },
-              { what: 'Deployment', why: 'GitHub push to Vercel auto-deploy in 2 min' },
               { what: 'Full QA before every ship', why: 'Hard blocker. Nothing skips this.' },
             ].map((row) => (
               <div class="py-4 border-b border-cream/15 last:border-0">
@@ -253,14 +193,14 @@ import ContactBand from '../components/ContactBand.astro';
               </svg>
             </div>
             <p class="eyebrow mb-2">Layer 01</p>
-            <p class="font-display text-2xl text-ink leading-tight">AI as co-founder.</p>
+            <p class="font-display text-2xl text-ink leading-tight">AI as build partner.</p>
             <p class="text-sm text-ink-muted mt-2">Development</p>
             <p class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted mt-2">OpenClaw + Claude</p>
           </div>
           <div class="md:col-span-9">
             <p class="text-lg text-ink-soft leading-relaxed mb-4">
-              My AI co-founder builds and ships the product. She has her own GitHub account
-              and her own Linear user, and works under written rules. She runs on OpenClaw plus Anthropic's Claude: Sonnet for execution, Opus
+              An AI build partner does the development work under written rules: nothing
+              ships without QA, Linear is the source of truth, and spend has limits. It runs on OpenClaw plus Anthropic's Claude: Sonnet for execution, Opus
               for strategy.
             </p>
             <p class="text-lg text-ink-soft leading-relaxed">
@@ -324,7 +264,7 @@ import ContactBand from '../components/ContactBand.astro';
               The automation layer keeps the business running without manual intervention,
               on self-hosted n8n. Weekly health reports route from PostHog to Slack.
               Klaviyo nurture sequences fire on onboarding completion. Linear webhooks
-              activate my AI co-founder when I move a ticket.
+              start the AI's work when I move a ticket.
             </p>
             <p class="text-lg text-ink-soft leading-relaxed">
               Why n8n instead of cron jobs? Cost. Six daily cron jobs running through the
@@ -419,7 +359,7 @@ import ContactBand from '../components/ContactBand.astro';
         <p class="text-lg text-cream/80 leading-relaxed mb-6">
           Spec quality and taste became the highest-leverage skills I have.
           When AI handles execution, every decision that stays with me became
-          more consequential. I'm not reviewing PRs. I'm making brand calls,
+          more consequential. My time goes to brand calls,
           pricing decisions, positioning choices, and rejecting the ninety-nine
           outputs that aren't good enough so the right one ships.
         </p>
@@ -437,7 +377,7 @@ import ContactBand from '../components/ContactBand.astro';
   <section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <div class="grid md:grid-cols-12 gap-8 md:gap-12 lg:gap-16">
       <div class="md:col-span-6">
-        <p class="eyebrow mb-3">The experiment</p>
+        <p class="eyebrow mb-3">The case study</p>
         <h2 class="font-display text-display-md text-ink leading-tight max-w-[22ch]">
           I shipped a real consumer product without opening Figma<span class="brand-period">.</span>
         </h2>
@@ -460,5 +400,5 @@ import ContactBand from '../components/ContactBand.astro';
       </div>
     </div>
   </section>
-  <ContactBand subject="About: the AI operating model" />
+  <ContactBand subject="About: leading with AI" />
 </Base>
