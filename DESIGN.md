@@ -30,6 +30,12 @@ typography:
     fontWeight: 500
     lineHeight: 1
     letterSpacing: "-0.015em"
+  statement:
+    fontFamily: "new-spirit, Georgia, serif"
+    fontSize: "clamp(2rem, 6vw, 5.5rem)"
+    fontWeight: 500
+    lineHeight: 1
+    letterSpacing: "-0.025em"
   title:
     fontFamily: "new-spirit, Georgia, serif"
     fontSize: "clamp(1.75rem, 3vw, 2.75rem)"
@@ -174,7 +180,7 @@ A warm paper-and-ink base carrying two annotation colors, one leading and one an
 
 Hairlines are Ink at low opacity, not a separate gray: 10% under the header, 10% between rows and around cards, 15% inside the stat grid.
 
-Each showcase card and case study hero carries its own wash over the dark ground, a single radial fade from one corner at no more than 36% strength: purple (#9B40C4) for the design system, amber (#E13D0F) for Course Code, gold (#D4A54B) for the repositioning, cyan (#78C8DC) for the Linear migration, and navy on the Product Experience showcase card. The remaining case heroes sit on plain Ink. These are per-case themes, not system tokens, and a wash is never the subject of a hero: it sits behind a headline and a diagram.
+Each showcase card and case study hero carries its own wash over the dark ground, a single radial fade from one corner at no more than 36% strength: purple (#9B40C4) for the design system, amber (#E13D0F) for Course Code, gold (#D4A54B) for the repositioning, cyan (#78C8DC) for the Linear migration, and navy on the Product Experience showcase card. Navy is the one wash set stronger, at 95% in its corner, because it sits so close to Ink that a 36% wash would not show. The remaining case heroes sit on plain Ink. These are per-case themes, not system tokens, and a wash is never the subject of a hero: it sits behind a headline and a diagram.
 
 ### Named Rules
 **The Two Pens Rule.** Orange leads, purple answers. Signal Orange marks labels, full stops, actions and the one phrase a closing statement turns on. Crayon Purple marks the author's voice on the homepage and the alternate in a sequence everywhere else. One pen per word or label: a headline may carry a purple word and an orange full stop, and a purple eyebrow may sit over a headline with an orange phrase, but a single word or label is never set in both.
@@ -196,6 +202,7 @@ Each showcase card and case study hero carries its own wash over the dark ground
 ### Hierarchy
 - **Display** (500, clamp(3rem, 8vw, 7rem), 0.95): The homepage statement only. Held to about 18 characters per line.
 - **Headline** (500, clamp(2.25rem, 5vw, 4.5rem), 1.0): Case study titles and section headlines, held to 20 to 28 characters per line. Stat figures use the same face at up to clamp(4rem, 9vw, 8.5rem) with a 0.85 line height.
+- **Statement** (500, clamp(2rem, 6vw, 5.5rem), 1.0): The line a section or a page closes on, as in the contact band and the last block of a case. Larger than a Headline on wide screens and smaller on a phone, where it runs to several lines. Below 768px its line height opens to 1.06, so descenders clear the line beneath. One class, `statement`, sets it everywhere.
 - **Title** (500, clamp(1.75rem, 3vw, 2.75rem), 1.1): Headings inside long-form case studies, and card titles at 1.5rem.
 - **Body** (400, 1.125rem, 1.625): Running copy in Ink Soft, held to about 70 characters per line (the `reading` measure, 48ch of Satoshi). Lead paragraphs step up to 1.25rem or 1.5rem.
 - **Label** (400, 0.75rem, 0.18em, uppercase): Eyebrows, stat captions, button text, metadata. Button text tightens to 0.15em. No label is set smaller than 0.75rem.
@@ -275,7 +282,7 @@ All color changes take 200ms.
 - **Links:** Satoshi in Ink Soft. Hover darkens to Ink and draws a 1px Signal Orange underline from left to right over 300ms. The current page keeps the underline.
 - **Mobile:** Below 768px a compact Contact pill stays in the header beside a 44px three-line toggle. The menu's own Contact link closes the menu before it jumps. The toggle opens a full-screen Cream overlay, announced as a dialog, that scrolls when its links are taller than the screen and underlines the current page in Signal Orange.
 - **Links that leave the site:** Carry a ↗ and the spoken hint "opens in a new tab".
-- **Footer:** Ink ground with the 48px square grid, three columns, monospace column labels in Cream at 70%.
+- **Footer:** Ink ground with the 48px square grid in white at 3%, the same as every dark section. Three columns, monospace column labels in Cream at 70%. The name is set in New Spirit at 2.125rem with its orange full stop, over a one-line description at 1rem in Cream at 70%.
 
 ### Showcase Card
 The signature component. A dark card with a 20px corner, its own ground, a radial color wash, a paper-grain overlay and a piece of artwork. The outcome leads: one large figure sits at the top left with its monospace caption, the artwork sits beside it at the top right, and the eyebrow, a serif title, a two-line hook and "Read →" run along the foot. The artwork fades into the card color just above the text. The artwork carries no words: a diagram reused from a case hero drops its labels on the card. A result that is stated and not counted is set as a word at a quieter size. The measured results come first in the set. Hover lifts the card 4px, deepens its shadow and shifts the artwork slightly.
@@ -350,6 +357,7 @@ Used for the operating model work. A full-width row opened by a hairline that tu
 - **Do** set an inventory of three or more like items as ledger rows, and say a thing on one page only: the AI page carries the operating model, the Course Code case carries the experiment.
 - **Do** ring keyboard focus in Signal Orange, 2px wide and 3px off the element.
 - **Do** gate every movement behind the visitor's motion preference.
+- **Do** hide decorative marks, such as the linocut icons, from screen readers, and give every diagram and every "view at full size" button a name that says what it shows. Two buttons on one page never share a name.
 
 ### Don't:
 - **Don't** let the site resemble a generic SaaS template: no hero whose subject is a gradient, no feature cards with stock icons, no stock icon set. A wash behind a headline and a diagram is not a gradient hero, and a three-column block is fine when the three things are parallel and each carries a linocut icon.

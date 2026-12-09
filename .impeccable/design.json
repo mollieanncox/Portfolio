@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T23:09:42Z",
+  "generatedAt": "2026-12-09T01:02:29Z",
   "title": "Design System: Mollie Cox Portfolio",
   "extensions": {
     "colorMeta": {
@@ -239,6 +239,10 @@
         "displayName": "Headline",
         "purpose": "Case study titles, section headlines and stat figures."
       },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The line a section or a page closes on."
+      },
       "title": {
         "displayName": "Title",
         "purpose": "Headings inside long-form case studies, and card titles."
@@ -439,7 +443,8 @@
       "Do open every case study with the three-column brief and its section index, and close it with the next case and the contact pills.",
       "Do set an inventory of three or more like items as ledger rows, and say a thing on one page only: the AI page carries the operating model, the Course Code case carries the experiment.",
       "Do ring keyboard focus in Signal Orange, 2px wide and 3px off the element.",
-      "Do gate every movement behind the visitor's motion preference."
+      "Do gate every movement behind the visitor's motion preference.",
+      "Do hide decorative marks, such as the linocut icons, from screen readers, and give every diagram and every \"view at full size\" button a name that says what it shows. Two buttons on one page never share a name."
     ],
     "donts": [
       "Don't let the site resemble a generic SaaS template: no hero whose subject is a gradient, no feature cards with stock icons, no stock icon set. A wash behind a headline and a diagram is not a gradient hero, and a three-column block is fine when the three things are parallel and each carries a linocut icon.",

@@ -45,8 +45,7 @@ The site will run at `http://localhost:4321`.
 portfolio/
 ├── src/
 │   ├── layouts/
-│   │   ├── Base.astro          # Site shell: header, footer, nav
-│   │   └── CaseStudy.astro     # Wrapper for individual case studies
+│   │   └── Base.astro          # Site shell: header, footer, nav
 │   ├── pages/
 │   │   ├── index.astro         # Homepage
 │   │   ├── about.astro         # About page

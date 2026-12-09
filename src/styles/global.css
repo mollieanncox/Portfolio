@@ -78,6 +78,19 @@
      Used sparingly. Two roles, two colors, no overlap.
      ============================================================ */
 
+  /* Statement: the line a section or a page closes on. Larger than a
+     Headline on wide screens, smaller on a phone, where it runs to several
+     lines. Line spacing opens up there too: tight leading lets descenders
+     touch the line below. */
+  .statement {
+    @apply font-display tracking-tight;
+    font-size: clamp(2rem, 6vw, 5.5rem);
+    line-height: 1.06;
+  }
+  @media (min-width: 768px) {
+    .statement { line-height: 1; }
+  }
+
   /* Eyebrow base: orange. */
   .eyebrow {
     @apply font-mono text-xs uppercase tracking-[0.18em];

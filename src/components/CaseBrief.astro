@@ -73,7 +73,9 @@ const { problem, work, result, index = [] } = Astro.props;
       raf = null;
       // The header scrolls away on short screens; then the rail sits at the top.
       var top = getComputedStyle(header).position === 'fixed' ? header.offsetHeight : 0;
-      var show = rest.getBoundingClientRect().bottom < top;
+      // Shown once the index in the brief would sit wholly behind the rail,
+      // so a jump to the first section never lands with the rail hidden.
+      var show = rest.getBoundingClientRect().bottom < top + rail.offsetHeight;
       if (show !== shown) {
         shown = show;
         rail.classList.toggle('is-shown', show);

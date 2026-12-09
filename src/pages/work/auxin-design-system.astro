@@ -201,7 +201,7 @@ const zoom = {
                 data-modal-caption="Before. The original Summary dashboard. Marketing-blue, dense table-and-chart layout, no surface hierarchy."
                 class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
                 style="border-radius: 16px;"
-                aria-label="View before screen at full size"
+                aria-label="View the Summary dashboard, before, at full size"
               >
                 <Image src={auxinBeforeSummaryPair} widths={[400, 640, 960, 1028]} sizes="(min-width: 1280px) 584px, (min-width: 768px) 45vw, 93vw" quality={SHOT_QUALITY}
                   alt="Before state. The original Branch Summary dashboard in the legacy design language, showing a dense table of metrics, an unstyled line chart, and a sidebar of navigation links in marketing blue"
@@ -223,7 +223,7 @@ const zoom = {
                 data-modal-caption="After. The new Home dashboard. AI-forward, card-based, dark surface, personalized greeting, Ivy assistant integrated as a first-class surface."
                 class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
                 style="border-radius: 16px;"
-                aria-label="View after screen at full size"
+                aria-label="View the Home dashboard, after, at full size"
               >
                 <Image src={auxinAfterHomePair} widths={[400, 640, 960, 1114]} sizes="(min-width: 1280px) 584px, (min-width: 768px) 45vw, 93vw" quality={SHOT_QUALITY}
                   alt="After state. The new Branch Home dashboard built on the design system, showing a personalized greeting, the Ivy AI assistant search box, and three AI-recommended insight cards with clear typography hierarchy and a dark theme"
@@ -250,7 +250,7 @@ const zoom = {
                 data-modal-caption="Before. The original Partner Management screen. Sidebar list of every partner, dense settings tabs, no signal hierarchy."
                 class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
                 style="border-radius: 16px;"
-                aria-label="View before screen at full size"
+                aria-label="View the Partner Management screen, before, at full size"
               >
                 <Image src={auxinBeforePartnersPair} widths={[400, 640, 960, 995]} sizes="(min-width: 1280px) 584px, (min-width: 768px) 45vw, 93vw" quality={SHOT_QUALITY}
                   alt="Before state. The legacy Branch Partner Management screen showing a long sidebar list of ad partners, a tabbed settings interface, and a QR code area with no clear signal of which partners are actively delivering value"
@@ -272,7 +272,7 @@ const zoom = {
                 data-modal-caption="After. Partner Network Deep Linking. Active networks surfaced with conversion lift, Ivy recommendation banner, inactive networks moved to a secondary list."
                 class="group block relative w-full overflow-hidden cursor-zoom-in transition-all hover:shadow-xl"
                 style="border-radius: 16px;"
-                aria-label="View after screen at full size"
+                aria-label="View the Partner Network Deep Linking screen, after, at full size"
               >
                 <Image src={auxinAfterDeepLinkingPair} widths={[400, 640, 960, 1299]} sizes="(min-width: 1280px) 584px, (min-width: 768px) 45vw, 93vw" quality={SHOT_QUALITY}
                   alt="After state. The new Partner Network Deep Linking screen showing active partner networks as cards with conversion rate and lift metrics, an Ivy recommendation banner at the top suggesting an action, and inactive networks in a secondary section"
@@ -395,7 +395,7 @@ const zoom = {
     <div class="pillar-grid">
       <!-- Foundation -->
       <div class="pillar">
-        <div class="pillar-icon">
+        <div class="pillar-icon" aria-hidden="true">
           <!-- Foundation / stacked layers -->
           <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
             <rect x="10" y="52" width="60" height="14" fill="#02101D"/>
@@ -424,7 +424,7 @@ const zoom = {
       </div>
       <!-- Governance -->
       <div class="pillar">
-        <div class="pillar-icon">
+        <div class="pillar-icon" aria-hidden="true">
           <!-- Governance / scales -->
           <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
             <rect x="36" y="12" width="8" height="50" fill="#02101D"/>
@@ -454,7 +454,7 @@ const zoom = {
       </div>
       <!-- Adoption -->
       <div class="pillar">
-        <div class="pillar-icon">
+        <div class="pillar-icon" aria-hidden="true">
           <!-- Adoption / network expansion -->
           <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
             <circle cx="40" cy="40" r="8" fill="#E13D0F" stroke="#02101D" stroke-width="2.5"/>
@@ -922,7 +922,7 @@ const zoom = {
     </h2>
     <div class="grid lg:grid-cols-3 gap-6 lg:gap-8">
       <div class="lesson-card">
-        <div class="linocut-icon">
+        <div class="linocut-icon" aria-hidden="true">
           <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
             <rect x="20" y="14" width="40" height="50" fill="#E13D0F" stroke="#02101D" stroke-width="3"/>
             <line x1="26" y1="24" x2="54" y2="24" stroke="#F4EFE5" stroke-width="2"/>
@@ -939,7 +939,7 @@ const zoom = {
         </p>
       </div>
       <div class="lesson-card">
-        <div class="linocut-icon">
+        <div class="linocut-icon" aria-hidden="true">
           <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
             <rect x="14" y="14" width="52" height="52" fill="#E13D0F" stroke="#02101D" stroke-width="3"/>
             <line x1="14" y1="40" x2="66" y2="40" stroke="#02101D" stroke-width="2.5"/>
@@ -958,7 +958,7 @@ const zoom = {
         </p>
       </div>
       <div class="lesson-card">
-        <div class="linocut-icon">
+        <div class="linocut-icon" aria-hidden="true">
           <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
             <path d="M40 66 C 20 50, 10 38, 10 26 C 10 18, 18 12, 26 14 C 32 15, 38 20, 40 26 C 42 20, 48 15, 54 14 C 62 12, 70 18, 70 26 C 70 38, 60 50, 40 66 Z" fill="#E13D0F" stroke="#02101D" stroke-width="3" stroke-linejoin="round"/>
             <line x1="26" y1="28" x2="34" y2="36" stroke="#F4EFE5" stroke-width="1.5" opacity="0.6"/>
@@ -985,7 +985,7 @@ const zoom = {
     <div class="grid-backdrop-band-bottom"></div>
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-28 md:py-36 relative z-10">
       <p class="eyebrow-voice mb-8">The meta-point</p>
-      <h2 class="font-display text-ink leading-[0.95] tracking-tight mb-12" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">
+      <h2 class="statement text-ink mb-12">
         A design system is
         <span class="text-orange">an operating contract between design and engineering.</span>
       </h2>

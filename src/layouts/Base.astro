@@ -51,14 +51,23 @@ const isAbout = path === '/about';
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://molliecox.com/og-image.png" />
     <meta name="twitter:image:alt" content="Mollie Cox. Great product is how a company keeps its promises." />
-    <!-- Google Analytics (gtag.js) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-WPMTLV85TL"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-WPMTLV85TL');
-    </script>
+    <!-- Google Analytics (gtag.js). Production builds only, and never from a
+         local address, so development and local previews do not report. -->
+    {import.meta.env.PROD && (
+      <script is:inline>
+        (function () {
+          if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-WPMTLV85TL';
+          document.head.appendChild(s);
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { dataLayer.push(arguments); };
+          gtag('js', new Date());
+          gtag('config', 'G-WPMTLV85TL');
+        })();
+      </script>
+    )}
     <!-- Global case study hero atmospheric styles -->
     <style is:global>
       /* Per-case radial gradient washes for case study heroes.
@@ -152,7 +161,7 @@ const isAbout = path === '/about';
           style="width: 2.75rem; height: 2.75rem; display: flex; align-items: center; justify-content: center; background: transparent; border: none; cursor: pointer;"
           aria-label="Close menu"
         >
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
             <line x1="2" y1="2" x2="20" y2="20" stroke="#02101D" stroke-width="2" stroke-linecap="round"/>
             <line x1="20" y1="2" x2="2" y2="20" stroke="#02101D" stroke-width="2" stroke-linecap="round"/>
           </svg>
@@ -232,11 +241,11 @@ const isAbout = path === '/about';
     <main id="main" tabindex="-1" class="site-main focus:outline-none">
       <slot />
     </main>
-    <footer class="bg-ink text-cream" style="background-image: linear-gradient(to right, rgba(244,239,229,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(244,239,229,0.04) 1px, transparent 1px); background-size: 48px 48px;">
+    <footer class="bg-ink text-cream" style="background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 48px 48px;">
       <div class="max-w-7xl mx-auto px-6 md:px-10 pt-16 md:pt-20 grid md:grid-cols-3 gap-10 md:gap-16 items-start">
         <div>
-          <p class="font-display text-cream mb-4" style="font-size: 34px;">Mollie Cox<span class="text-orange">.</span></p>
-          <p class="text-cream/70" style="font-size: 15.5px; line-height: 1.6;">
+          <p class="font-display text-cream mb-4" style="font-size: 2.125rem;">Mollie Cox<span class="text-orange">.</span></p>
+          <p class="text-base text-cream/70 leading-relaxed">
             Product and design leader.
           </p>
         </div>
@@ -318,8 +327,12 @@ const isAbout = path === '/about';
             el.style.transform = el.dataset.rot ? 'rotate(' + el.dataset.rot + 'deg)' : '';
             return;
           }
-          var r = el.getBoundingClientRect();
-          var off = ((r.top + r.height / 2) - vhc) * parseFloat(el.dataset.plx);
+          // Measure where the piece sits in the layout, not where it is
+          // drawn. A drawn box includes the last drift and any entrance
+          // animation, so each pass would feed on the one before it.
+          var top = 0;
+          for (var n = el; n; n = n.offsetParent) top += n.offsetTop;
+          var off = ((top - window.scrollY + el.offsetHeight / 2) - vhc) * parseFloat(el.dataset.plx);
           el.style.transform = 'rotate(' + (el.dataset.rot || 0) + 'deg) translateY(' + off.toFixed(1) + 'px)';
         });
       }
