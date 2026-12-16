@@ -39,7 +39,7 @@ const zoom = {
 
         <!-- Text column -->
         <div class="md:col-span-7">
-          <p class="eyebrow-light mb-6">Branch · 2025 to 2026</p>
+          <p class="eyebrow-light mb-6">Branch, 2025 to 2026</p>
 
           <h1 class="font-display text-display-lg text-cream leading-[0.95] tracking-tight">
             {thisCase.title}<span class="brand-period">.</span>
@@ -68,7 +68,7 @@ const zoom = {
               </g>
 
               <!-- TOP THREAD: Design (orange, dashed, runs across all phases) -->
-              <text class="dg-label" x="240" y="12" text-anchor="middle" fill="#F5806A">DESIGN · STANDING THREAD</text>
+              <text class="dg-label" x="240" y="12" text-anchor="middle" fill="#F5806A">STANDING THREAD: DESIGN</text>
               <line x1="60" y1="22" x2="420" y2="22" stroke="#E13D0F" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
               <circle cx="240" cy="22" r="4" fill="#E13D0F"/>
 
@@ -125,7 +125,7 @@ const zoom = {
                 </g>
                 <text class="dg-label" x="140" y="22" fill="#F4EFE5" font-weight="500">03</text>
                 <text class="dg-label" x="140" y="40" fill="#F4EFE5" opacity="0.95">BUILD</text>
-                <text class="dg-label dg-note" x="140" y="57" fill="#F4EFE5" opacity="0.55">SDLC inside · Design QA</text>
+                <text class="dg-label dg-note" x="140" y="57" fill="#F4EFE5" opacity="0.55">SDLC inside, design QA</text>
               </g>
 
               <!-- Connector arrow Build -> Measure -->
@@ -146,23 +146,23 @@ const zoom = {
                 </g>
                 <text class="dg-label" x="140" y="22" fill="#F5806A" font-weight="500">04</text>
                 <text class="dg-label" x="140" y="40" fill="#F4EFE5" opacity="0.95">MEASURE</text>
-                <text class="dg-label dg-note" x="140" y="57" fill="#F4EFE5" opacity="0.55">Invest · Iterate · Deprecate</text>
+                <text class="dg-label dg-note" x="140" y="57" fill="#F4EFE5" opacity="0.55">Invest, Iterate, Deprecate</text>
               </g>
 
               <!-- BOTTOM THREAD: Customer proximity (purple, dashed) -->
               <line x1="60" y1="420" x2="420" y2="420" stroke="#9B40C4" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
               <circle cx="240" cy="420" r="4" fill="#9B40C4"/>
-              <text class="dg-label" x="240" y="438" text-anchor="middle" fill="#C896E0">CUSTOMER PROXIMITY · STANDING THREAD</text>
+              <text class="dg-label" x="240" y="438" text-anchor="middle" fill="#C896E0">STANDING THREAD: CUSTOMER PROXIMITY</text>
             </svg>
             <HeroSteps
-              top="Design · standing thread"
-              bottom="Customer proximity · standing thread"
+              top="Standing thread: Design"
+              bottom="Standing thread: Customer proximity"
               bottomTone="purple"
               steps={[
                 { num: '01', name: 'Discover', note: 'Signed problem brief' },
                 { num: '02', name: 'Plan', note: 'Paired briefs + metrics', tone: 'purple' },
-                { num: '03', name: 'Build', note: 'SDLC inside · Design QA', tone: 'cream' },
-                { num: '04', name: 'Measure', note: 'Invest · Iterate · Deprecate' },
+                { num: '03', name: 'Build', note: 'SDLC inside, design QA', tone: 'cream' },
+                { num: '04', name: 'Measure', note: 'Invest, Iterate, Deprecate' },
               ]}
             />
           </div>
@@ -294,11 +294,11 @@ const zoom = {
         <!-- Symptoms list -->
         <p class="font-mono text-xs uppercase tracking-[0.15em] text-ink-muted mb-4">The symptoms</p>
         <ul class="space-y-2 text-sm text-ink-soft leading-relaxed">
-          <li class="flex gap-2"><span class="text-ink-muted">·</span><span>No success metrics before Build</span></li>
-          <li class="flex gap-2"><span class="text-ink-muted">·</span><span>Designers enter at ticket assignment</span></li>
-          <li class="flex gap-2"><span class="text-ink-muted">·</span><span>Engineers reverse-engineer context</span></li>
-          <li class="flex gap-2"><span class="text-ink-muted">·</span><span>Nothing deprecated, system gets heavier</span></li>
-          <li class="flex gap-2"><span class="text-ink-muted">·</span><span>Define is a black hole</span></li>
+          <li class="flex gap-2"><span class="list-mark text-ink-muted" aria-hidden="true"></span><span>No success metrics before Build</span></li>
+          <li class="flex gap-2"><span class="list-mark text-ink-muted" aria-hidden="true"></span><span>Designers enter at ticket assignment</span></li>
+          <li class="flex gap-2"><span class="list-mark text-ink-muted" aria-hidden="true"></span><span>Engineers reverse-engineer context</span></li>
+          <li class="flex gap-2"><span class="list-mark text-ink-muted" aria-hidden="true"></span><span>Nothing deprecated, system gets heavier</span></li>
+          <li class="flex gap-2"><span class="list-mark text-ink-muted" aria-hidden="true"></span><span>Define is a black hole</span></li>
         </ul>
       </div>
 
@@ -310,21 +310,21 @@ const zoom = {
         </div>
 
         <div class="sm:hidden mb-8">
-          <p class="flow-thread text-orange-read mb-5" style="background: rgba(225,61,15,0.1);">Design · standing thread</p>
+          <p class="flow-thread text-orange-read mb-5" style="background: rgba(225,61,15,0.1);">Standing thread: Design</p>
           <ol class="flow-steps">
             <li style="--step: #E13D0F;"><span class="flow-step-num">01</span><p class="flow-step-name">Discover</p><p class="flow-step-note">Brief signed</p></li>
             <li style="--step: #9B40C4;"><span class="flow-step-num">02</span><p class="flow-step-name">Plan</p><p class="flow-step-note">Metrics paired</p></li>
             <li style="--step: #062E5C;"><span class="flow-step-num">03</span><p class="flow-step-name">Build</p><p class="flow-step-note">SDLC inside</p></li>
             <li style="--step: #7A6A4F;"><span class="flow-step-num">04</span><p class="flow-step-name">Measure</p><p class="flow-step-note">Decide</p></li>
           </ol>
-          <p class="flow-thread text-purple-read mt-5" style="background: rgba(155,64,196,0.05);">Customer proximity&nbsp;· standing thread</p>
+          <p class="flow-thread text-purple-read mt-5" style="background: rgba(155,64,196,0.05);">Standing thread: Customer proximity</p>
         </div>
         <svg viewBox="0 50 480 170" xmlns="http://www.w3.org/2000/svg" class="hidden sm:block w-full h-auto mb-8 max-w-[560px]" role="img" aria-label="After state. Four phases running left to right: Discover, Plan, Build, Measure. Two standing threads run as horizontal bands above and below the phases: Design at the top, Customer proximity at the bottom. Each phase has a colored accent edge.">
 
           <!-- Design standing thread (top) -->
           <g>
             <rect x="10" y="60" width="460" height="20" rx="10" fill="#E13D0F" opacity="0.12" stroke="#E13D0F" stroke-width="1.2" stroke-dasharray="4 3"/>
-            <text x="20" y="74" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#A8290A" letter-spacing="1.5">DESIGN · STANDING THREAD</text>
+            <text x="20" y="74" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#A8290A" letter-spacing="1.5">STANDING THREAD: DESIGN</text>
           </g>
 
           <!-- Phase 01 Discover -->
@@ -380,18 +380,18 @@ const zoom = {
           <!-- Customer proximity standing thread (bottom) -->
           <g>
             <rect x="10" y="190" width="460" height="20" rx="10" fill="#9B40C4" opacity="0.08" stroke="#9B40C4" stroke-width="1.2" stroke-dasharray="4 3"/>
-            <text x="20" y="204" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#8F39B8" letter-spacing="1.5">CUSTOMER PROXIMITY · STANDING THREAD</text>
+            <text x="20" y="204" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#8F39B8" letter-spacing="1.5">STANDING THREAD: CUSTOMER PROXIMITY</text>
           </g>
         </svg>
 
         <!-- What changed list -->
         <p class="font-mono text-xs uppercase tracking-[0.15em] text-orange mb-4">What changed</p>
         <ul class="space-y-2 text-sm text-ink-soft leading-relaxed">
-          <li class="flex gap-2"><span class="text-orange-read" aria-hidden="true">·</span><span>Triad (product, design, engineering) in the room from Discover</span></li>
-          <li class="flex gap-2"><span class="text-orange-read" aria-hidden="true">·</span><span>Success metrics required before Build</span></li>
-          <li class="flex gap-2"><span class="text-orange-read" aria-hidden="true">·</span><span>Standing threads, not one-time gates</span></li>
-          <li class="flex gap-2"><span class="text-orange-read" aria-hidden="true">·</span><span>Invest, iterate, or deprecate decision</span></li>
-          <li class="flex gap-2"><span class="text-orange-read" aria-hidden="true">·</span><span>Dashboards at launch, not after</span></li>
+          <li class="flex gap-2"><span class="list-mark text-orange-read" aria-hidden="true"></span><span>Triad (product, design, engineering) in the room from Discover</span></li>
+          <li class="flex gap-2"><span class="list-mark text-orange-read" aria-hidden="true"></span><span>Success metrics required before Build</span></li>
+          <li class="flex gap-2"><span class="list-mark text-orange-read" aria-hidden="true"></span><span>Standing threads, not one-time gates</span></li>
+          <li class="flex gap-2"><span class="list-mark text-orange-read" aria-hidden="true"></span><span>Invest, iterate, or deprecate decision</span></li>
+          <li class="flex gap-2"><span class="list-mark text-orange-read" aria-hidden="true"></span><span>Dashboards at launch, not after</span></li>
         </ul>
       </div>
 
@@ -602,7 +602,7 @@ const zoom = {
             type="button"
             data-modal-trigger
             data-modal-src={zoom.pdlcWorkshopStep1}
-            data-modal-caption="Board 1 · Setup. Role purpose, work that fills the week, and pain points. Each discipline maps its current reality first."
+            data-modal-caption="Board 1: Setup. Role purpose, work that fills the week, and pain points. Each discipline maps its current reality first."
             class="group block relative w-full bg-cream-warm/60 border border-ink/10 overflow-hidden aspect-[12/5] flex items-center justify-center transition-all hover:border-orange/40 hover:shadow-lg cursor-zoom-in"
             style="border-radius: 12px;"
             aria-label="View workshop board 1, setup, at full size"
@@ -615,7 +615,7 @@ const zoom = {
             <span class="zoom-badge" aria-hidden="true">View full</span>
           </button>
           <figcaption class="mt-4">
-            <p class="font-mono text-xs uppercase tracking-[0.15em] text-orange mb-1">Board 1 · Setup</p>
+            <p class="font-mono text-xs uppercase tracking-[0.15em] text-orange mb-1">Board 1: Setup</p>
             <p class="text-sm text-ink-soft leading-snug">Role purpose, work that fills the week, and pain points. Each discipline maps its current reality first.</p>
           </figcaption>
         </figure>
@@ -626,7 +626,7 @@ const zoom = {
             type="button"
             data-modal-trigger
             data-modal-src={zoom.pdlcWorkshopStep2}
-            data-modal-caption="Board 2 · Current state. Map every sticky to the lifecycle phase where it happens. The concentration of work shows where the process actually breaks."
+            data-modal-caption="Board 2: Current state. Map every sticky to the lifecycle phase where it happens. The concentration of work shows where the process actually breaks."
             class="group block relative w-full bg-cream-warm/60 border border-ink/10 overflow-hidden aspect-[12/5] flex items-center justify-center transition-all hover:border-orange/40 hover:shadow-lg cursor-zoom-in"
             style="border-radius: 12px;"
             aria-label="View workshop board 2, current state, at full size"
@@ -639,7 +639,7 @@ const zoom = {
             <span class="zoom-badge" aria-hidden="true">View full</span>
           </button>
           <figcaption class="mt-4">
-            <p class="font-mono text-xs uppercase tracking-[0.15em] text-orange mb-1">Board 2 · Current state</p>
+            <p class="font-mono text-xs uppercase tracking-[0.15em] text-orange mb-1">Board 2: Current state</p>
             <p class="text-sm text-ink-soft leading-snug">Map every sticky to the lifecycle phase where it happens. The concentration of work shows where the process actually breaks.</p>
           </figcaption>
         </figure>
@@ -650,7 +650,7 @@ const zoom = {
             type="button"
             data-modal-trigger
             data-modal-src={zoom.pdlcWorkshopStep3}
-            data-modal-caption="Board 3 · Future state. For each phase: outcomes that must be true and artifacts that support them. Teal for outcomes. Orange for artifacts."
+            data-modal-caption="Board 3: Future state. For each phase: outcomes that must be true and artifacts that support them. Teal for outcomes. Orange for artifacts."
             class="group block relative w-full bg-cream-warm/60 border border-ink/10 overflow-hidden aspect-[12/5] flex items-center justify-center transition-all hover:border-orange/40 hover:shadow-lg cursor-zoom-in"
             style="border-radius: 12px;"
             aria-label="View workshop board 3, future state, at full size"
@@ -663,7 +663,7 @@ const zoom = {
             <span class="zoom-badge" aria-hidden="true">View full</span>
           </button>
           <figcaption class="mt-4">
-            <p class="font-mono text-xs uppercase tracking-[0.15em] text-orange mb-1">Board 3 · Future state</p>
+            <p class="font-mono text-xs uppercase tracking-[0.15em] text-orange mb-1">Board 3: Future state</p>
             <p class="text-sm text-ink-soft leading-snug">For each phase: outcomes that must be true and artifacts that support them. Teal for outcomes. Orange for artifacts.</p>
           </figcaption>
         </figure>
@@ -704,7 +704,7 @@ const zoom = {
         <!-- Design thread (top) -->
         <g>
           <rect x="80" y="80" width="1040" height="32" rx="16" fill="#E13D0F" opacity="0.08" stroke="#E13D0F" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="100" y="101" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#A8290A" letter-spacing="1.5">DESIGN · STANDING THREAD</text>
+          <text x="100" y="101" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#A8290A" letter-spacing="1.5">STANDING THREAD: DESIGN</text>
           <text x="1100" y="101" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#A8290A" letter-spacing="0.5" text-anchor="end">Never "started" at ticket assignment</text>
         </g>
 
@@ -713,7 +713,7 @@ const zoom = {
           <!-- Ground-coloured backing so the loop-back arc passes behind the thread, not through its labels -->
           <rect x="80" y="308" width="1040" height="32" rx="16" fill="#F4EFE5"/>
           <rect x="80" y="308" width="1040" height="32" rx="16" fill="#9B40C4" opacity="0.08" stroke="#9B40C4" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="100" y="329" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8F39B8" stroke="#EDE1E2" stroke-width="7" stroke-linejoin="round" paint-order="stroke" letter-spacing="1.5">CUSTOMER PROXIMITY · STANDING THREAD</text>
+          <text x="100" y="329" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8F39B8" stroke="#EDE1E2" stroke-width="7" stroke-linejoin="round" paint-order="stroke" letter-spacing="1.5">STANDING THREAD: CUSTOMER PROXIMITY</text>
           <text x="1100" y="329" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8F39B8" stroke="#EDE1E2" stroke-width="7" stroke-linejoin="round" paint-order="stroke" letter-spacing="0.5" text-anchor="end">Calendar commitment, defined minimums</text>
         </g>
 
@@ -771,7 +771,7 @@ const zoom = {
           <text x="899" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#7A6A4F" letter-spacing="1.5">04</text>
           <text x="899" y="208" font-family="'new-spirit', Georgia, serif" font-size="28" font-weight="500" fill="#02101D">Measure</text>
           <text x="899" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#5C6770" letter-spacing="1">DECISION</text>
-          <text x="899" y="258" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#5C6770" font-style="italic">Invest · Iterate · Deprecate</text>
+          <text x="899" y="258" font-family="'new-spirit', Georgia, serif" font-size="14" fill="#5C6770" font-style="italic">Invest, Iterate, Deprecate</text>
         </g>
 
         <text x="600" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#62625A" letter-spacing="1.5" text-anchor="middle">LEARNINGS LOOP BACK TO DISCOVER</text>
@@ -779,7 +779,7 @@ const zoom = {
 
       <!-- Caption under diagram -->
       <p class="mt-6 font-mono text-xs uppercase tracking-[0.15em] text-ink-muted text-center">
-        Initiative-level work · SDLC runs inside Build · Design and customer proximity span all phases
+        Initiative-level work. SDLC runs inside Build. Design and customer proximity span all phases.
       </p>
     </div>
 

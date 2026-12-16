@@ -9,7 +9,7 @@ import { caseBySlug } from '../data/cases';
 const showcaseStudies = [
   {
     slug: 'auxin-design-system',
-    eyebrow: 'Branch · 2024 to 2026',
+    eyebrow: 'Branch, 2024 to 2026',
     title: caseBySlug('auxin-design-system').title,
     hook: 'Component library, governance, intake, and Figma-to-code alignment across a complex enterprise SaaS surface.',
     metric: '94%',
@@ -18,7 +18,7 @@ const showcaseStudies = [
   },
   {
     slug: 'branch-repositioning',
-    eyebrow: 'Branch · 2025 to 2026',
+    eyebrow: 'Branch, 2025 to 2026',
     title: caseBySlug('branch-repositioning').title,
     hook: 'Public B2B SaaS rebrand. A clearer market story, a product-led website and a sharper voice, launched at sales kickoff.',
     metric: '150+',
@@ -27,7 +27,7 @@ const showcaseStudies = [
   },
   {
     slug: 'linear-migration',
-    eyebrow: 'Branch · 2026',
+    eyebrow: 'Branch, 2026',
     title: caseBySlug('linear-migration').title,
     hook: 'Six-week pilot with real engineers. Four of five targets hit, 2.7× the issues created per engineer each week.',
     metric: '2.7×',
@@ -36,12 +36,12 @@ const showcaseStudies = [
   },
   {
     slug: 'px-org-strategy',
-    eyebrow: 'Branch · 2025 to 2026',
+    eyebrow: 'Branch, 2025 to 2026',
     title: caseBySlug('px-org-strategy').title,
     hook: 'Evolved a design-centered team into a multi-disciplinary product organization spanning design, content, documentation, research, education, community, and AI.',
     metric: 'Adopted',
     metricIsWord: true,
-    metricLabel: 'Operating model · six pillars, one North Star',
+    metricLabel: 'Operating model: six pillars, one North Star',
     artwork: 'px-org',
   },
 ];
@@ -50,7 +50,7 @@ const showcaseStudies = [
 const operatingWork = [
   {
     slug: 'pdlc-redesign',
-    eyebrow: 'Branch · 2025 to 2026',
+    eyebrow: 'Branch, 2025 to 2026',
     title: caseBySlug('pdlc-redesign').title,
     summary: 'A four-phase operating model with named decision owners (DACI) that pulled design upstream into discovery and closed the loop on measurement.',
     metric: 'Org-wide',
@@ -58,15 +58,15 @@ const operatingWork = [
   },
   {
     slug: 'inner-circle',
-    eyebrow: 'Branch · 2025 to 2026',
+    eyebrow: 'Branch, 2025 to 2026',
     title: caseBySlug('inner-circle').title,
     summary: 'A structured customer program that turned ad hoc feedback into a repeatable voice-of-customer loop. EMEA pilot reached 7 enterprise accounts across 4 verticals and influenced 8 roadmap items.',
     metric: '$300K+',
-    metricLabel: 'A year · three-year enterprise renewal',
+    metricLabel: 'A year, three-year enterprise renewal',
   },
 ];
 
-// Bounce episodes shown on Home. The player for one loads only when its row is pressed.
+// Bounce episodes shown on Home, each as its Spotify player.
 const bounceEpisodes = [
   { id: '38SgLFucJ0AXv2PCGiBWVR', title: 'Beyond Figma: Soft Skills over Software' },
   { id: '7KegJOqD6572O2pQsBlMfC', title: 'Take Control of Your Career: Get Off the Couch' },
@@ -78,7 +78,7 @@ import coursecode02CourseDetail from '../assets/coursecode/02-course-detail.png'
 import coursecode03Community from '../assets/coursecode/03-community.png';
 import coursecode04Pricing from '../assets/coursecode/04-pricing.png';
 ---
-<Base title="Mollie Cox · Product & Design Leader">
+<Base title="Mollie Cox | Product & Design Leader">
   <!-- ===================== -->
   <!-- HERO with grid backdrop -->
   <!-- ===================== -->
@@ -116,19 +116,23 @@ import coursecode04Pricing from '../assets/coursecode/04-pricing.png';
       <div class="order-2 lg:order-none grid grid-cols-2 self-start lg:col-start-2 lg:row-start-1 lg:row-span-2 rise-5" data-plx="-0.03" style="border-top: 2px solid #02101D; will-change: transform;">
         <a href="/work/auxin-design-system" class="outcome" style="border-right: 1px solid rgba(2,16,29,0.15); border-bottom: 1px solid rgba(2,16,29,0.15);">
           <span class="outcome-figure block">94%</span>
-          <span class="outcome-caption">Component adoption&nbsp;· <span class="outcome-case">Auxin, Branch&rsquo;s design system</span></span>
+          <span class="outcome-caption">Component adoption, Branch&rsquo;s design system</span>
+          <span class="outcome-case">Auxin</span>
         </a>
         <a href="/work/inner-circle" class="outcome" style="border-bottom: 1px solid rgba(2,16,29,0.15);">
           <span class="outcome-figure block">$300K+</span>
-          <span class="outcome-caption">A year, three-year enterprise renewal&nbsp;· <span class="outcome-case">Inner Circle</span></span>
+          <span class="outcome-caption">A year, three-year enterprise renewal</span>
+          <span class="outcome-case">Inner Circle</span>
         </a>
         <a href="/work/pdlc-redesign" class="outcome" style="padding-bottom: 0; border-right: 1px solid rgba(2,16,29,0.15);">
           <span class="outcome-figure block">4</span>
-          <span class="outcome-caption">Phases, adopted org-wide&nbsp;· <span class="outcome-case">PDLC redesign</span></span>
+          <span class="outcome-caption">Phases, adopted org-wide</span>
+          <span class="outcome-case">PDLC redesign</span>
         </a>
         <a href="/work/course-code" class="outcome" style="padding-bottom: 0;">
           <span class="outcome-figure block">5.2K</span>
-          <span class="outcome-caption">Active users, 30 days (PostHog)&nbsp;· <span class="outcome-case">Course Code</span>, AI build experiment, May 2026</span>
+          <span class="outcome-caption">Active users in 30 days (PostHog). AI build experiment, May 2026</span>
+          <span class="outcome-case">Course Code</span>
         </a>
       </div>
       </div>
@@ -136,7 +140,7 @@ import coursecode04Pricing from '../assets/coursecode/04-pricing.png';
   </section>
 
   <!-- ===================== -->
-  <!-- SELECTED WORK · EDITORIAL HORIZONTAL SHOWCASE -->
+  <!-- SELECTED WORK: EDITORIAL HORIZONTAL SHOWCASE -->
   <!-- Themed cards with viewport bleed, oversized numerals, grain texture -->
   <!-- ===================== -->
   <section id="work" class="relative py-24 md:py-32 overflow-hidden showcase-section">
@@ -383,7 +387,7 @@ import coursecode04Pricing from '../assets/coursecode/04-pricing.png';
   </section>
 
   <!-- ===================== -->
-  <!-- OPERATING MODEL WORK · Simple list for in-flight strategic work (bottom 3) -->
+  <!-- OPERATING MODEL WORK: Simple list for in-flight strategic work (bottom 3) -->
   <!-- ===================== -->
   <section class="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28">
     <div class="flex items-baseline justify-between mb-12">
@@ -430,7 +434,7 @@ import coursecode04Pricing from '../assets/coursecode/04-pricing.png';
   </section>
 
   <!-- ===================== -->
-  <!-- COURSE CODE FOUNDER MOMENT · moved up + upgraded (Move 1 Option B + Move 4 Option A) -->
+  <!-- COURSE CODE FOUNDER MOMENT: moved up + upgraded (Move 1 Option B + Move 4 Option A) -->
   <!-- ===================== -->
   <section class="bg-ink text-cream relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-36 relative z-10">
@@ -504,7 +508,7 @@ import coursecode04Pricing from '../assets/coursecode/04-pricing.png';
               <p class="font-mono text-xs uppercase tracking-[0.15em] text-cream/60 mt-2 leading-tight">Growth, month over month</p>
             </div>
           </div>
-          <p class="font-mono text-xs uppercase tracking-[0.15em] text-cream/70 mt-6">Snapshot, May 2026&nbsp;· 100% organic growth</p>
+          <p class="font-mono text-xs uppercase tracking-[0.15em] text-cream/70 mt-6">May 2026 snapshot, 100% organic growth</p>
         </div>
       </div>
     </div>
@@ -512,13 +516,13 @@ import coursecode04Pricing from '../assets/coursecode/04-pricing.png';
 
   <!-- ===================== -->
   <!-- Bounce, then speaking and teaching: the secondary audiences, in one section.
-       Episodes are named rows. A player is fetched only when a row asks for it. -->
+       The three episode players show in place and load as they come near the screen. -->
   <!-- ===================== -->
   <section>
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
     <div class="grid md:grid-cols-12 gap-12 md:gap-12 lg:gap-16 items-start">
       <div class="md:col-span-5">
-        <p class="eyebrow-voice mb-5">Podcast · Co-hosted with Claire Flowers</p>
+        <p class="eyebrow-voice mb-5">Podcast, co-hosted with Claire Flowers</p>
         <p class="font-display text-5xl md:text-6xl text-ink mb-4 leading-none">Bounce<span class="brand-period">.</span></p>
         <h2 class="font-display text-2xl md:text-3xl text-ink leading-snug mb-4 max-w-[24ch]">
           Product team fails, flops, and the lessons that carry forward.
@@ -534,17 +538,20 @@ import coursecode04Pricing from '../assets/coursecode/04-pricing.png';
         </div>
       </div>
       <div class="md:col-span-7">
-        <ol class="ledger" aria-label="Three Bounce episodes">
+        <ul class="episode-players" aria-label="Three Bounce episodes">
           {bounceEpisodes.map((ep) => (
-            <li class="episode-row">
-              <a href={`https://open.spotify.com/episode/${ep.id}`} target="_blank" rel="noopener" class="ledger-name episode-title tap-pad">{ep.title} <span aria-hidden="true">↗</span><span class="sr-only">(opens Spotify in a new tab)</span></a>
-              <button type="button" class="episode-toggle" data-episode={ep.id} data-title={ep.title} aria-expanded="false" aria-controls={`episode-${ep.id}`} hidden>
-                <span data-label>Show player</span><span class="sr-only">: {ep.title}</span>
-              </button>
-              <div id={`episode-${ep.id}`} class="episode-player" hidden></div>
+            <li>
+              <iframe
+                src={`https://open.spotify.com/embed/episode/${ep.id}?utm_source=generator&theme=0`}
+                title={`Bounce episode: ${ep.title}`}
+                width="100%"
+                height="152"
+                loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              ></iframe>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </div>
 
@@ -554,11 +561,11 @@ import coursecode04Pricing from '../assets/coursecode/04-pricing.png';
       <div class="md:col-span-7 grid sm:grid-cols-2 gap-8">
         <div>
           <a href="/about#speaking" class="font-display text-xl text-ink leading-tight border-b border-ink/25 hover:text-orange-deep hover:border-orange-deep tap-pad">Speaking</a>
-          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-[0.18em]">Convey UX&nbsp;· LWT Summit&nbsp;· NebraskaCode</p>
+          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-[0.18em]">Convey UX, LWT Summit, NebraskaCode</p>
         </div>
         <div>
           <a href="/teaching" class="font-display text-xl text-ink leading-tight border-b border-ink/25 hover:text-orange-deep hover:border-orange-deep tap-pad">Teaching</a>
-          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-[0.18em]">UNL adjunct, 2013 to present&nbsp;· Maven instructor since 2025</p>
+          <p class="font-mono text-xs text-ink-muted mt-2 uppercase tracking-[0.18em]">UNL adjunct since 2013, Maven instructor since 2025</p>
         </div>
       </div>
     </div>
@@ -820,36 +827,6 @@ import coursecode04Pricing from '../assets/coursecode/04-pricing.png';
       }
     }
   </style>
-  <!-- Bounce episodes: fetch a player only when its row asks for one -->
-  <script is:inline>
-    (function() {
-      document.querySelectorAll('.episode-toggle').forEach(function(btn) {
-        var slot = document.getElementById(btn.getAttribute('aria-controls'));
-        var label = btn.querySelector('[data-label]');
-        if (!slot || !label) return;
-        btn.hidden = false;
-        btn.addEventListener('click', function() {
-          var open = btn.getAttribute('aria-expanded') === 'true';
-          if (open) {
-            slot.replaceChildren();
-            slot.hidden = true;
-          } else {
-            var frame = document.createElement('iframe');
-            frame.src = 'https://open.spotify.com/embed/episode/' + btn.dataset.episode + '?utm_source=generator&theme=0';
-            frame.title = 'Bounce episode: ' + btn.dataset.title;
-            frame.width = '100%';
-            frame.height = '152';
-            frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-            frame.setAttribute('frameborder', '0');
-            slot.appendChild(frame);
-            slot.hidden = false;
-          }
-          btn.setAttribute('aria-expanded', String(!open));
-          label.textContent = open ? 'Show player' : 'Hide player';
-        });
-      });
-    })();
-  </script>
 
   <script is:inline>
     (function() {
